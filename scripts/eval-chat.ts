@@ -1,0 +1,52 @@
+/**
+ * Retrieval eval for the "Ask me" assistant.
+ * Each case is a real visitor-style question and the passage that must be retrieved first.
+ * Run: npm run eval
+ */
+import { retrieve, isAnswerable } from "../lib/retrieval";
+
+type Case = { q: string; expect: string | string[] | null };
+
+const cases: Case[] = [
+  { q: "What has he shipped?", expect: "shipped" },
+  { q: "Does he build AI agents?", expect: "ai" },
+  { q: "Has he built a RAG system?", expect: "ai" },
+  { q: "Is he available for a new project?", expect: "availability" },
+  { q: "Can I hire him?", expect: "availability" },
+  { q: "Which time zone is he in?", expect: "location" },
+  { q: "Where is he based?", expect: "location" },
+  { q: "Has he used Firebase?", expect: "realtime" },
+  { q: "What's his tech stack?", expect: "stack" },
+  { q: "Does he know TypeScript and Node.js?", expect: "stack" },
+  { q: "How much does he charge?", expect: "pricing" },
+  { q: "What are his rates?", expect: "pricing" },
+  { q: "Where did he study?", expect: "education" },
+  { q: "How can I contact him?", expect: "contact" },
+  { q: "Tell me about Doulado", expect: "project-doulado" },
+  { q: "What did he do at Hababond?", expect: "project-hababond" },
+  { q: "Tell me about Sefere Social", expect: "project-sefere-social" },
+  { q: "What is Sefere Theme Studio?", expect: "project-sefere-theme-studio" },
+  { q: "What did he do at Dopebase?", expect: "dopebase" },
+  { q: "Does he do Flutter?", expect: "mobile" },
+  { q: "Has he built video calling?", expect: "realtime" },
+  { q: "What do clients say about him?", expect: "reviews" },
+  { q: "How does he work with clients?", expect: "process" },
+  { q: "Where has he worked before?", expect: "experience" },
+  { q: "Has he done face verification?", expect: ["project-sefere-social", "project-hababond"] },
+  { q: "What backend did Doulado use?", expect: "project-doulado" },
+  // Out of scope: must NOT match anything strongly.
+  { q: "What is his favourite football team?", expect: null },
+  { q: "Can you write me a poem about cats?", expect: null },
+];
+
+let pass = 0;
+for (const c of cases) {
+  const hits = retrieve(c.q, 3);
+  const top = hits[0];
+  const got = isAnswerable(top) ? top.chunk.id : null;
+  const ok = Array.isArray(c.expect) ? c.expect.includes(got ?? "") : got === c.expect;
+  if (ok) pass++;
+  console.log(`${ok ? "PASS" : "FAIL"}  ${c.q}  →  ${got ?? "(no answer)"}${ok ? "" : `  (expected ${Array.isArray(c.expect) ? c.expect.join(" or ") : c.expect ?? "no answer"})`}  [${top ? top.score.toFixed(2) : "0"}]`);
+}
+console.log(`\n${pass}/${cases.length} passed`);
+if (pass !== cases.length) process.exit(1);
