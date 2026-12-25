@@ -1,3 +1,4 @@
+/** Client work. Newest first. Each project has a short page at /work/<slug>. */
 export type Project = {
   slug: string;
   title: string;
@@ -5,19 +6,116 @@ export type Project = {
   location: string;
   role: string;
   period: string;
-  badge: string;
+  /** Shown in the year column of the client work rows. */
+  year: string;
+  /** What it was, in a few words, for the client work rows. */
+  what: string;
+  /** Only when there is a plain fact to state, such as a store release. */
+  status?: string;
   /** "phone" screenshots are tall; "desktop" screenshots are wide. */
   format: "phone" | "desktop";
-  tint: string;
   summary: string;
   problem: string;
   built: string[];
   stack: string[];
   cover: string;
-  screenshots: string[];
+  screenshots: { src: string; alt: string }[];
 };
 
 export const projects: Project[] = [
+  {
+    slug: "hababond",
+    title: "Hababond",
+    client: "Hababond Inc.",
+    location: "Toronto, Canada",
+    role: "Mobile App Developer, full-time",
+    period: "Jul – Nov 2026",
+    year: "2026",
+    what: "Social and dating platform for iOS and Android",
+    format: "phone",
+    summary:
+      "Worked on the iOS and Android apps of a social and dating platform built on Firebase: real-time chat and video calling, plus stability and performance work.",
+    problem:
+      "A growing social and dating platform needed reliable real-time features and a stable app on both iOS and Android.",
+    built: [
+      "Worked on the iOS and Android apps of the dating platform",
+      "Real-time chat and video calling",
+      "Map-based discovery and in-app purchases",
+      "Face verification with ML Kit to reduce fake profiles",
+      "Improved app stability and performance",
+      "Kept a large set of third-party libraries up to date",
+    ],
+    stack: ["Flutter", "Firebase", "BLoC", "WebRTC", "Google Maps", "ML Kit", "In-App Purchases"],
+    cover: "/projects/hababondlite/home_discovery.jpg",
+    screenshots: [
+      { src: "/projects/hababondlite/home_discovery.jpg", alt: "Hababond discovery home screen" },
+      { src: "/projects/hababondlite/swipe_card.png", alt: "Hababond profile card with swipe actions" },
+      { src: "/projects/hababondlite/matches.png", alt: "Hababond matches list" },
+      { src: "/projects/hababondlite/filters.png", alt: "Hababond discovery filters" },
+      { src: "/projects/hababondlite/account.png", alt: "Hababond account screen" },
+    ],
+  },
+  {
+    slug: "hababond-social",
+    title: "Hababond Social",
+    client: "Hababond Inc.",
+    location: "Toronto, Canada",
+    role: "Mobile App Developer, full-time",
+    period: "Jul – Nov 2026",
+    year: "2026",
+    what: "Social media and marketplace app",
+    format: "phone",
+    summary:
+      "A social media and marketplace app with feeds, listings, real-time messaging and chat about items for sale.",
+    problem:
+      "Users wanted social feeds and a marketplace in one app, with messaging tied to the items they were buying and selling.",
+    built: [
+      "Worked on a 9-module, feature-first Flutter app",
+      "Social feeds and user profiles",
+      "Marketplace listings and product pages",
+      "Real-time messaging and item chat",
+    ],
+    stack: ["Flutter", "Provider", "REST API", "WebSockets"],
+    cover: "/projects/hababond-social/feed.png",
+    screenshots: [
+      { src: "/projects/hababond-social/feed.png", alt: "Hababond Social feed" },
+      { src: "/projects/hababond-social/marketplace.png", alt: "Hababond Social marketplace listings" },
+      { src: "/projects/hababond-social/product_detail.png", alt: "Hababond Social product page" },
+      { src: "/projects/hababond-social/messages.png", alt: "Hababond Social messages list" },
+      { src: "/projects/hababond-social/profile.png", alt: "Hababond Social user profile" },
+    ],
+  },
+  {
+    slug: "doulado",
+    title: "Doulado",
+    client: "Doulado",
+    location: "Wyoming, USA",
+    role: "Flutter Developer, full-time",
+    period: "Mar – Jul 2026",
+    year: "2026",
+    what: "Practice management platform for doulas, moved from web to a Flutter app",
+    format: "phone",
+    summary:
+      "Moved a clinical practice management web platform to a cross-platform Flutter app, with modules for scheduling, clinical notes, invoicing, secure chat and telehealth video.",
+    problem:
+      "Doulas and birth workers were managing clients, scheduling, invoicing, chat and telehealth across separate tools, which took time away from their clients.",
+    built: [
+      "Moved the web platform to a cross-platform Flutter app",
+      "11 feature modules in a feature-first structure",
+      "Scheduling, clinical notes with rich text, and invoicing",
+      "Secure real-time chat over Server-Sent Events",
+      "Telehealth video sessions",
+      "Worked across the Node.js, Express and PostgreSQL backend that powers the app",
+    ],
+    stack: ["Flutter", "Dart", "Riverpod", "Dio", "Freezed", "SSE", "Flutter Quill", "Node.js", "Express", "PostgreSQL"],
+    cover: "/projects/doulado/doulado_dashboard.jpg",
+    screenshots: [
+      { src: "/projects/doulado/doulado_dashboard.jpg", alt: "Doulado dashboard screen" },
+      { src: "/projects/doulado/doulado_profile.jpg", alt: "Doulado profile screen" },
+      { src: "/projects/doulado/doulado_chat.jpg", alt: "Doulado secure chat screen" },
+      { src: "/projects/doulado/doulado_settings.jpg", alt: "Doulado settings screen" },
+    ],
+  },
   {
     slug: "sefere-social",
     title: "Sefere Social",
@@ -25,9 +123,10 @@ export const projects: Project[] = [
     location: "USA",
     role: "Flutter Developer, contract",
     period: "Dec 2025 – Mar 2026",
-    badge: "Released on iOS App Store",
+    year: "2025–26",
+    what: "Social networking app for the Ethiopian and Habesha community in the US",
+    status: "Released on the iOS App Store",
     format: "phone",
-    tint: "245,158,11",
     summary:
       "A social networking app for the Ethiopian and Habesha community in the US. I took it from concept to release on the iOS App Store.",
     problem:
@@ -44,104 +143,11 @@ export const projects: Project[] = [
     stack: ["Flutter", "Dart", "Firebase", "Provider", "RxDart", "Geolocator", "Google ML Kit"],
     cover: "/projects/sefere-social/swipe.png",
     screenshots: [
-      "/projects/sefere-social/swipe.png",
-      "/projects/sefere-social/events.png",
-      "/projects/sefere-social/services.png",
-      "/projects/sefere-social/network.png",
-      "/projects/sefere-social/chat.png",
-    ],
-  },
-  {
-    slug: "doulado",
-    title: "Doulado",
-    client: "Doulado",
-    location: "Wyoming, USA",
-    role: "Flutter Developer, full-time",
-    period: "Mar – Jul 2026",
-    badge: "Web → Mobile",
-    format: "phone",
-    tint: "129,140,248",
-    summary:
-      "Moved a clinical practice management web platform to a cross-platform Flutter app, with modules for scheduling, clinical notes, invoicing, secure chat and telehealth video.",
-    problem:
-      "Doulas and birth workers were managing clients, scheduling, invoicing, chat and telehealth across separate tools, which took time away from their clients.",
-    built: [
-      "Moved the web platform to a cross-platform Flutter app",
-      "11 feature modules in a feature-first structure",
-      "Scheduling, clinical notes with rich text, and invoicing",
-      "Secure real-time chat over Server-Sent Events",
-      "Telehealth video sessions",
-      "Worked across the Node.js, Express and PostgreSQL backend that powers the app",
-    ],
-    stack: ["Flutter", "Dart", "Riverpod", "Dio", "Freezed", "SSE", "Flutter Quill", "Node.js", "Express", "PostgreSQL"],
-    cover: "/projects/doulado/doulado_dashboard.jpg",
-    screenshots: [
-      "/projects/doulado/doulado_dashboard.jpg",
-      "/projects/doulado/doulado_profile.jpg",
-      "/projects/doulado/doulado_chat.jpg",
-      "/projects/doulado/doulado_settings.jpg",
-    ],
-  },
-  {
-    slug: "hababond",
-    title: "Hababond",
-    client: "Hababond Inc.",
-    location: "Toronto, Canada",
-    role: "Mobile App Developer, full-time",
-    period: "Jul – Nov 2026",
-    badge: "iOS · Android",
-    format: "phone",
-    tint: "96,165,250",
-    summary:
-      "Worked on the iOS and Android apps of a social and dating platform built on Firebase: real-time chat and video calling, plus stability and performance work.",
-    problem:
-      "A growing social and dating platform needed reliable real-time features and a stable app on both iOS and Android.",
-    built: [
-      "Worked on the iOS and Android apps of the dating platform",
-      "Real-time chat and video calling",
-      "Map-based discovery and in-app purchases",
-      "Face verification with ML Kit to reduce fake profiles",
-      "Improved app stability and performance",
-      "Kept a large set of third-party libraries up to date",
-    ],
-    stack: ["Flutter", "Firebase", "BLoC", "WebRTC", "Google Maps", "ML Kit", "In-App Purchases"],
-    cover: "/projects/hababondlite/home_discovery.jpg",
-    screenshots: [
-      "/projects/hababondlite/home_discovery.jpg",
-      "/projects/hababondlite/swipe_card.png",
-      "/projects/hababondlite/matches.png",
-      "/projects/hababondlite/filters.png",
-      "/projects/hababondlite/account.png",
-    ],
-  },
-  {
-    slug: "hababond-social",
-    title: "Hababond Social",
-    client: "Hababond Inc.",
-    location: "Toronto, Canada",
-    role: "Mobile App Developer, full-time",
-    period: "Jul – Nov 2026",
-    badge: "Social + Marketplace",
-    format: "phone",
-    tint: "52,211,153",
-    summary:
-      "A social media and marketplace app with feeds, listings, real-time messaging and chat about items for sale.",
-    problem:
-      "Users wanted social feeds and a marketplace in one app, with messaging tied to the items they were buying and selling.",
-    built: [
-      "Worked on a 9-module, feature-first Flutter app",
-      "Social feeds and user profiles",
-      "Marketplace listings and product pages",
-      "Real-time messaging and item chat",
-    ],
-    stack: ["Flutter", "Provider", "REST API", "WebSockets"],
-    cover: "/projects/hababond-social/feed.png",
-    screenshots: [
-      "/projects/hababond-social/feed.png",
-      "/projects/hababond-social/marketplace.png",
-      "/projects/hababond-social/product_detail.png",
-      "/projects/hababond-social/messages.png",
-      "/projects/hababond-social/profile.png",
+      { src: "/projects/sefere-social/swipe.png", alt: "Sefere Social profile card with swipe actions" },
+      { src: "/projects/sefere-social/events.png", alt: "Sefere Social community events list" },
+      { src: "/projects/sefere-social/services.png", alt: "Sefere Social services directory" },
+      { src: "/projects/sefere-social/network.png", alt: "Sefere Social network screen" },
+      { src: "/projects/sefere-social/chat.png", alt: "Sefere Social chat conversation" },
     ],
   },
   {
@@ -151,9 +157,9 @@ export const projects: Project[] = [
     location: "USA",
     role: "Full-Stack Developer",
     period: "Dec 2025 – Mar 2026",
-    badge: "Web · Multi-role",
+    year: "2025–26",
+    what: "Multi-role web portal for the Sefere platform",
     format: "desktop",
-    tint: "245,158,11",
     summary:
       "A multi-role web portal for the Sefere platform with dashboards for admins, organizers, professionals and advertisers, in English and Amharic.",
     problem:
@@ -168,11 +174,11 @@ export const projects: Project[] = [
     stack: ["Next.js", "React", "TypeScript", "Firebase Auth", "Firestore", "Cloud Functions", "Tailwind CSS"],
     cover: "/projects/sefere-web/hero_en.png",
     screenshots: [
-      "/projects/sefere-web/hero_en.png",
-      "/projects/sefere-web/hero_am.png",
-      "/projects/sefere-web/discover.png",
-      "/projects/sefere-web/features.png",
-      "/projects/sefere-web/portal_selection.png",
+      { src: "/projects/sefere-web/hero_en.png", alt: "Sefere Web Portal home page in English" },
+      { src: "/projects/sefere-web/hero_am.png", alt: "Sefere Web Portal home page in Amharic" },
+      { src: "/projects/sefere-web/discover.png", alt: "Sefere Web Portal discover section" },
+      { src: "/projects/sefere-web/features.png", alt: "Sefere Web Portal features section" },
+      { src: "/projects/sefere-web/portal_selection.png", alt: "Sefere Web Portal screen for choosing a portal by role" },
     ],
   },
   {
@@ -182,9 +188,9 @@ export const projects: Project[] = [
     location: "USA",
     role: "Frontend Developer",
     period: "Dec 2025 – Mar 2026",
-    badge: "Design tool",
+    year: "2025–26",
+    what: "Visual theme editor that exports design tokens",
     format: "desktop",
-    tint: "244,114,182",
     summary:
       "A visual theme editor that previews colour, type, layout and motion changes live, and exports design tokens for the Sefere mobile and web apps.",
     problem:
@@ -197,17 +203,14 @@ export const projects: Project[] = [
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion"],
     cover: "/projects/sefere-theme-studio/colors.png",
     screenshots: [
-      "/projects/sefere-theme-studio/colors.png",
-      "/projects/sefere-theme-studio/typography.png",
-      "/projects/sefere-theme-studio/layout.png",
-      "/projects/sefere-theme-studio/motion.png",
-      "/projects/sefere-theme-studio/presets.png",
+      { src: "/projects/sefere-theme-studio/colors.png", alt: "Sefere Theme Studio colour editor" },
+      { src: "/projects/sefere-theme-studio/typography.png", alt: "Sefere Theme Studio typography editor" },
+      { src: "/projects/sefere-theme-studio/layout.png", alt: "Sefere Theme Studio layout editor" },
+      { src: "/projects/sefere-theme-studio/motion.png", alt: "Sefere Theme Studio motion editor" },
+      { src: "/projects/sefere-theme-studio/presets.png", alt: "Sefere Theme Studio theme presets" },
     ],
   },
 ];
-
-export const featuredSlug = "sefere-social";
-export const homeGridSlugs = ["doulado", "hababond"];
 
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);

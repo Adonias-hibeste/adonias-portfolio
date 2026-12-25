@@ -1,102 +1,112 @@
 export const site = {
   name: "Adonias Hibeste",
   role: "Full-Stack AI Developer",
-  tagline: "I build AI agents and the apps around them.",
   description:
     "Full-Stack AI Developer building AI agents, RAG chatbots and AI-powered web and mobile apps. Shipped products for clients in the US, Canada and Romania.",
+  city: "Addis Ababa",
   location: "Addis Ababa, Ethiopia",
   timezone: "UTC+3",
   email: "adonias.software.developer@gmail.com",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://adonias-hibeste.vercel.app",
   cv: "/cv/Adonias_Hibeste_CV.pdf",
-  portrait: "/images/portrait.jpg",
-  avatar: "/images/avatar.jpg",
+  /** The photo in the opening. The slot is left out until this file exists in public/. */
+  photo: "/images/adonias.jpg",
+  /** Used only for link previews (Open Graph). */
+  ogImage: "/images/portrait.jpg",
   links: {
     linkedin: "https://www.linkedin.com/in/adonias-hibeste",
     github: "https://github.com/Adonias-hibeste",
+    /** Add the Upwork profile address here. The Upwork links are left out while this is empty. */
+    upwork: "",
   },
 } as const;
 
-export const stats = [
-  { value: "4", label: "client products" },
-  { value: "iOS", label: "app released on App Store" },
-  { value: "5★", label: "Upwork reviews" },
-  { value: "UTC+3", label: "Addis Ababa" },
-] as const;
+/** The opening sentences. Draft text from the design spec; the owner must approve it. */
+export const opening = {
+  statements: [
+    "I'm Adonias Hibeste, a full-stack AI developer in Addis Ababa.",
+    "I build AI agents, document assistants, and the web and mobile apps around them.",
+    "Since 2025 I've built mobile apps with client teams, and AI products of my own.",
+  ],
+  availability: "Open to remote roles and freelance projects. UTC+3.",
+} as const;
 
-export const stack = [
-  "TypeScript",
-  "Node.js",
-  "Express",
-  "OpenAI",
-  "Claude",
-  "Gemini",
-  "OpenRouter",
-  "pgvector",
-  "Supabase",
-  "PostgreSQL",
-  "Firebase",
-  "Flutter",
-  "React Native",
-  "Swift",
-  "Docker",
-  "Git",
+/** Each service names the project that shows it. Leave `shownIn` out when no project on the site shows it yet. */
+export const services: readonly {
+  name: string;
+  line: string;
+  shownIn?: { label: string; href: string };
+}[] = [
+  {
+    name: "AI agents",
+    line: "Agents that use LLM APIs and tool calling to carry out a task.",
+  },
+  {
+    name: "Document assistants",
+    line: "Chatbots that answer only from your documents and show where each answer came from.",
+    shownIn: { label: "the assistant on this site", href: "/ask" },
+  },
+  {
+    name: "Web apps",
+    line: "Next.js apps with sign-in, user roles and a database behind them.",
+    shownIn: { label: "Sefere Web Portal", href: "/work/sefere-web" },
+  },
+  {
+    name: "Mobile apps",
+    line: "Flutter and React Native apps for iOS and Android, through to App Store release.",
+    shownIn: { label: "Sefere Social", href: "/work/sefere-social" },
+  },
+];
+
+export const howIWork = [
+  "I agree the scope in writing before I start.",
+  "I share working demos often, not just status messages.",
+  "I test AI features against a set of real questions before launch.",
+  "I hand over the code in your repository, with a README and notes.",
 ] as const;
 
 export const experience = [
   {
     period: "Jul – Nov 2026",
-    title: "Mobile App Developer",
+    role: "Mobile App Developer, full-time",
     company: "Hababond Inc.",
-    meta: "Full-time · Remote, Toronto, Canada",
+    place: "Remote · Toronto, Canada",
   },
   {
     period: "Mar – Jul 2026",
-    title: "Flutter Developer",
+    role: "Flutter Developer, full-time",
     company: "Doulado",
-    meta: "Full-time · Remote, Wyoming, USA",
+    place: "Remote · Wyoming, USA",
   },
   {
     period: "Dec 2025 – Mar 2026",
-    title: "Flutter Developer",
+    role: "Flutter Developer, contract",
     company: "Sefere",
-    meta: "Contract · Remote, USA",
+    place: "Remote · USA",
   },
   {
     period: "Aug – Dec 2025",
-    title: "Mobile App Developer & Support",
+    role: "Mobile App Developer & Support, contract",
     company: "Dopebase",
-    meta: "Contract · Remote, Romania",
+    place: "Remote · Romania",
   },
 ] as const;
 
-export const workProcess = [
+export const education = [
   {
-    title: "Scope in writing",
-    body: "Before I start, you get a short plan: what I'll build, what's out of scope and when you'll see it.",
-    icon: "clipboard",
-  },
-  {
-    title: "Working demos",
-    body: "You see real, running progress often, not just status messages.",
-    icon: "play",
-  },
-  {
-    title: "AI that's tested",
-    body: "AI features get a test set of real questions, so we know they answer correctly before launch.",
-    icon: "check",
-  },
-  {
-    title: "Clean handover",
-    body: "Code in your repo, a README and notes, so your team can keep going without me.",
-    icon: "book",
+    period: "Graduated Jun 2025",
+    role: "BSc, Electrical and Computer Engineering",
+    company: "Arba Minch University",
+    place: "Ethiopia",
   },
 ] as const;
 
-export const reviews = [
-  { image: "/testimonials/testimonial_1.png", project: "Dating app", date: "Mar – Apr 2026", width: 1024, height: 330 },
-  { image: "/testimonials/testimonial_3.png", project: "Social media app", date: "Jan – Feb 2026", width: 1024, height: 330 },
-  { image: "/testimonials/testimonial_4.png", project: "Flutter migration", date: "Apr 2026", width: 1024, height: 229 },
-  { image: "/testimonials/testimonial_2.png", project: "Delivery app", date: "Dec 2025", width: 1024, height: 325 },
-  { image: "/testimonials/testimonial_5.png", project: "Senior mobile app developer", date: "Nov – Dec 2025", width: 1024, height: 283 },
-] as const;
+export const assistant = {
+  sentence:
+    "The assistant on this site answers questions about my work from my CV and project write-ups, as a working sample of the AI chatbots I build.",
+  link: "Ask the assistant",
+} as const;
+
+export const contact = {
+  sentence: "Tell me what you want to build, and I'll reply with how I'd approach it and what I'd need from you.",
+} as const;

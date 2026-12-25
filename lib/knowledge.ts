@@ -103,7 +103,7 @@ const base: Chunk[] = [
     id: "reviews",
     source: "Upwork reviews",
     title: "Client reviews",
-    text: "His Upwork reviews are five stars, for work including a dating app, a social media app, a Flutter migration and a delivery app. Unedited screenshots are in the Reviews section of this site.",
+    text: "His Upwork reviews are five stars, for work including a dating app, a social media app, a Flutter migration and a delivery app.",
     keywords: ["review", "reviews", "rating", "testimonial", "testimonials", "feedback", "stars", "upwork", "clients", "reputation"],
   },
   {
@@ -135,7 +135,7 @@ const experienceChunk: Chunk = {
   title: "Work history",
   text:
     "Work history: " +
-    experience.map((e) => `${e.title} at ${e.company}, ${e.period} (${e.meta})`).join("; ") +
+    experience.map((e) => `${e.role} at ${e.company}, ${e.period} (${e.place})`).join("; ") +
     ".",
   keywords: ["experience", "history", "jobs", "employers", "companies", "career", "timeline", "years", "worked", "before", "previous", "past", "where"],
 };
