@@ -1,8 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/inter";
-import "@fontsource-variable/jetbrains-mono";
+import { JetBrains_Mono, Schibsted_Grotesk } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
+
+// next/font downloads the files at build time and serves them from this site.
+const schibsted = Schibsted_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-schibsted",
+  display: "swap",
+  fallback: ["system-ui", "sans-serif"],
+});
+
+// Only for real code or command text inside case studies, so it is not preloaded.
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-jetbrains",
+  display: "swap",
+  preload: false,
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -28,20 +45,19 @@ export const metadata: Metadata = {
     title: `${site.name} — ${site.role}`,
     description: site.description,
     siteName: site.name,
-    images: [{ url: site.portrait, width: 943, height: 1200, alt: site.name }],
+    images: [{ url: site.ogImage, width: 943, height: 1200, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
     title: `${site.name} — ${site.role}`,
     description: site.description,
-    images: [site.portrait],
+    images: [site.ogImage],
   },
-  alternates: { canonical: "/" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0c",
-  colorScheme: "dark",
+  themeColor: "#f6f7f8",
+  colorScheme: "light",
 };
 
 const personJsonLd = {
@@ -51,7 +67,7 @@ const personJsonLd = {
   jobTitle: site.role,
   email: `mailto:${site.email}`,
   url: site.url,
-  image: `${site.url}${site.portrait}`,
+  image: `${site.url}${site.ogImage}`,
   address: { "@type": "PostalAddress", addressLocality: "Addis Ababa", addressCountry: "ET" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Arba Minch University" },
   sameAs: [site.links.linkedin, site.links.github],
@@ -60,12 +76,9 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className="font-sans" suppressHydrationWarning>
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-ink"
-        >
+    <html lang="en" className={`${schibsted.variable} ${jetbrains.variable}`} suppressHydrationWarning>
+      <body suppressHydrationWarning>
+        <a href="#main" className="skip-link">
           Skip to content
         </a>
         {children}
