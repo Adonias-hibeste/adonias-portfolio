@@ -231,6 +231,7 @@
     background: var(--text);
     color: var(--bg);
     font-weight: 500;
+    text-align: left;
     text-decoration-line: none;
     transition: background-color var(--ease);
   }
