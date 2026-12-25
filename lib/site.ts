@@ -7,7 +7,7 @@ export const site = {
   location: "Addis Ababa, Ethiopia",
   timezone: "UTC+3",
   email: "adonias.software.developer@gmail.com",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://adonias-portfolio.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://adonias-hibeste.vercel.app",
   cv: "/cv/Adonias_Hibeste_CV.pdf",
   portrait: "/images/portrait.jpg",
   avatar: "/images/avatar.jpg",
