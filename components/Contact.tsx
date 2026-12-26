@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { contact, site } from "@/lib/site";
 import { ProfileLinks } from "./ProfileLinks";
 import { Section } from "./Section";
@@ -14,13 +15,12 @@ export function Contact() {
       <p className="mt-6">
         <a href={`mailto:${site.email}`} className="statement">
           {parts.map((part, i) => (
-            <span key={part}>
-              {part}
-              {i < parts.length - 1 && "."}
+            <Fragment key={part}>
+              {i < parts.length - 1 ? `${part}.` : part}
               <wbr />
-            </span>
+            </Fragment>
           ))}
-          @{domain}
+          {`@${domain}`}
         </a>
       </p>
       <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
