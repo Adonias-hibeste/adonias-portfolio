@@ -24,7 +24,7 @@ It sits near the top of the home page. It is a small RAG system, built from scra
 2. **Retrieval** — `lib/retrieval.ts`. A BM25 search over the knowledge base with keyword boosting. No vector DB needed at this size.
 3. **Generation** — `app/api/chat/route.ts`. Sends the top 3 passages to an LLM with strict "answer only from context" rules and streams the answer back word by word. Each answer shows its sources as links: the CV, a case study page, or a section of the site.
 4. **Guardrails** — questions that don't match the knowledge base never reach the LLM; the assistant says it doesn't know. Rate limit: 20 questions per 10 minutes per IP. Questions capped at 500 characters.
-5. **Evals** — `npm run eval` runs 30 visitor questions and checks the right passage is retrieved (including off-topic questions that must be refused).
+5. **Evals** — `npm run eval` runs 42 visitor questions, 12 of them in Amharic, and checks the right passage is retrieved (including off-topic questions that must be refused).
 
 ### Turn on the LLM
 
@@ -40,6 +40,15 @@ Any OpenAI-compatible API works (OpenRouter, OpenAI, Groq, Together…).
 **Without a key the assistant still works:** it answers with the best matching passage.
 
 On Vercel, add the same variables under Project → Settings → Environment Variables.
+
+### Amharic questions
+
+The assistant also answers questions written in Amharic.
+
+- `lib/retrieval.am.ts` maps Amharic word stems to the English search words, so the same search finds the passage.
+- `lib/knowledge.am.ts` holds the answers, written by hand in Amharic, one for each passage.
+- The free model writes broken Amharic, so it is not used for Amharic. To let a model write these answers too,
+  set `LLM_MODEL_AM` to the name of one that writes good Amharic. Without it nothing Amharic is sent to a model.
 
 ## The contact form
 
@@ -70,6 +79,13 @@ The brand colour is emerald, with lime for small details on it. It fills the ban
 page, the image wells and the primary button. To change it, change `--accent`, `--band`, `--band-label` and
 `--band-detail` at the top of `app/globals.css`.
 
+### Light and dark
+
+The site starts in the theme the visitor's device uses. The sun and moon button in the header changes it, and
+the choice is kept in the browser. Both sets of colours are at the top of `app/globals.css`. The dark set is
+written twice, once for the button and once for the device setting, so change both.
+The assistant window is dark in both themes. Its colours are under `.chat` in the same file.
+
 ## Pages
 
 | Address | What it is |
@@ -77,6 +93,10 @@ page, the image wells and the primary button. To change it, change `--accent`, `
 | `/` | Home: opening, facts band, Ask this site, Selected work, Client work, How I can help, Proof, Questions clients ask, About, Contact band with the form |
 | `/work` | All work: every project, newest first, as large screenshots with filter chips |
 | `/work/<slug>` | A case study |
+| `/am`, `/am/work`, `/am/work/<slug>` | The same pages in Amharic |
+
+Each page is written once, in `components/pages/Pages.tsx`, and takes the language as a setting. The route files
+in `app/(en)` and `app/(am)` only choose the language. The link in the header opens the same page in the other language.
 
 ## Edit content
 
@@ -84,6 +104,12 @@ page, the image wells and the primary button. To change it, change `--accent`, `
 |---|---|
 | Name, email, links, opening text, the six facts, assistant text, services, About paragraphs, experience, contact text | `lib/site.ts` |
 | Client projects | `lib/projects.ts` |
+| Your photo, and the small round one in the assistant | `public/images/adonias.jpg` and `public/images/adonias-avatar.jpg` |
+| Labels and button texts in English | `lib/text.ts` |
+| All page text in Amharic | `lib/text.am.ts` |
+| Client projects in Amharic | `lib/projects.am.ts` |
+| The assistant's answers in Amharic | `lib/knowledge.am.ts` |
+| Amharic words the assistant understands | `lib/retrieval.am.ts` |
 | What the assistant knows about Adonias | `lib/knowledge.ts` (projects, reviews and questions are added automatically) |
 | Colours, type, spacing | `app/globals.css` |
 | CV PDF | `public/cv/Adonias_Hibeste_CV.pdf` |
@@ -98,7 +124,6 @@ A section is left out while its file is missing. Nothing shows a placeholder.
 |---|---|---|
 | `content/case-studies/*.md` | Product case studies | Selected work, All work, the case study pages, the assistant |
 | `public/work/<slug>/` | `cover.png` (or `.jpg`, `.webp`), other screenshots, `clip.mp4`, `clip.vtt` | Cards, All work, the case study page |
-| `public/images/adonias.jpg` | The photo | The opening, as the right column, cropped to 4:5 |
 | `content/upwork.json` | Badge, job success, jobs, hours, profile link | Proof, and the Upwork link in Contact |
 | `content/reviews.json` | Quote, name, role, source, date | Proof (the first three are shown) |
 | `content/faq.md` | Questions and answers | Questions clients ask (the first five are shown) |
@@ -191,6 +216,7 @@ Its answer.
 1. Put screenshots in `public/projects/<slug>/`.
 2. Add an entry to `projects` in `lib/projects.ts`, with `type`, `category` and alt text for each screenshot.
 3. Add keywords for it in `projectKeywords` in `lib/knowledge.ts`, then `npm run eval`.
+4. Add its Amharic text in `lib/projects.am.ts` and its Amharic passage in `lib/knowledge.am.ts`.
 
 The home page shows one card for each client. The list is `homeClientSlugs` in `lib/projects.ts`.
 
@@ -208,7 +234,7 @@ Set `NEXT_PUBLIC_SITE_URL` to your final domain so SEO links are correct.
 
 ## Motion and accessibility
 
-Links, buttons and card borders change colour over 120 ms. Nothing else moves, and that change is
-switched off for visitors who set "reduce motion" on their device.
+Links, buttons and card borders change colour over 120 ms. Three dots move while the assistant prepares an
+answer. Nothing else moves, and both are switched off for visitors who set "reduce motion" on their device.
 Every page has a skip link, one `h1`, and a visible focus ring on every link and control.
 The mobile menu and the work filter are plain buttons, so they work by keyboard.

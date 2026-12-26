@@ -107,24 +107,49 @@ andrejgajdos.com/projects again:
 
 What follows from the colour:
 - Emerald replaces the spec's cobalt accent. It is the band, the image wells, the primary button and the focus ring. The spec's rule that the accent appears in three places only no longer holds.
-- Lime is used only on the band, for the small labels, the availability dot and link hover. It is a twelfth colour, outside the spec.
+- In the light theme lime is used only on the band and in the assistant window. It is outside the spec.
 - Why emerald: it reads as a colour and not as black, it is far from the blue most developer sites use, app screenshots of any colour sit well on it, and light text on it reaches 7.6 : 1.
 - The header button and the chosen filter chip stay ink, so they stand out on the band.
 - The focus ring is light on the band and emerald everywhere else, because an emerald ring cannot be seen on emerald.
-- The availability dot is light, for the same reason.
 - Contrast on the band: text 7.6 : 1, tinted text 6.4 : 1, lime labels 6.4 : 1.
 - To change the brand colour, change `--accent`, `--band`, `--band-label` and `--band-detail` in `app/globals.css`.
 
 Sizes, spacing and radius still come from sections 4 to 6.
 
+In the evening the owner asked for the photo, a better looking assistant that is not white, Amharic, and a
+light and dark mode:
+
+| Before | Now | Why |
+|---|---|---|
+| No photo | The owner's portrait in the opening, in the assistant's title bar, in the browser tab and in link previews | The owner supplied the photo. It is `public/images/adonias.jpg`; the round one is cut from it |
+| The assistant was a white card | A dark green window in both themes, with the photo, a lime ring, message bubbles and a lime "Ask" button | The owner did not like it white. It is still not a terminal: normal type, no fake prompt |
+| Light only | Light and dark. The first visit follows the device, the button in the header changes it, the choice is kept | The owner asked. The spec is light only |
+| English only | Every page also in Amharic under `/am`, with a link in the header to the same page in the other language | The owner asked |
+
+### The dark theme
+- The emerald band stays the same in both themes. The page around it goes near black with a green tint, `#0D1311`.
+- Emerald is too dark to read on that, so the accent becomes the lime `#C8F31D`: the primary button and the focus ring.
+- A short script in the page head sets the theme before anything is drawn, so there is no flash.
+  The "not found" page is drawn in the browser, so there the button sets it just before the first paint.
+
+### Amharic
+- The Amharic text was written with the site, not by the owner. The owner should read it before it goes live.
+- The owner's name stays in Latin letters until the owner gives the Amharic spelling.
+- Letters are Noto Sans Ethiopic, loaded only on the Amharic pages. It adds about 200 KB there.
+  Headings are a little smaller and lines looser, because Ethiopic letters are taller.
+- The free model wrote broken Amharic and sometimes nothing. So Amharic questions are matched with a word list
+  and answered with passages written by hand. `LLM_MODEL_AM` turns on a model for them.
+- The case study files in `content/` have one language. They will show as written on both sides.
+
 ### The chat window
 - Title bar with the assistant's name, what it answers from, and a "Live" chip.
 - The conversation starts with a greeting and three suggested questions. It scrolls inside the window, so the page never jumps.
-- The visitor's question sits in a `--surface` block. The answer follows, then its sources as chips that link to the CV, a case study or a section.
+- The visitor's question sits in an emerald bubble on the right, the answer in a dark bubble on the left, then its sources as chips that link to the CV, a case study or a section.
 - When the model says it does not have the answer, no sources are shown.
 - "Stop" replaces "Ask" while an answer is arriving. "Start a new chat" clears the window.
 - A screen reader hears each answer once, when it is complete, not word by word.
-- The "Ask" button is ink, so the emerald primary button stays the only one on the screen.
+- The "Ask" button is lime. It is the main action inside the window.
+- Three dots move while an answer is being prepared. It is the only animation on the site and it is off for "reduce motion".
 
 ### The contact form
 - Visible labels above every field. Errors appear under the field, are tied to it for screen readers, and focus moves to the first one.
@@ -134,7 +159,7 @@ Sizes, spacing and radius still come from sections 4 to 6.
 ## Checks after the rebuild
 
 Run on the production build, served locally, on 26 December 2026.
-Pages: `/`, `/work`, the six `/work/<slug>` pages and the 404 page.
+Pages: `/`, `/work`, the six `/work/<slug>` pages and the 404 page, in English and in Amharic, in the light and the dark theme.
 
 ### Screenshots
 Every page was captured at 320, 390, 768 and 1440 px and compared with the spec.
@@ -142,16 +167,16 @@ The sections that need content files were checked with temporary sample files, w
 
 ### Rules measured in the browser
 Checked at 320, 390, 768 and 1440 px on every page. Result: no problems found.
-- Every colour is one of the eleven tokens. White is used on cards, card-style buttons, chips that are links or buttons, and the inputs.
-- Emerald appears on the band, the image wells, the primary button and the focus ring. Lime appears only on the band.
+- Every colour is one of the tokens of its theme, or of the assistant window. In the light theme white is used on cards, card-style buttons, chips that are links or buttons, and the inputs.
+- In the light theme emerald appears on the band, the image wells, the primary button, the visitor's chat bubbles and the focus ring.
 - No two primary buttons share a screen. The home page has one at the top and one in the contact form.
-- No text under 14 px. No uppercase text. All text is left-aligned. Reading text is no wider than 66ch.
-- Radius is 8 px or, on chips, 4 px. No shadows, gradients, blur or running animations.
+- No text under 14 px. No uppercase text. All text is left-aligned, except the visitor's chat bubbles. Reading text is no wider than 66ch.
+- Radius is 8 px or, on chips, 4 px. The photo in the assistant is round. No shadows, gradients, blur or animations running when the page is idle.
 - The only sticky element is the header. The only transitions are colour changes of 120 ms.
-- One `h1` per page. Every image has alt text, a width and height, and a 1 px border.
+- One `h1` per page. Every image has a width, a height and a border. Every image has alt text except the small photo in the assistant, which is decoration.
 - No sideways scroll at 320 px or at 200% zoom.
-- Every link and control is reached with the Tab key and shows the 2 px emerald ring.
-  The ring is light on the band. The first stop is the skip link. The home page has 34 stops at 1440 px.
+- Every link and control is reached with the Tab key and shows the 2 px ring.
+  The ring is emerald in the light theme, lime in the dark theme and in the assistant, and light on the band. The first stop is the skip link.
 - The canonical and Open Graph address use `adonias-hibeste.vercel.app`, the live address.
 
 ### Links
@@ -166,6 +191,9 @@ link could not be verified by script.
   service rejects, the form says the message could not be sent and offers the email address.
   The "Message sent" screen was checked with a simulated success. The route rejects bad input, ignores the
   hidden-field trap, and limits a sender to 5 messages an hour.
+- Theme button: changes the theme, and the choice stays after a reload and on other pages.
+- Language link: opens the same page in the other language and keeps the theme.
+- Amharic: a typed question gets an Amharic answer with a linked source, an off-topic one is refused, and the form shows its errors in Amharic.
 - Not tested: a real delivery to the inbox. That needs a real Resend key.
 - Without a key: the button opens a `mailto:` link with the subject and message filled in.
 
@@ -173,28 +201,26 @@ link could not be verified by script.
 
 | Page | Mode | Performance | Accessibility | Best practices | SEO | LCP | CLS | Blocking time |
 |---|---|---|---|---|---|---|---|---|
-| `/` | mobile | 100 | 100 | 100 | 100 | 0.8 s | 0 | 0 ms |
+| `/` | mobile | 100 | 100 | 100 | 100 | 1.1 s | 0 | 0 ms |
 | `/work` | mobile | 100 | 100 | 100 | 100 | 0.8 s | 0 | 0 ms |
-| `/work/hababond` | mobile | 100 | 100 | 100 | 100 | 0.8 s | 0 | 0 ms |
-| `/work/hababond-social` | mobile | 100 | 100 | 100 | 100 | 1.2 s | 0 | 0 ms |
 | `/work/doulado` | mobile | 100 | 100 | 100 | 100 | 0.8 s | 0 | 0 ms |
-| `/work/sefere-social` | mobile | 100 | 100 | 100 | 100 | 0.8 s | 0 | 0 ms |
-| `/work/sefere-web` | mobile | 100 | 100 | 100 | 100 | 1.2 s | 0 | 0 ms |
-| `/work/sefere-theme-studio` | mobile | 100 | 100 | 100 | 100 | 1.2 s | 0 | 0 ms |
-| `/` | desktop | 100 | 100 | 100 | 100 | 0.2 s | 0 | 0 ms |
-| `/work` | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | 0 ms |
+| `/work/hababond-social` | mobile | 100 | 100 | 100 | 100 | 1.2 s | 0 | 0 ms |
+| `/am` | mobile | 100 | 100 | 100 | 100 | 1.4 s | 0 | 0 ms |
+| `/am/work` | mobile | 100 | 100 | 100 | 100 | 0.9 s | 0 | 0 ms |
+| `/am/work/doulado` | mobile | 100 | 100 | 100 | 100 | 0.9 s | 0 | 0 ms |
+| `/am/work/sefere-social` | mobile | 100 | 100 | 100 | 100 | 0.9 s | 0 | 0 ms |
+| `/` | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | 0 ms |
+| `/am` | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | 0 ms |
 
 These are lab numbers from a local server. INP cannot be measured in a lab run; blocking time is its
 nearest lab measure. Run Lighthouse again on the live address after deploying.
 
 ### axe-core 4.14.1
 Rules: WCAG 2.0, 2.1 and 2.2 at levels A and AA, plus best practices.
-Every page at 390 and 1440 px: 0 violations.
-One item was left for manual review on the home page at 390 px: the small line in the chat title bar,
-because the window overlaps the band. It is `--text-3` on the white card, 5.5 : 1, which passes.
+18 pages at 390 and 1440 px in both themes, 72 views: 0 violations.
 
 ### The assistant
-- `npm run eval`: 30 of 30 questions retrieve the right passage, and the off-topic questions are refused.
+- `npm run eval`: 42 of 42 questions, 12 of them in Amharic, retrieve the right passage, and the off-topic questions are refused.
 
 ## Compared with the reference, martinkogut.de/en
 
@@ -206,17 +232,15 @@ build on a local server, so the speed numbers favour this build and must be meas
 | Lighthouse mobile: performance, accessibility, best practices, SEO | 100, 100, 100, 100 | 98, 96, 81, 100 |
 | Lighthouse desktop: the same four | 100, 100, 100, 100 | 92, 96, 81, 100 |
 | axe-core violations | 0 | 2 rules: colour contrast on 3 elements, and a label that does not match its visible text |
-| Page weight | 251 KB | 2,214 KB |
+| Page weight | 273 KB, 470 KB in Amharic | 2,214 KB |
 | Smallest text | 14 px | 12 px |
 | Form fields | Visible labels, errors tied to fields | Placeholder text in place of labels |
 | Assistant answers | Sources are links to the CV or the case study | Sources shown |
 
 Where the reference is still ahead, all of it content the owner has to supply:
-- A large photo in the opening.
 - Project cards with a real result and a flow diagram.
 - A "Book a call" link.
 - A form that already delivers to an inbox.
-- Two languages.
 
 ## Content still needed from the owner
 
@@ -224,7 +248,6 @@ Where the reference is still ahead, all of it content the owner has to supply:
 |---|---|
 | `content/case-studies/*.md` and `public/work/<slug>/cover.png` | Selected work, product rows on `/work`, product case study pages, the AI filters |
 | `public/work/<slug>/clip.mp4` and `clip.vtt` | The video at the top of a case study |
-| `public/images/adonias.jpg` | The photo column in the opening |
 | `content/upwork.json` | The Upwork facts line and profile link |
 | `content/reviews.json` | The reviews in Proof |
 | `content/faq.md` | Questions clients ask |
