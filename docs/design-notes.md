@@ -77,11 +77,39 @@ Nothing was copied from the reference sites: no layout pixel for pixel, text, im
 - Sefere Web Portal and Sefere Theme Studio are web apps that fit none of the four filters, so they show under "All" only.
 - Phone screenshots are shown three side by side in a 16:10 well, so the list keeps one image shape.
 - Until there is a product case study, the "All work" link sits under Client work.
-- The "Ask" button in the assistant is a secondary button, so only one primary button is on a screen.
-- The assistant panel and the text input use the 8 px radius.
+- The text inputs use the 8 px radius.
 - The availability dot is cobalt on the ink band, as the spec lists. Its contrast there is 2.3 : 1.
   The word "Now" beside it carries the meaning.
-- Opening text, the service lines and the three About paragraphs are drafts that the owner must approve.
+- Opening text, the service lines, the three About paragraphs, the assistant's greeting and the contact hints are drafts that the owner must approve.
+
+## Changes the owner asked for after version 2
+
+On 26 December 2026 the owner compared the build with martinkogut.de/en and asked for its facts band,
+its large assistant window and its contact form, done better. These four points go beyond the
+written spec, at the owner's request:
+
+| Spec, version 2 | Now | Why |
+|---|---|---|
+| Facts strip with three facts | Six facts: the three, plus client teams, education and profile links | The reference shows six. All six are true and already on the site |
+| Assistant in a `--surface` panel | A white card built as a chat window, with its top on the ink band | It reads as a product, not a form. It is light and is not a terminal |
+| The ink band once per page | The band opens the home page (facts and the assistant heading) and closes it (Contact) | The reference closes on a band. It gives the page a clear end |
+| Contact: sentence, email, links | The same, plus a message form in a card, and "It helps to say" hints | A visitor can write without leaving the page |
+
+Everything still uses only the tokens in sections 4 to 6.
+
+### The chat window
+- Title bar with the assistant's name, what it answers from, and a "Live" chip.
+- The conversation starts with a greeting and three suggested questions. It scrolls inside the window, so the page never jumps.
+- The visitor's question sits in a `--surface` block. The answer follows, then its sources as chips that link to the CV, a case study or a section.
+- When the model says it does not have the answer, no sources are shown.
+- "Stop" replaces "Ask" while an answer is arriving. "Start a new chat" clears the window.
+- A screen reader hears each answer once, when it is complete, not word by word.
+- The "Ask" button is ink, so the cobalt primary button stays the only one on the screen.
+
+### The contact form
+- Visible labels above every field. Errors appear under the field, are tied to it for screen readers, and focus moves to the first one.
+- After sending, the form is replaced by a confirmation and focus moves to it.
+- Sending is described in the README. Without a mail key the button opens the visitor's email app instead.
 
 ## Checks after the rebuild
 
@@ -94,23 +122,34 @@ The sections that need content files were checked with temporary sample files, w
 
 ### Rules measured in the browser
 Checked at 320, 390, 768 and 1440 px on every page. Result: no problems found.
-- Every colour is one of the eleven tokens. White is used on cards, card-style buttons and the input only.
+- Every colour is one of the eleven tokens. White is used on cards, card-style buttons, chips that are links or buttons, and the inputs.
 - Cobalt appears on the primary button and the availability dot, and on the focus ring.
-- One primary button and one ink band on the home page. None on the other pages.
+- No two primary buttons share a screen. The home page has one at the top and one in the contact form.
 - No text under 14 px. No uppercase text. All text is left-aligned. Reading text is no wider than 66ch.
 - Radius is 8 px or, on chips, 4 px. No shadows, gradients, blur or running animations.
 - The only sticky element is the header. The only transitions are colour changes of 120 ms.
 - One `h1` per page. Every image has alt text, a width and height, and a 1 px border.
 - No sideways scroll at 320 px or at 200% zoom.
 - Every link and control is reached with the Tab key and shows the 2 px cobalt ring.
-  The first stop is the skip link.
+  The first stop is the skip link. The home page has 34 stops at 1440 px.
 - The canonical and Open Graph address use `adonias-hibeste.vercel.app`, the live address.
 
 ### Links
 Every internal link and anchor answers. GitHub answers. LinkedIn refuses automated checks, so that
 link could not be verified by script.
 
-### Lighthouse 13.9.1, Chrome 159
+### Behaviour tested in a browser
+- Assistant: a suggested question streams an answer with linked sources. A typed question sent with Enter works.
+  An off-topic question is refused. "Stop" keeps the words that had arrived. "Start a new chat" clears the window.
+  The page does not scroll while the conversation does.
+- Form: empty submit shows three errors and focuses the name. A bad email is caught. With a mail key that the
+  service rejects, the form says the message could not be sent and offers the email address.
+  The "Message sent" screen was checked with a simulated success. The route rejects bad input, ignores the
+  hidden-field trap, and limits a sender to 5 messages an hour.
+- Not tested: a real delivery to the inbox. That needs a real Resend key.
+- Without a key: the button opens a `mailto:` link with the subject and message filled in.
+
+### Lighthouse 13.9.1
 
 | Page | Mode | Performance | Accessibility | Best practices | SEO | LCP | CLS | Blocking time |
 |---|---|---|---|---|---|---|---|---|
@@ -124,19 +163,40 @@ link could not be verified by script.
 | `/work/sefere-theme-studio` | mobile | 100 | 100 | 100 | 100 | 1.2 s | 0 | 0 ms |
 | `/` | desktop | 100 | 100 | 100 | 100 | 0.2 s | 0 | 0 ms |
 | `/work` | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | 0 ms |
-| `/work/sefere-web` | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | 0 ms |
 
 These are lab numbers from a local server. INP cannot be measured in a lab run; blocking time is its
 nearest lab measure. Run Lighthouse again on the live address after deploying.
 
 ### axe-core 4.14.1
 Rules: WCAG 2.0, 2.1 and 2.2 at levels A and AA, plus best practices.
-Every page at 390 and 1440 px: 0 violations, and nothing left for manual review.
-The same check on the sample-content build (home, `/work`, a case study with video): 0 violations.
+Every page at 390 and 1440 px: 0 violations.
+One item was left for manual review on the home page at 390 px: the small line in the chat title bar,
+because the window overlaps the band. It is `--text-3` on the white card, 5.5 : 1, which passes.
 
 ### The assistant
-- `npm run eval`: 28 of 28 questions retrieve the right passage, and the two off-topic questions are refused.
-- In the browser, "What has he shipped?" streamed an answer with its sources, and an off-topic question was refused.
+- `npm run eval`: 30 of 30 questions retrieve the right passage, and the off-topic questions are refused.
+
+## Compared with the reference, martinkogut.de/en
+
+Measured on the same day with the same tools. The reference was measured live over the network and this
+build on a local server, so the speed numbers favour this build and must be measured again after deploying.
+
+| Measure | This build, home page | Reference |
+|---|---|---|
+| Lighthouse mobile: performance, accessibility, best practices, SEO | 100, 100, 100, 100 | 98, 96, 81, 100 |
+| Lighthouse desktop: the same four | 100, 100, 100, 100 | 92, 96, 81, 100 |
+| axe-core violations | 0 | 2 rules: colour contrast on 3 elements, and a label that does not match its visible text |
+| Page weight | 193 KB | 2,214 KB |
+| Smallest text | 14 px | 12 px |
+| Form fields | Visible labels, errors tied to fields | Placeholder text in place of labels |
+| Assistant answers | Sources are links to the CV or the case study | Sources shown |
+
+Where the reference is still ahead, all of it content the owner has to supply:
+- A large photo in the opening.
+- Project cards with a real result and a flow diagram.
+- A "Book a call" link.
+- A form that already delivers to an inbox.
+- Two languages.
 
 ## Content still needed from the owner
 
@@ -148,3 +208,5 @@ The same check on the sample-content build (home, `/work`, a case study with vid
 | `content/upwork.json` | The Upwork facts line and profile link |
 | `content/reviews.json` | The reviews in Proof |
 | `content/faq.md` | Questions clients ask |
+| `RESEND_API_KEY` (a setting, not a file) | The contact form sending straight to the inbox |
+| `links.booking` in `lib/site.ts` | The "Book a call" button |

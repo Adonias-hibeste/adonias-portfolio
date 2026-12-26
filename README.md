@@ -22,9 +22,9 @@ It sits near the top of the home page. It is a small RAG system, built from scra
 
 1. **Knowledge base** — `lib/knowledge.ts`. Facts about Adonias come from the CV. Projects are only the ones on the site: the case studies in `content/case-studies/` and the client projects in `lib/projects.ts`. Reviews, Upwork facts and the client questions are added when their files exist in `content/`. A confidential project is never added.
 2. **Retrieval** — `lib/retrieval.ts`. A BM25 search over the knowledge base with keyword boosting. No vector DB needed at this size.
-3. **Generation** — `app/api/chat/route.ts`. Sends the top 3 passages to an LLM with strict "answer only from context" rules and streams the answer back word by word, with sources.
+3. **Generation** — `app/api/chat/route.ts`. Sends the top 3 passages to an LLM with strict "answer only from context" rules and streams the answer back word by word. Each answer shows its sources as links: the CV, a case study page, or a section of the site.
 4. **Guardrails** — questions that don't match the knowledge base never reach the LLM; the assistant says it doesn't know. Rate limit: 20 questions per 10 minutes per IP. Questions capped at 500 characters.
-5. **Evals** — `npm run eval` runs 28 visitor questions and checks the right passage is retrieved (including off-topic questions that must be refused).
+5. **Evals** — `npm run eval` runs 30 visitor questions and checks the right passage is retrieved (including off-topic questions that must be refused).
 
 ### Turn on the LLM
 
@@ -41,6 +41,25 @@ Any OpenAI-compatible API works (OpenRouter, OpenAI, Groq, Together…).
 
 On Vercel, add the same variables under Project → Settings → Environment Variables.
 
+## The contact form
+
+The form in the Contact band sends the message to your inbox through [Resend](https://resend.com), a mail service.
+
+| Variable | Needed | What it is |
+|---|---|---|
+| `RESEND_API_KEY` | Yes | An API key from a Resend account |
+| `CONTACT_TO` | No | Where messages go. Default: the email in `lib/site.ts` |
+| `CONTACT_FROM` | No | The sender. Default: `Portfolio <onboarding@resend.dev>` |
+
+- With the default sender, Resend only delivers to the email address of the Resend account itself.
+  So either open the Resend account with the address in `CONTACT_TO`, or verify a domain in Resend
+  and set `CONTACT_FROM` to an address on it.
+- Set the variables before the build, because the page checks for the key when it is built.
+- **Without a key the form still works:** the button says "Write it in your email app" and opens the
+  visitor's email app with the message filled in.
+- Guards: a hidden field that only automated senders fill, 5 messages per hour per IP, and length limits.
+- To show a "Book a call" button in the Contact band, set `links.booking` in `lib/site.ts`.
+
 ## Design
 
 The design rules are in `PORTFOLIO_DESIGN_SPEC.md` (version 2, "Clear Paper"): colours, type, spacing,
@@ -51,7 +70,7 @@ The tokens live in `app/globals.css`. Measurements and audit scores are in `docs
 
 | Address | What it is |
 |---|---|
-| `/` | Home: opening, facts strip, Ask this site, Selected work, Client work, How I can help, Proof, Questions clients ask, About, Contact |
+| `/` | Home: opening, facts band, Ask this site, Selected work, Client work, How I can help, Proof, Questions clients ask, About, Contact band with the form |
 | `/work` | All work: every project, newest first, with filter chips |
 | `/work/<slug>` | A case study |
 
@@ -59,7 +78,7 @@ The tokens live in `app/globals.css`. Measurements and audit scores are in `docs
 
 | What | File |
 |---|---|
-| Name, email, links, opening text, facts strip, services, About paragraphs, experience | `lib/site.ts` |
+| Name, email, links, opening text, the six facts, assistant text, services, About paragraphs, experience, contact text | `lib/site.ts` |
 | Client projects | `lib/projects.ts` |
 | What the assistant knows about Adonias | `lib/knowledge.ts` (projects, reviews and questions are added automatically) |
 | Colours, type, spacing | `app/globals.css` |
