@@ -20,11 +20,11 @@ npm run build && npm start
 
 It sits near the top of the home page. It is a small RAG system, built from scratch:
 
-1. **Knowledge base** — `lib/knowledge.ts`. Facts about Adonias come from the CV. Projects are only the ones on the site: the case studies in `content/case-studies/` and the client projects in `lib/projects.ts`. Reviews, Upwork facts and the client questions are added when their files exist in `content/`. A confidential project is never added.
+1. **Knowledge base** — `lib/knowledge.ts` cuts the files in `content/` into passages. Facts about Adonias are in `content/profile.md`, in the words of the CV. Projects are the files in `content/case-studies/`. Reviews, Upwork facts and the client questions are added when their files exist. A confidential project is never added.
 2. **Retrieval** — `lib/retrieval.ts`. A BM25 search over the knowledge base with keyword boosting. No vector DB needed at this size.
-3. **Generation** — `app/api/chat/route.ts`. Sends the top 3 passages to an LLM with strict "answer only from context" rules and streams the answer back word by word. Each answer shows its sources as links: the CV, a case study page, or a section of the site.
+3. **Generation** — `app/api/chat/route.ts`. Sends the top 3 passages to an LLM, or the whole case study when the question is about a project, with strict "answer only from context" rules and streams the answer back word by word. Each answer shows its sources as links: the CV, a case study page, or a section of the site.
 4. **Guardrails** — questions that don't match the knowledge base never reach the LLM; the assistant says it doesn't know. Rate limit: 20 questions per 10 minutes per IP. Questions capped at 500 characters.
-5. **Evals** — `npm run eval` runs 42 visitor questions, 12 of them in Amharic, and checks the right passage is retrieved (including off-topic questions that must be refused).
+5. **Evals** — `npm run eval` runs 53 visitor questions, 13 of them in Amharic, and checks the right passage is retrieved (including off-topic questions that must be refused).
 
 ### Turn on the LLM
 
@@ -46,7 +46,7 @@ On Vercel, add the same variables under Project → Settings → Environment Var
 The assistant also answers questions written in Amharic.
 
 - `lib/retrieval.am.ts` maps Amharic word stems to the English search words, so the same search finds the passage.
-- `lib/knowledge.am.ts` holds the answers, written by hand in Amharic, one for each passage.
+- The answers are written by hand in Amharic: `content/profile.am.md`, and the `assistant` line of each file in `content/case-studies/am/`. A project without one is answered in English.
 - The free model writes broken Amharic, so it is not used for Amharic. To let a model write these answers too,
   set `LLM_MODEL_AM` to the name of one that writes good Amharic. Without it nothing Amharic is sent to a model.
 
@@ -103,14 +103,14 @@ in `app/(en)` and `app/(am)` only choose the language. The link in the header op
 | What | File |
 |---|---|
 | Name, email, links, opening text, the six facts, assistant text, services, About paragraphs, experience, contact text | `lib/site.ts` |
-| Client projects | `lib/projects.ts` |
+| Projects | `content/case-studies/`, described below |
 | Your photo, and the small round one in the assistant | `public/images/adonias.jpg` and `public/images/adonias-avatar.jpg` |
 | Labels and button texts in English | `lib/text.ts` |
 | All page text in Amharic | `lib/text.am.ts` |
-| Client projects in Amharic | `lib/projects.am.ts` |
-| The assistant's answers in Amharic | `lib/knowledge.am.ts` |
+| Projects in Amharic | `content/case-studies/am/` |
+| The assistant's answers in Amharic | `content/profile.am.md` |
 | Amharic words the assistant understands | `lib/retrieval.am.ts` |
-| What the assistant knows about Adonias | `lib/knowledge.ts` (projects, reviews and questions are added automatically) |
+| What the assistant knows about Adonias | `content/profile.md` (projects, reviews and questions are added automatically) |
 | Colours, type, spacing | `app/globals.css` |
 | CV PDF | `public/cv/Adonias_Hibeste_CV.pdf` |
 
@@ -122,56 +122,70 @@ A section is left out while its file is missing. Nothing shows a placeholder.
 
 | File | Holds | Where it appears |
 |---|---|---|
-| `content/case-studies/*.md` | Product case studies | Selected work, All work, the case study pages, the assistant |
-| `public/work/<slug>/` | `cover.png` (or `.jpg`, `.webp`), other screenshots, `clip.mp4`, `clip.vtt` | Cards, All work, the case study page |
+| `content/case-studies/*.md` | Every project | Selected work, Client work, All work, the case study pages, the assistant |
+| `content/profile.md` | Facts about Adonias | The assistant |
+| `public/work/<slug>/` | Screenshots, `clip.mp4`, `clip.vtt`, `poster.png` | Cards, All work, the case study page |
 | `content/upwork.json` | Badge, job success, jobs, hours, profile link | Proof, and the Upwork link in Contact |
 | `content/reviews.json` | Quote, name, role, source, date | Proof (the first three are shown) |
 | `content/faq.md` | Questions and answers | Questions clients ask (the first five are shown) |
 
-### Product case studies
+### Case studies
 
-One markdown file per product. The file name is the address: `content/case-studies/salesval.md`
-becomes `/work/salesval`. On the home page the first one, by `order`, is the featured card and the
-next two are cards.
+Every project on the site is one markdown file, the owner's products and client work alike. The file name is
+the address: `content/case-studies/salesval.md` becomes `/work/salesval`.
 
 ```md
 ---
 title: SalesVal
-type: AI agent
-category: ai-agents
+slug: salesval
+kind: Own product
+types: [AI agents]
+flow: [Message, Search listings, Check numbers, Reply or hand off]
+summary: One to three sentences.
+role: Solo build.
 year: 2026
-result: One sentence with a real number.
-summary: Two or three sentences for the list on the All work page.
-role: Design and build
-stack: TypeScript, Node.js, PostgreSQL
-status: Demo with sample data. The WhatsApp channel runs in a simulator.
-flow: Message, Search listings, Check numbers, Reply or hand off
-coverAlt: What the cover screenshot shows
-order: 1
+status: Working first version.
+demo: https://example.com/demo
+stack: [Next.js, TypeScript]
+cover: /work/salesval/cover.png
+clip: /work/salesval/clip.mp4
+captions: /work/salesval/clip.vtt
+poster: /work/salesval/poster.png
+shots:
+  - file: cover.png
+    show: What the screenshot shows
 ---
 
 ## The problem
 
 ## What I built
 
-## How it works
-
 ## Decisions
-
-### The first choice
 
 ## Proof
 
 ## Status
 ```
 
-- `category` is one of `ai-agents`, `document-assistants`, `saas`, `mobile`. It decides which filter on `/work` shows the project. A filter with no project is not shown.
-- Leave `client` out for an own product. The label line then says "Own product". With `client: Name` it shows the client.
-- `flow` is three to five steps, separated by commas. It is shown on the card, and larger under "How it works". When the file has no "How it works" heading, that section is added after "What I built".
-- The cover is `public/work/<slug>/cover.png`, 16:10, at 2x, from the real running demo. It is shown only when `coverAlt` is written.
-- A video is shown at the top when `public/work/<slug>/clip.mp4` exists and there is a cover for its poster. Add `clip.vtt` beside it for the captions track. It never plays by itself.
-- Inside the text, `![alt text](/work/<slug>/name.png)` adds a screenshot at full width.
-- The Stack section is added from `stack` unless the file has its own `## Stack` heading.
+- `kind` is `Own product`, or the name of the client.
+- `types` is one or more of `AI agents`, `Document assistants`, `SaaS` and `Mobile`. These are the filters on `/work`. Any other type is shown in the label line and under "All" only. A filter with no project is not shown.
+- `flow` is three to five steps. It is shown on the card, and larger under "How it works", which is added after "What I built".
+- `demo` with an address shows "Open the live demo". `demo:` left empty shows "Demo on request" with a link to Contact. No `demo` line shows nothing.
+- `shots` lists the files in `public/work/<slug>/` with what each one shows, which is its alt text. A file that is missing or has no description is left out. `cover` must be one of them.
+- With a `clip`, the video is at the top. Without one, or when the file is missing, the cover image is. The video never plays by itself.
+- The screenshots stand under "Proof". A case study with no "Proof" shows them at the top.
+- The Stack section is added from `stack`.
+
+For client work there are four more lines: `period` (the months, shown in place of the year on the page),
+`client` and `location` (for the assistant), and `format: phone` when the screenshots are tall.
+`keywords` adds search words for the assistant.
+
+The list on `/work` is newest first, by the end of `period`. A project with only a `year` counts as still going on.
+The cards on the home page are named in `lib/work.ts`: `homeProductSlugs` and `homeClientSlugs`.
+
+**Amharic:** a file of the same name in `content/case-studies/am/` holds the text in Amharic: any of the lines above
+that change, `shots` with their descriptions, `assistant` (the assistant's answer about the project) and the sections.
+Without one the project is shown in English on the Amharic pages.
 
 ### A confidential project
 
@@ -211,14 +225,11 @@ The answer, in one or two short paragraphs.
 Its answer.
 ```
 
-## Add a client project
+## Add a project
 
-1. Put screenshots in `public/projects/<slug>/`.
-2. Add an entry to `projects` in `lib/projects.ts`, with `type`, `category` and alt text for each screenshot.
-3. Add keywords for it in `projectKeywords` in `lib/knowledge.ts`, then `npm run eval`.
-4. Add its Amharic text in `lib/projects.am.ts` and its Amharic passage in `lib/knowledge.am.ts`.
-
-The home page shows one card for each client. The list is `homeClientSlugs` in `lib/projects.ts`.
+1. Put the screenshots in `public/work/<slug>/`.
+2. Add `content/case-studies/<slug>.md`, in the format above.
+3. Add a question about it to `scripts/eval-chat.ts` and run `npm run eval`.
 
 ## Deploy (Vercel)
 

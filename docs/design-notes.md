@@ -71,12 +71,11 @@ Nothing was copied from the reference sites: no layout pixel for pixel, text, im
 ## Choices made where the spec left room
 
 - Client work uses the text and screenshots already on the site, as the owner chose. Those cards have
-  no result number and no flow line, because that information does not exist yet.
-- The home page shows one client card for each client. All six client projects are listed on `/work`.
+  no flow line, because that information does not exist.
+- The home page shows one client card for each client. All nine projects are listed on `/work`.
 - A filter chip on `/work` is shown only when at least one project is behind it.
-- Sefere Web Portal and Sefere Theme Studio are web apps that fit none of the four filters, so they show under "All" only.
+- Sefere Web Portal and Sefere Theme Studio are web apps, not mobile apps. Their type is "Web app", so they show under "All" only.
 - Phone screenshots are shown three side by side in a 16:10 well, so the list keeps one image shape.
-- Until there is a product case study, the "All work" link sits under Client work.
 - The text inputs use the 8 px radius.
 - The availability dot was cobalt on the ink band at first, as the spec lists. It is now lime on the emerald band, 6.4 : 1.
   The word "Now" beside it carries the meaning.
@@ -139,7 +138,7 @@ light and dark mode:
   Headings are a little smaller and lines looser, because Ethiopic letters are taller.
 - The free model wrote broken Amharic and sometimes nothing. So Amharic questions are matched with a word list
   and answered with passages written by hand. `LLM_MODEL_AM` turns on a model for them.
-- The case study files in `content/` have one language. They will show as written on both sides.
+- SalesVal, Applyvue and EthioParts are written in English only, so their text is in English on the Amharic pages and marked as English for screen readers.
 
 ### The chat window
 - Title bar with the assistant's name, what it answers from, and a "Live" chip.
@@ -156,10 +155,19 @@ light and dark mode:
 - After sending, the form is replaced by a confirmation and focus moves to it.
 - Sending is described in the README. Without a mail key the button opens the visitor's email app instead.
 
+### The projects arrive (27 December 2026)
+- The owner supplied SalesVal, Applyvue and EthioParts. Their files are used exactly as supplied.
+- The client projects moved from code to the same format in `content/case-studies/`. Every sentence was compared with the old text by script: no difference.
+- The assistant reads only `content/`. The facts from the CV moved to `content/profile.md` word for word.
+- The files have a `summary` and no separate result sentence, so the summary is on the card and at the top of the page.
+- The screenshots stand under "Proof", as section 10 says, after the video, as section 11 says.
+- Both videos have captions in the picture. The captions track is there to turn on, but it is not on by itself, because the words would show twice.
+- The demo is a white button on the band, so there is still no second primary button on the screen.
+
 ## Checks after the rebuild
 
-Run on the production build, served locally, on 26 December 2026.
-Pages: `/`, `/work`, the six `/work/<slug>` pages and the 404 page, in English and in Amharic, in the light and the dark theme.
+Run on the production build, served locally, on 27 December 2026.
+Pages: `/`, `/work`, the nine `/work/<slug>` pages and the 404 page, in English and in Amharic, in the light and the dark theme.
 
 ### Screenshots
 Every page was captured at 320, 390, 768 and 1440 px and compared with the spec.
@@ -201,26 +209,24 @@ link could not be verified by script.
 
 | Page | Mode | Performance | Accessibility | Best practices | SEO | LCP | CLS | Blocking time |
 |---|---|---|---|---|---|---|---|---|
-| `/` | mobile | 100 | 100 | 100 | 100 | 1.1 s | 0 | 0 ms |
-| `/work` | mobile | 100 | 100 | 100 | 100 | 0.8 s | 0 | 0 ms |
-| `/work/doulado` | mobile | 100 | 100 | 100 | 100 | 0.8 s | 0 | 0 ms |
-| `/work/hababond-social` | mobile | 100 | 100 | 100 | 100 | 1.2 s | 0 | 0 ms |
+| `/` | mobile | 100 | 100 | 100 | 100 | 1.3 s | 0 | 0 ms |
+| `/work` | mobile | 100 | 100 | 100 | 100 | 1.1 s | 0 | 0 ms |
+| `/work/salesval` | mobile | 100 | 100 | 100 | 100 | 0.8 s | 0 | 0 ms |
+| `/work/applyvue` | mobile | 100 | 100 | 100 | 100 | 0.8 s | 0 | 0 ms |
+| `/work/ethioparts` | mobile | 100 | 100 | 100 | 100 | 0.8 s | 0 | 0 ms |
 | `/am` | mobile | 100 | 100 | 100 | 100 | 1.4 s | 0 | 0 ms |
-| `/am/work` | mobile | 100 | 100 | 100 | 100 | 0.9 s | 0 | 0 ms |
-| `/am/work/doulado` | mobile | 100 | 100 | 100 | 100 | 0.9 s | 0 | 0 ms |
-| `/am/work/sefere-social` | mobile | 100 | 100 | 100 | 100 | 0.9 s | 0 | 0 ms |
 | `/` | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | 0 ms |
-| `/am` | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | 0 ms |
+| `/work/salesval` | desktop | 99 | 100 | 100 | 100 | 1.0 s | 0 | 0 ms |
 
 These are lab numbers from a local server. INP cannot be measured in a lab run; blocking time is its
 nearest lab measure. Run Lighthouse again on the live address after deploying.
 
 ### axe-core 4.14.1
 Rules: WCAG 2.0, 2.1 and 2.2 at levels A and AA, plus best practices.
-18 pages at 390 and 1440 px in both themes, 72 views: 0 violations.
+24 pages at 390 and 1440 px in both themes, 96 views: 0 violations.
 
 ### The assistant
-- `npm run eval`: 42 of 42 questions, 12 of them in Amharic, retrieve the right passage, and the off-topic questions are refused.
+- `npm run eval`: 53 of 53 questions, 13 of them in Amharic, retrieve the right passage, and the off-topic questions are refused.
 
 ## Compared with the reference, martinkogut.de/en
 
@@ -232,13 +238,12 @@ build on a local server, so the speed numbers favour this build and must be meas
 | Lighthouse mobile: performance, accessibility, best practices, SEO | 100, 100, 100, 100 | 98, 96, 81, 100 |
 | Lighthouse desktop: the same four | 100, 100, 100, 100 | 92, 96, 81, 100 |
 | axe-core violations | 0 | 2 rules: colour contrast on 3 elements, and a label that does not match its visible text |
-| Page weight | 273 KB, 470 KB in Amharic | 2,214 KB |
+| Page weight | 249 KB, 447 KB in Amharic | 2,214 KB |
 | Smallest text | 14 px | 12 px |
 | Form fields | Visible labels, errors tied to fields | Placeholder text in place of labels |
 | Assistant answers | Sources are links to the CV or the case study | Sources shown |
 
 Where the reference is still ahead, all of it content the owner has to supply:
-- Project cards with a real result and a flow diagram.
 - A "Book a call" link.
 - A form that already delivers to an inbox.
 
@@ -246,8 +251,7 @@ Where the reference is still ahead, all of it content the owner has to supply:
 
 | File | Unlocks |
 |---|---|
-| `content/case-studies/*.md` and `public/work/<slug>/cover.png` | Selected work, product rows on `/work`, product case study pages, the AI filters |
-| `public/work/<slug>/clip.mp4` and `clip.vtt` | The video at the top of a case study |
+| `public/work/ethioparts/clip.mp4` with its poster and captions | The video at the top of the EthioParts case study |
 | `content/upwork.json` | The Upwork facts line and profile link |
 | `content/reviews.json` | The reviews in Proof |
 | `content/faq.md` | Questions clients ask |
