@@ -2,7 +2,8 @@
 
 /*
   Clear Paper.
-  Every value here comes from PORTFOLIO_DESIGN_SPEC.md (version 2), sections 4 to 6.
+  The values come from PORTFOLIO_DESIGN_SPEC.md (version 2), sections 4 to 6.
+  The owner then asked for a colour band in place of the ink band; see docs/design-notes.md.
   Do not add colours, sizes or effects that are not in that file.
 */
 
@@ -17,9 +18,10 @@
   --text-2: #4a4f57;
   --text-3: #636973;
   --accent: #1d3fd0;
-  --band: #14161a;
+  /* The colour band: the brand colour, the same cobalt as the accent. Change these three to change the brand. */
+  --band: #1d3fd0;
   --band-text: #f6f7f8;
-  --band-label: #a9aeb6;
+  --band-label: #c9d3fa;
 
   /* Type (section 5). The font variables are set by next/font in app/layout.tsx. */
   --font-sans: var(--font-schibsted), system-ui, sans-serif;
@@ -283,7 +285,7 @@
   }
   /* The small "Get in touch" button in the header: ink background, light text. */
   .button-ink {
-    background: var(--band);
+    background: var(--text);
     color: var(--band-text);
   }
   .button-ink:hover {
@@ -347,8 +349,8 @@
     border-color: var(--text-3);
   }
   button.chip[aria-pressed="true"] {
-    border-color: var(--band);
-    background: var(--band);
+    border-color: var(--text);
+    background: var(--text);
     color: var(--band-text);
   }
   button.chip:disabled,
@@ -395,8 +397,8 @@
     color: var(--text);
   }
 
-  /* ---------- the ink band (section 4) ---------- */
-  /* On the home page it opens with the facts and the assistant, and closes with Contact. */
+  /* ---------- the colour band ---------- */
+  /* It opens every page under the header and closes every page with Contact. */
   .band {
     background: var(--band);
     color: var(--band-text);
@@ -409,6 +411,13 @@
   }
   .band a:hover {
     color: var(--band-label);
+  }
+  /* The cobalt focus ring cannot be seen on the cobalt band, so it is light there. */
+  .band :focus-visible {
+    outline-color: var(--band-text);
+  }
+  .band .card :focus-visible {
+    outline-color: var(--accent);
   }
   /* A card on the band is a piece of the light page again. */
   .band .card {
@@ -427,14 +436,14 @@
     color: var(--text-2);
   }
 
-  /* The availability dot. */
+  /* The availability dot, on the band. */
   .dot {
     display: inline-block;
     width: var(--space-8);
     height: var(--space-8);
     margin-right: var(--space-8);
     border-radius: 50%;
-    background: var(--accent);
+    background: var(--band-text);
   }
 
   /* ---------- the assistant (section 8) ---------- */
@@ -577,7 +586,11 @@
     background: var(--surface);
   }
 
-  /* A 16:10 image well, for phone screenshots shown side by side. The well cuts them off at its lower edge. */
+  /*
+    The image well: screenshots on the brand colour.
+    Phone screenshots stand three side by side and the well cuts them off at its lower edge.
+    One wide screenshot sits whole inside the well.
+  */
   .well {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -586,13 +599,38 @@
     aspect-ratio: 16 / 10;
     padding: var(--space-16) var(--space-16) 0;
     overflow: hidden;
-    border: var(--divider);
     border-radius: var(--radius);
-    background: var(--surface);
+    background: var(--band);
   }
   .well > img {
     width: 100%;
     height: auto;
+  }
+  .well-wide {
+    grid-template-columns: minmax(0, 1fr);
+    aspect-ratio: auto;
+    padding: var(--space-16);
+  }
+  /* The large well in the list on /work, 4:3, with the screenshots in the middle. */
+  .well-large {
+    align-items: center;
+    align-content: center;
+    aspect-ratio: 4 / 3;
+    gap: var(--space-16);
+    padding: var(--space-24);
+  }
+  @media (width >= 48rem) {
+    .well-large {
+      padding: var(--space-32);
+    }
+  }
+
+  /* The name of a project in the list on /work. */
+  .row-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
   }
 
   /* A confidential project: the image is blurred and nothing else is shown. */

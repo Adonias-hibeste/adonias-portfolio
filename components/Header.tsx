@@ -42,7 +42,7 @@ export function Header() {
             ))}
           </ul>
         </nav>
-        <Link href="/#contact" className="button button-ink button-small">
+        <Link href="#contact" className="button button-ink button-small">
           Get in touch
         </Link>
         <button

@@ -26,14 +26,14 @@ export const nav = [
   { href: "/#work", label: "Work" },
   { href: "/#services", label: "Services" },
   { href: "/#about", label: "About" },
-  { href: "/#contact", label: "Contact" },
+  { href: "#contact", label: "Contact" },
 ] as const;
 
 /** The opening. Draft text from the design spec; the owner must approve it. */
 export const opening = {
   headline: "I build AI agents and the apps around them.",
   lead: "Full-stack AI developer. Three products of my own built and tested, and mobile apps built with four client teams.",
-  primary: { label: "Tell me about your project", href: "/#contact" },
+  primary: { label: "Tell me about your project", href: "#contact" },
   secondary: { label: "See my work", href: "/#work" },
 } as const;
 
