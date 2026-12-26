@@ -44,7 +44,7 @@ export function WorkImage({
             alt={img.alt}
             width={img.width}
             height={img.height}
-            sizes="(min-width: 48rem) 140px, 28vw"
+            sizes="(min-width: 48rem) 140px, 30vw"
             priority={priority && i === 0}
             className="shot"
           />

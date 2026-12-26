@@ -107,9 +107,9 @@ export function AskChat({ suggestions }: { suggestions: readonly string[] }) {
 
   return (
     <div className="panel">
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+      <div className="flex items-start justify-between gap-4">
         <p className="secondary">Ask about my projects, skills, experience or availability.</p>
-        <span className="chip">Live</span>
+        <span className="chip shrink-0">Live</span>
       </div>
 
       <div aria-live="polite">
