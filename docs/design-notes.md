@@ -100,19 +100,20 @@ andrejgajdos.com/projects again:
 
 | Before | Now | Why |
 |---|---|---|
-| The band was ink, `#14161A` | The band is the brand colour, cobalt `#1D3FD0`, with labels in `#C9D3FA` | The owner wanted a colour band like the reference, in a different colour, not black and white |
+| The band was ink, `#14161A` | The band is the brand colour, emerald `#0B5A43`, with body text tint `#CFE9DD` and small labels in lime `#C8F31D` | The owner wanted a colour band like the reference, not black and white. The first build used cobalt. The owner did not want blue, turned down twelve other colours and then asked for the colour to be chosen for them |
 | Only the home page had bands | Every page opens with the band (title and first facts) and closes with the Contact band and form | The owner asked for all pages to look like the reference |
 | `/work` rows had a small 16:10 image | Each row has a large 4:3 well in the brand colour with the screenshots on it, a larger name, and a "Built with" list | The owner asked for the way andrejgajdos.com shows work |
 | Home client cards were text only | Each card starts with its screenshots in a well | The same request |
 
 What follows from the colour:
-- Cobalt is now the band, the image wells and the primary button. The spec's rule that cobalt appears in three places only no longer holds.
+- Emerald replaces the spec's cobalt accent. It is the band, the image wells, the primary button and the focus ring. The spec's rule that the accent appears in three places only no longer holds.
+- Lime is used only on the band, for the small labels, the availability dot and link hover. It is a twelfth colour, outside the spec.
+- Why emerald: it reads as a colour and not as black, it is far from the blue most developer sites use, app screenshots of any colour sit well on it, and light text on it reaches 7.6 : 1.
 - The header button and the chosen filter chip stay ink, so they stand out on the band.
-- The focus ring is light on the band and cobalt everywhere else, because a cobalt ring cannot be seen on cobalt.
+- The focus ring is light on the band and emerald everywhere else, because an emerald ring cannot be seen on emerald.
 - The availability dot is light, for the same reason.
-- Contrast on the band: text 7.3 : 1, labels 5.3 : 1.
-- To change the brand colour, change `--band`, `--band-label` and `--accent` in `app/globals.css`.
-  Petrol `#0B5D6B`, violet `#4A2FBD` and plum `#7A1F5C` were shown to the owner as alternatives. All pass contrast with light text.
+- Contrast on the band: text 7.6 : 1, tinted text 6.4 : 1, lime labels 6.4 : 1.
+- To change the brand colour, change `--accent`, `--band`, `--band-label` and `--band-detail` in `app/globals.css`.
 
 Sizes, spacing and radius still come from sections 4 to 6.
 
@@ -123,7 +124,7 @@ Sizes, spacing and radius still come from sections 4 to 6.
 - When the model says it does not have the answer, no sources are shown.
 - "Stop" replaces "Ask" while an answer is arriving. "Start a new chat" clears the window.
 - A screen reader hears each answer once, when it is complete, not word by word.
-- The "Ask" button is ink, so the cobalt primary button stays the only one on the screen.
+- The "Ask" button is ink, so the emerald primary button stays the only one on the screen.
 
 ### The contact form
 - Visible labels above every field. Errors appear under the field, are tied to it for screen readers, and focus moves to the first one.
@@ -142,14 +143,14 @@ The sections that need content files were checked with temporary sample files, w
 ### Rules measured in the browser
 Checked at 320, 390, 768 and 1440 px on every page. Result: no problems found.
 - Every colour is one of the eleven tokens. White is used on cards, card-style buttons, chips that are links or buttons, and the inputs.
-- Cobalt appears on the band, the image wells, the primary button and the focus ring.
+- Emerald appears on the band, the image wells, the primary button and the focus ring. Lime appears only on the band.
 - No two primary buttons share a screen. The home page has one at the top and one in the contact form.
 - No text under 14 px. No uppercase text. All text is left-aligned. Reading text is no wider than 66ch.
 - Radius is 8 px or, on chips, 4 px. No shadows, gradients, blur or running animations.
 - The only sticky element is the header. The only transitions are colour changes of 120 ms.
 - One `h1` per page. Every image has alt text, a width and height, and a 1 px border.
 - No sideways scroll at 320 px or at 200% zoom.
-- Every link and control is reached with the Tab key and shows the 2 px cobalt ring.
+- Every link and control is reached with the Tab key and shows the 2 px emerald ring.
   The ring is light on the band. The first stop is the skip link. The home page has 34 stops at 1440 px.
 - The canonical and Open Graph address use `adonias-hibeste.vercel.app`, the live address.
 

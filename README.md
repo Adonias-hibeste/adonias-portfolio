@@ -66,8 +66,9 @@ The design rules are in `PORTFOLIO_DESIGN_SPEC.md` (version 2, "Clear Paper"): c
 components, sections and what must not be added.
 The tokens live in `app/globals.css`. Measurements and audit scores are in `docs/design-notes.md`.
 
-The brand colour is cobalt. It fills the band at the top and bottom of every page, the image wells and the
-primary button. To change it, change `--band`, `--band-label` and `--accent` at the top of `app/globals.css`.
+The brand colour is emerald, with lime for small details on it. It fills the band at the top and bottom of every
+page, the image wells and the primary button. To change it, change `--accent`, `--band`, `--band-label` and
+`--band-detail` at the top of `app/globals.css`.
 
 ## Pages
 
