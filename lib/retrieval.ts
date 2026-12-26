@@ -84,6 +84,40 @@ export function retrieve(query: string, k = 3): Hit[] {
     .slice(0, k);
 }
 
+/** "project-salesval-3" is the third section of the case study "project-salesval". Null for any other passage. */
+export function projectOf(id: string): string | null {
+  return /^(project-.+?)(-\d+)?$/.exec(id)?.[1] ?? null;
+}
+
+/**
+ * When the question names a project, passages about projects it does not name are dropped,
+ * and every other project it names is added with its facts, so two projects can be compared.
+ */
+export function onlyNamedProjects(hits: Hit[], question: string): Hit[] {
+  const asked = question.toLowerCase().replace(/-/g, " ");
+  const named = (id: string) => asked.includes((projectOf(id) ?? "").replace("project-", "").replace(/-/g, " "));
+  const top = hits[0];
+  if (!top || !projectOf(top.chunk.id) || !named(top.chunk.id)) return hits;
+  const kept = hits.filter((h) => !projectOf(h.chunk.id) || named(h.chunk.id));
+  const added = knowledge
+    .filter((c) => projectOf(c.id) === c.id && named(c.id) && !kept.some((h) => projectOf(h.chunk.id) === c.id))
+    .map((chunk) => ({ chunk, score: top.score, keywordHits: 0 }));
+  return [...kept, ...added];
+}
+
+/**
+ * When the best passage is about a project, the model gets the whole case study, best passage first,
+ * so a question about one part of it ("What is not finished?") cannot miss that part.
+ */
+export function withWholeProject(hits: Hit[]): Hit[] {
+  const project = hits[0] && projectOf(hits[0].chunk.id);
+  if (!project) return hits;
+  const rest = knowledge
+    .filter((c) => projectOf(c.id) === project && c.id !== hits[0].chunk.id)
+    .map((chunk) => ({ chunk, score: 0, keywordHits: 0 }));
+  return [hits[0], ...rest, ...hits.slice(1).filter((h) => projectOf(h.chunk.id) !== project)];
+}
+
 /** Below this score we treat the question as not covered by the knowledge base. */
 export const MIN_SCORE = 1.2;
 /** A match with no keyword hit must score at least this much to count. */

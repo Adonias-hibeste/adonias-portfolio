@@ -1,13 +1,13 @@
-import { getCaseStudies, getFaq, getReviews, getUpwork, splitSections } from "./content";
-import { projects } from "./projects";
-import { experience, site } from "./site";
+import { getCaseStudies, getFaq, getProfile, getReviews, getUpwork, splitSections, type CaseStudy } from "./content";
+import { site } from "./site";
+import { homeProductSlugs } from "./work";
 
 /**
- * The assistant's knowledge base. The facts about Adonias come from his CV.
- * The projects are only the ones on this site: the case studies in content/case-studies/
- * and the client projects in lib/projects.ts. Reviews, Upwork facts and the client
- * questions are added only when their files exist in content/.
- * The assistant may only answer from these chunks.
+ * The assistant's knowledge base. Every fact in it comes from a file in content/:
+ * the facts about Adonias from content/profile.md, the projects from content/case-studies/,
+ * and the reviews, Upwork facts and client questions from their files when those exist.
+ * This file only cuts them into passages and adds search words.
+ * The assistant may only answer from these passages.
  */
 export type Chunk = {
   id: string;
@@ -20,137 +20,80 @@ export type Chunk = {
   href?: string;
 };
 
-const base: Chunk[] = [
-  {
-    id: "overview",
-    source: "CV",
-    title: "Who Adonias is",
-    text: `Adonias Hibeste is a ${site.role} based in ${site.location} (${site.timezone}). He builds AI agents, RAG chatbots and AI-powered web and mobile apps. He has been freelancing since August 2025 and has shipped products for clients in the US, Canada and Romania, including a Flutter app released on the iOS App Store.`,
-    keywords: ["who", "about", "introduce", "summary", "background", "adonias"],
-  },
-  {
-    id: "shipped",
+/** Where each passage of content/profile.md comes from, and the words that should find it. */
+const PROFILE: Record<string, { source: string; keywords: string[] }> = {
+  overview: { source: "CV", keywords: ["who", "about", "introduce", "summary", "background", "adonias"] },
+  shipped: {
     source: "CV · Experience",
-    title: "What he has shipped",
-    text: "Four client products since August 2025: Sefere Social (released on the iOS App Store), Doulado's move from a web platform to a Flutter app, the iOS and Android apps at Hababond in Toronto, and app templates and support for Dopebase. For Sefere he also built a multi-role web portal and a visual theme editor.",
     keywords: ["shipped", "built", "projects", "portfolio", "work", "products", "done", "made"],
   },
-  {
-    id: "ai",
+  ai: {
     source: "CV · Skills",
-    title: "AI work and skills",
-    text: "He builds AI agents, RAG (retrieval-augmented generation) chatbots and AI features using LLM APIs from OpenAI, Anthropic Claude, Google Gemini and OpenRouter, with tool calling, prompt design and vector search with pgvector. This assistant is one example: it retrieves passages from his CV and project write-ups and answers only from them.",
     keywords: ["ai", "agent", "agents", "rag", "llm", "llms", "chatbot", "gpt", "claude", "openai", "gemini", "openrouter", "vector", "pgvector", "embeddings", "prompt", "machine", "learning", "ml", "automation", "assistant"],
   },
-  {
-    id: "stack",
+  stack: {
     source: "CV · Skills",
-    title: "Tech stack",
-    text: "AI: AI agents, tool calling, RAG, vector search (pgvector), LLM APIs (OpenAI, Anthropic Claude, Google Gemini, OpenRouter), chatbot development, prompt design. Backend: TypeScript, JavaScript, Node.js, Express, REST APIs, Server-Sent Events, Gmail API. Data: Supabase, PostgreSQL, Firebase. Mobile: React Native, Flutter, Dart, Swift, Riverpod, App Store Connect, Google Play Console. Tools: Git, Docker, Claude Code, Cursor.",
     keywords: ["stack", "tech", "technologies", "skills", "languages", "typescript", "javascript", "node", "nodejs", "express", "backend", "api", "supabase", "postgres", "postgresql", "database", "docker", "git", "tools", "frameworks"],
   },
-  {
-    id: "mobile",
+  mobile: {
     source: "CV · Skills",
-    title: "Mobile development",
-    text: "Mobile is his longest-running skill: Flutter, Dart, React Native and Swift, with Riverpod, BLoC and Provider for state management, and App Store Connect and Google Play Console for releases. He released Sefere Social on the iOS App Store and worked on iOS and Android apps at Doulado and Hababond.",
     keywords: ["mobile", "flutter", "dart", "ios", "android", "react", "native", "swift", "app", "apps", "store", "riverpod", "bloc", "cross-platform"],
   },
-  {
-    id: "web",
+  web: {
     source: "Project write-ups",
-    title: "Web and full-stack work",
-    text: "On the web he built the Sefere Web Portal, a multi-role Next.js app with Firebase Auth, Firestore security rules, Cloud Functions and English and Amharic support, and Sefere Theme Studio, a Next.js visual theme editor. On the backend he works with TypeScript, Node.js, Express, REST APIs and Server-Sent Events.",
     keywords: ["web", "website", "fullstack", "full-stack", "frontend", "next", "nextjs", "react", "saas", "dashboard", "portal"],
   },
-  {
-    id: "realtime",
+  realtime: {
     source: "CV · Experience",
-    title: "Firebase, real-time chat and video",
-    text: "He built real-time chat on Firebase for Sefere Social, and worked on real-time chat and video calling at Hababond. At Doulado he built secure chat over Server-Sent Events and telehealth video sessions.",
     keywords: ["firebase", "chat", "realtime", "real-time", "video", "calling", "webrtc", "messaging", "sse", "websockets"],
   },
-  {
-    id: "location",
+  location: {
     source: "CV",
-    title: "Location and time zone",
-    text: "He lives in Addis Ababa, Ethiopia (UTC+3), which overlaps a full working day with Europe. He has worked remotely full-time for teams in the US and Canada.",
     keywords: ["time", "zone", "timezone", "hours", "where", "located", "location", "based", "country", "ethiopia", "addis", "overlap", "remote"],
   },
-  {
-    id: "availability",
+  availability: {
     source: "Contact",
-    title: "Availability",
-    text: `Yes, he is open to new projects: AI agents, RAG, and full-stack web or mobile apps, freelance or contract. Email ${site.email} with a short description of what you want to build.`,
     keywords: ["available", "availability", "hire", "hiring", "free", "start", "open", "freelance", "contract", "full-time", "fulltime", "job", "role", "work", "together"],
   },
-  {
-    id: "pricing",
+  pricing: {
     source: "Contact",
-    title: "Pricing",
-    text: `Pricing depends on the scope of the project. Send a short description of what you want to build to ${site.email} and he will reply with how he'd approach it and an estimate.`,
     keywords: ["rate", "rates", "price", "pricing", "cost", "budget", "charge", "hourly", "fee", "quote", "expensive", "cheap"],
   },
-  {
-    id: "education",
+  education: {
     source: "CV · Education",
-    title: "Education",
-    text: "BSc in Electrical and Computer Engineering from Arba Minch University, Ethiopia, graduated June 2025.",
     keywords: ["education", "degree", "university", "study", "studied", "school", "graduate", "bsc", "engineering", "college"],
   },
-  {
-    id: "contact",
+  contact: {
     source: "Contact",
-    title: "How to contact him",
-    text: `Use the form in the Contact section of this site, or email ${site.email}. He is also on LinkedIn (linkedin.com/in/adonias-hibeste) and GitHub (github.com/Adonias-hibeste).`,
     keywords: ["contact", "email", "reach", "talk", "meeting", "linkedin", "github", "message", "call"],
   },
-  {
-    id: "process",
+  process: {
     source: "How he works",
-    title: "How he works",
-    text: "He agrees the scope in writing before starting, shares working demos often, tests AI features against a set of real questions before launch, and hands over code in your repository with a README and notes.",
     keywords: ["process", "workflow", "communicate", "communication", "approach", "method", "testing", "tests", "evals", "handover", "deliver", "work with", "clients", "collaborate", "updates", "scope"],
   },
-  {
-    id: "tools",
+  tools: {
     source: "CV",
-    title: "AI coding tools",
-    text: "He builds fast with AI coding tools such as Claude Code and Cursor, and he reviews, tests and takes responsibility for all code he ships.",
     keywords: ["cursor", "copilot", "vibe", "ai-assisted", "coding", "tools", "productivity", "speed", "fast"],
   },
-  {
-    id: "dopebase",
+  dopebase: { source: "CV · Experience", keywords: ["dopebase", "template", "templates", "romania", "support"] },
+  experience: {
     source: "CV · Experience",
-    title: "Dopebase",
-    text: "At Dopebase (Romania), August to December 2025, he maintained and updated commercial mobile app templates in Flutter, React Native and Swift, fixed bugs, replaced deprecated code and answered developers' technical questions.",
-    keywords: ["dopebase", "template", "templates", "romania", "support"],
+    keywords: ["experience", "history", "jobs", "employers", "companies", "career", "timeline", "years", "worked", "before", "previous", "past", "where"],
   },
-];
-
-const experienceChunk: Chunk = {
-  id: "experience",
-  source: "CV · Experience",
-  title: "Work history",
-  text:
-    "Work history: " +
-    experience.map((e) => `${e.role} at ${e.company}, ${e.period} (${e.place})`).join("; ") +
-    ".",
-  keywords: ["experience", "history", "jobs", "employers", "companies", "career", "timeline", "years", "worked", "before", "previous", "past", "where"],
 };
 
-const projectKeywords: Record<string, string[]> = {
-  "sefere-social": ["sefere", "social", "habesha", "ethiopian", "community", "app store", "dating", "events", "face", "verification", "ml kit"],
-  doulado: ["doulado", "doula", "doulas", "clinical", "health", "healthcare", "telehealth", "medical", "migration", "web to mobile", "backend", "node", "express", "postgresql"],
-  hababond: ["hababond", "dating", "toronto", "canada", "video", "calling", "face", "verification", "ml kit"],
-  "hababond-social": ["marketplace", "feeds", "listings", "social media"],
-  "sefere-web": ["sefere", "portal", "web", "admin", "multi-role", "amharic", "nextjs", "next.js"],
-  "sefere-theme-studio": ["theme", "studio", "design", "tokens", "editor"],
-};
-
-/** Markdown as plain text, for the search and for the model. */
+/** Markdown as plain text, for the search and for the model. A table row becomes "first cell: second cell." */
 function plain(markdown: string) {
   return markdown
+    .split(/\r?\n/)
+    .filter((line) => !/^\s*\|[\s:|-]+\|\s*$/.test(line))
+    .map((line) => {
+      const row = /^\s*\|(.+)\|\s*$/.exec(line);
+      if (row) return `${row[1].split("|").map((c) => c.trim()).join(": ")}.`;
+      const item = /^\s*[-*]\s+(.+)$/.exec(line);
+      return item ? `${item[1].replace(/[.;]$/, "")}.` : line;
+    })
+    .join("\n")
     .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
     .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/[#*_`>|]/g, " ")
@@ -162,51 +105,80 @@ const words = (text: string) => text.toLowerCase().split(/[^a-z0-9+.]+/).filter(
 
 // A confidential project is never described to the assistant.
 const studies = getCaseStudies().filter((s) => !s.confidential);
-const studySlugs = new Set(studies.map((s) => s.slug));
 
-/** One passage for the facts of a case study, and one for each of its written sections. */
+/** The owner's products, in the order of the home page. */
+export const ownProducts: CaseStudy[] = studies
+  .filter((s) => s.own)
+  .sort((a, b) => homeProductSlugs.indexOf(a.slug) - homeProductSlugs.indexOf(b.slug));
+
+const list = (items: CaseStudy[]) => items.map((s) => `${s.title}: ${s.summary} Status: ${s.status}`).join(" ");
+
+/** The general passages name his own products too, so that "What has he built?" covers them. */
+const additions: Record<string, string> = {
+  shipped: ownProducts.length > 0 ? ` He also built these products of his own: ${list(ownProducts)}` : "",
+  ai: ownProducts.some((s) => s.categories.includes("ai-agents"))
+    ? ` His own AI products: ${list(ownProducts.filter((s) => s.categories.includes("ai-agents")))}`
+    : "",
+};
+
+/** The CV passages link to the CV, the contact passages to the contact section, and the rest to the work list. */
+function baseHref(source: string) {
+  if (source.startsWith("CV")) return site.cv;
+  if (source === "Contact") return "/#contact";
+  if (source === "Project write-ups") return "/work";
+  return undefined;
+}
+
+const profileChunks: Chunk[] = getProfile().map((p) => {
+  const { source, keywords } = PROFILE[p.id] ?? { source: "CV", keywords: words(p.title) };
+  return { ...p, text: p.text + (additions[p.id] ?? ""), source, keywords, href: baseHref(source) };
+});
+
+/** Words visitors use for a section, besides the words of its heading. */
+const SECTION_WORDS: Record<string, string[]> = {
+  Status: ["finished", "unfinished", "missing", "live", "users", "customers", "limits", "ready"],
+  Proof: ["tested", "tests", "results", "numbers"],
+};
+
+/** A short case study is one passage. A long one has a passage for its facts and one for each section. */
+const SHORT = 1000;
+
 const studyChunks: Chunk[] = studies.flatMap((s) => {
   const source = `${s.title} case study`;
-  const keywords = [...words(s.title), ...words(s.type), s.slug];
+  const href = `/work/${s.slug}`;
+  const name = [...words(s.title), s.slug];
+  const owner = s.own ? "his own product" : [s.client || s.kind, s.location].filter(Boolean).join(", ");
   const facts = [
-    `${s.title} (${s.client || "own product"}${s.year ? `, ${s.year}` : ""}).`,
-    s.type && `Type: ${s.type}.`,
-    s.result,
-    s.summary !== s.result ? s.summary : "",
-    s.role && `Role: ${s.role}.`,
-    s.status && `Status: ${s.status}.`,
+    `${s.title} (${owner}).`,
+    s.role && `Role: ${s.role}${s.role.endsWith(".") ? "" : "."}`,
+    `When: ${s.period || s.year}.`,
+    `Type: ${s.types.join(", ")}.`,
+    s.summary,
+    s.status && `Status: ${s.status}${s.status.endsWith(".") ? "" : "."}`,
     s.flow.length > 0 && `How it works: ${s.flow.join(", then ")}.`,
     s.stack.length > 0 && `Stack: ${s.stack.join(", ")}.`,
+    s.demo !== null && (s.demo ? `Live demo: ${s.demo}` : "The demo is shown on request."),
   ]
     .filter(Boolean)
     .join(" ");
-  const { sections } = splitSections(s.body);
+  const sections = splitSections(s.body).sections.filter((section) => section.text);
+  const asText = sections.map((section) => `${section.heading}: ${plain(section.text)}`);
+  // The name counts double here, so "What is SalesVal?" finds the facts and not one of the sections.
+  const first = { id: `project-${s.slug}`, source, title: s.title, href, keywords: [...name, ...name, "stack", "use", ...s.keywords] };
+
+  if (asText.join(" ").length <= SHORT) return [{ ...first, text: `${facts} ${asText.join(" ")}` }];
   return [
-    { id: `project-${s.slug}`, source, title: s.title, text: facts, keywords, href: `/work/${s.slug}` },
-    ...sections
-      .filter((section) => section.text)
-      .map((section, i) => ({
-        id: `project-${s.slug}-${i + 1}`,
-        source,
-        title: `${s.title}: ${section.heading}`,
-        text: `${s.title}, ${section.heading}. ${plain(section.text).slice(0, 1200)}`,
-        keywords: [...keywords, ...words(section.heading)],
-        href: `/work/${s.slug}`,
-      })),
+    { ...first, text: facts },
+    ...sections.map((section, i) => ({
+      id: `project-${s.slug}-${i + 1}`,
+      source,
+      title: `${s.title}: ${section.heading}`,
+      text: `${s.title}, ${section.heading}. ${plain(section.text)}`,
+      keywords: [...name, ...words(section.heading), ...(SECTION_WORDS[section.heading] ?? [])],
+      href,
+    })),
   ];
 });
-
-// A case study file takes the place of a client project with the same slug.
-const projectChunks: Chunk[] = projects
-  .filter((p) => !studySlugs.has(p.slug))
-  .map((p) => ({
-    id: `project-${p.slug}`,
-    source: `${p.title} case study`,
-    title: p.title,
-    text: `${p.title} (${p.client}, ${p.location}). Role: ${p.role}, ${p.period}. ${p.summary} Problem: ${p.problem} What he built: ${p.built.join("; ")}. Stack: ${p.stack.join(", ")}.`,
-    keywords: projectKeywords[p.slug] ?? [],
-    href: `/work/${p.slug}`,
-  }));
 
 /**
  * Upwork facts and reviews, only from content/upwork.json and content/reviews.json.
@@ -246,18 +218,4 @@ const faqChunks: Chunk[] = getFaq().map((f, i) => ({
   href: "/#questions",
 }));
 
-/** The CV passages link to the CV, the contact passages to the contact section, and the rest to the work list. */
-function baseHref(source: string) {
-  if (source.startsWith("CV")) return site.cv;
-  if (source === "Contact") return "/#contact";
-  if (source === "Project write-ups") return "/work";
-  return undefined;
-}
-
-export const knowledge: Chunk[] = [
-  ...[...base, experienceChunk].map((c) => ({ ...c, href: baseHref(c.source) })),
-  ...studyChunks,
-  ...projectChunks,
-  ...reviewsChunk(),
-  ...faqChunks,
-];
+export const knowledge: Chunk[] = [...profileChunks, ...studyChunks, ...reviewsChunk(), ...faqChunks];

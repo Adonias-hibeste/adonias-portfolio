@@ -3,7 +3,7 @@
  * Each case is a real visitor-style question and the passage that must be retrieved first.
  * Run: npm run eval
  */
-import { retrieve, isAnswerable } from "../lib/retrieval";
+import { isAnswerable, projectOf, retrieve } from "../lib/retrieval";
 import { englishSearchWords, hasAmharic } from "../lib/retrieval.am";
 
 type Case = { q: string; expect: string | string[] | null };
@@ -37,6 +37,17 @@ const cases: Case[] = [
   { q: "Where has he worked before?", expect: "experience" },
   { q: "Has he done face verification?", expect: ["project-sefere-social", "project-hababond"] },
   { q: "What backend did Doulado use?", expect: "project-doulado" },
+  // The products. "project-salesval" accepts any passage of the case study, "project-salesval-5" only its fifth section.
+  { q: "What is SalesVal?", expect: "project-salesval" },
+  { q: "Tell me about Applyvue", expect: "project-applyvue" },
+  { q: "What is EthioParts?", expect: "project-ethioparts" },
+  { q: "How was SalesVal tested?", expect: "project-salesval-4" },
+  { q: "Is SalesVal live on WhatsApp?", expect: "project-salesval" },
+  { q: "What is not finished in EthioParts?", expect: "project-ethioparts-5" },
+  { q: "Does Applyvue have users?", expect: "project-applyvue-5" },
+  { q: "Does EthioParts work offline?", expect: "project-ethioparts" },
+  { q: "What problem does Applyvue solve?", expect: "project-applyvue-1" },
+  { q: "What did he use to build SalesVal?", expect: "project-salesval" },
   // Out of scope: must NOT match anything strongly.
   { q: "What is his favourite football team?", expect: null },
   { q: "Can you write me a poem about cats?", expect: null },
@@ -50,6 +61,7 @@ const cases: Case[] = [
   { q: "እንዴት ላግኘው እችላለሁ?", expect: "contact" },
   { q: "Flutter ያውቃል?", expect: "mobile" },
   { q: "ስለ Doulado ንገረኝ", expect: "project-doulado" },
+  { q: "SalesVal ምንድን ነው?", expect: "project-salesval" },
   { q: "የሥራ ልምዱ ምንድን ነው?", expect: "experience" },
   { q: "የኢትዮጵያ ዋና ከተማ ማን ናት?", expect: null },
   { q: "ጥሩ ምግብ ቤት ታውቃለህ?", expect: null },
@@ -60,9 +72,10 @@ for (const c of cases) {
   const hits = retrieve(hasAmharic(c.q) ? `${englishSearchWords(c.q)} ${c.q}` : c.q, 3);
   const top = hits[0];
   const got = isAnswerable(top) ? top.chunk.id : null;
+  const accepted: (string | null)[] = got ? [got, projectOf(got) ?? got] : [null];
   // An answer the owner wrote in content/faq.md may take the place of the built-in passage.
   const fromFaq = c.expect !== null && (got ?? "").startsWith("faq-");
-  const ok = fromFaq || (Array.isArray(c.expect) ? c.expect.includes(got ?? "") : got === c.expect);
+  const ok = fromFaq || (Array.isArray(c.expect) ? c.expect : [c.expect]).some((e) => accepted.includes(e));
   if (ok) pass++;
   console.log(`${ok ? "PASS" : "FAIL"}  ${c.q}  →  ${got ?? "(no answer)"}${ok ? "" : `  (expected ${Array.isArray(c.expect) ? c.expect.join(" or ") : c.expect ?? "no answer"})`}  [${top ? top.score.toFixed(2) : "0"}]`);
 }
