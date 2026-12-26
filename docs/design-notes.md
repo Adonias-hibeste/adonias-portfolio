@@ -20,7 +20,7 @@ Nothing was copied from the reference sites: no layout pixel for pixel, text, im
 | Opening | Three sentences and a row of text links | Headline, lead, two buttons, photo on the right |
 | Work | Plain rows divided by lines | Project cards and one featured card |
 | Assistant | On its own page, `/ask` | On the home page, third from the top |
-| Buttons | One filled ink button on the page | Primary in cobalt, secondary in white, small ink button in the header |
+| Buttons | One filled ink button on the page | Primary in the brand colour, secondary in white, small ink button in the header |
 | `/work` | Redirected to the home page | A page listing every project, with filters |
 
 ## Reference sites
@@ -78,7 +78,7 @@ Nothing was copied from the reference sites: no layout pixel for pixel, text, im
 - Phone screenshots are shown three side by side in a 16:10 well, so the list keeps one image shape.
 - Until there is a product case study, the "All work" link sits under Client work.
 - The text inputs use the 8 px radius.
-- The availability dot is cobalt on the ink band, as the spec lists. Its contrast there is 2.3 : 1.
+- The availability dot was cobalt on the ink band at first, as the spec lists. It is now lime on the emerald band, 6.4 : 1.
   The word "Now" beside it carries the meaning.
 - Opening text, the service lines, the three About paragraphs, the assistant's greeting and the contact hints are drafts that the owner must approve.
 
