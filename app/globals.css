@@ -9,7 +9,7 @@
 
 /* ---------- tokens ---------- */
 :root {
-  /* Colour (section 4). Light only. */
+  /* Colour (section 4). The light theme. The dark theme follows this block. */
   --bg: #f6f7f8;
   --surface: #eceef0;
   --card: #ffffff;
@@ -18,6 +18,8 @@
   --text-2: #4a4f57;
   --text-3: #636973;
   --accent: #0b5a43;
+  /* Text on the accent colour. */
+  --on-accent: #f6f7f8;
   /* The colour band: the brand colour, the same emerald as the accent, with lime for small details.
      Change --accent and these four to change the brand. */
   --band: #0b5a43;
@@ -60,6 +62,40 @@
 }
 
 /*
+  The dark theme, asked for by the owner. The header button sets data-theme on <html>.
+  Without JavaScript the page follows the device setting.
+  The band keeps its emerald, and the accent becomes the lime that is used on the band.
+*/
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d1311;
+  --surface: #18211d;
+  --card: #131b18;
+  --line: #2a3631;
+  --text: #eef2f0;
+  --text-2: #b9c3be;
+  --text-3: #8f9b95;
+  --accent: #c8f31d;
+  --on-accent: #0d1311;
+  --divider: 1px solid var(--line);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #0d1311;
+    --surface: #18211d;
+    --card: #131b18;
+    --line: #2a3631;
+    --text: #eef2f0;
+    --text-2: #b9c3be;
+    --text-3: #8f9b95;
+    --accent: #c8f31d;
+    --on-accent: #0d1311;
+    --divider: 1px solid var(--line);
+  }
+}
+
+/*
   Tailwind is used for layout only. Its default palette, type scale, shadows and
   animations are switched off so that nothing outside the tokens can be used.
   Spacing utilities use a 4 px step: 1 2 3 4 6 8 12 18 28 are the allowed steps.
@@ -84,6 +120,24 @@
   --color-band: var(--band);
   --color-band-text: var(--band-text);
   --color-band-label: var(--band-label);
+}
+
+/*
+  Amharic pages. The Latin letters still come from Schibsted Grotesk, and the Amharic letters
+  from Noto Sans Ethiopic. Amharic letters are taller and wider, so the lines get more room
+  and the tight letter spacing of the headings is taken off.
+*/
+:root:lang(am) {
+  --font-sans: var(--font-schibsted), var(--font-ethiopic), system-ui, sans-serif;
+  --size-headline: clamp(1.75rem, 1.1rem + 2.6vw, 2.75rem);
+  --size-title: clamp(1.75rem, 1.3rem + 2vw, 2.625rem);
+}
+:lang(am) :is(.headline, .page-title, .section-heading, .card-title, .row-title) {
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+:lang(am) body {
+  line-height: 1.75;
 }
 
 /* ---------- base ---------- */
@@ -241,6 +295,19 @@
     }
   }
 
+  .portrait {
+    width: 100%;
+    max-width: 22rem;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 15%;
+  }
+  @media (width >= 56.25rem) {
+    .portrait {
+      max-width: none;
+    }
+  }
+
   /* ---------- header (section 7) ---------- */
   .site-header {
     position: sticky;
@@ -270,11 +337,11 @@
   }
   .button-primary {
     background: var(--accent);
-    color: var(--band-text);
+    color: var(--on-accent);
   }
   .button-primary:hover {
     background: var(--text);
-    color: var(--band-text);
+    color: var(--bg);
   }
   .button-secondary {
     background: var(--card);
@@ -288,11 +355,32 @@
   /* The small "Get in touch" button in the header: ink background, light text. */
   .button-ink {
     background: var(--text);
-    color: var(--band-text);
+    color: var(--bg);
   }
   .button-ink:hover {
     background: var(--text-2);
-    color: var(--band-text);
+    color: var(--bg);
+  }
+  /* A square button with only an icon in it: the theme switch. */
+  .button-icon {
+    justify-content: center;
+    width: 2.375rem;
+    min-height: 2.375rem;
+    padding: 0;
+  }
+  .button-icon svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+  /* The sun shows in the dark theme and the moon in the light theme. */
+  .theme-sun {
+    display: none;
+  }
+  :root[data-theme="dark"] .theme-sun {
+    display: block;
+  }
+  :root[data-theme="dark"] .theme-moon {
+    display: none;
   }
   .button-small {
     min-height: 0;
@@ -353,7 +441,7 @@
   button.chip[aria-pressed="true"] {
     border-color: var(--text);
     background: var(--text);
-    color: var(--band-text);
+    color: var(--bg);
   }
   button.chip:disabled,
   button.chip[aria-disabled="true"] {
@@ -468,23 +556,57 @@
     }
   }
 
-  /* The chat window: a card with a title bar, the conversation, and the question box. */
+  /*
+    The chat window: a title bar, the conversation, and the question box.
+    The owner asked for it not to be white, so it is a dark panel in both themes.
+    The colour tokens are set again here, and everything inside the window uses them.
+  */
   .chat {
+    color-scheme: dark;
+    --bg: #06110d;
+    --card: #0a1814;
+    --surface: #11241d;
+    --line: #24392f;
+    --text: #f2f6f4;
+    --text-2: #c3cec9;
+    --text-3: #94a39c;
+    --accent: #c8f31d;
+    --on-accent: #0d1311;
+    --divider: 1px solid var(--line);
     padding: 0;
+    overflow: hidden;
+    border: var(--divider);
+    background: var(--card);
+    color: var(--text);
   }
   .chat-head {
     display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: var(--space-16);
+    align-items: center;
+    gap: var(--space-12);
     padding: var(--space-16);
     border-bottom: var(--divider);
+    background: var(--bg);
+  }
+  .chat-avatar {
+    flex: none;
+    width: var(--space-48);
+    height: var(--space-48);
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .chat-live {
+    flex: none;
+    margin-left: auto;
+    border-color: var(--line);
+    color: var(--text);
   }
   .chat-log {
     min-height: 18rem;
     max-height: 30rem;
     overflow-y: auto;
     padding: var(--space-24) var(--space-16);
+    scrollbar-color: var(--line) transparent;
   }
   .chat-log:focus-visible {
     outline-offset: -2px;
@@ -492,6 +614,7 @@
   .chat-foot {
     padding: var(--space-16) var(--space-16) var(--space-8);
     border-top: var(--divider);
+    background: var(--bg);
   }
   @media (width >= 48rem) {
     .chat-head {
@@ -505,13 +628,53 @@
       padding: var(--space-16) var(--space-24) var(--space-8);
     }
   }
-  /* The visitor's own question. */
+  /* A message. The assistant's sit on the left, the visitor's own on the right in the brand colour. */
   .bubble {
     display: inline-block;
-    max-width: var(--measure);
-    padding: var(--space-8) var(--space-12);
+    max-width: min(100%, 40rem);
+    padding: var(--space-12) var(--space-16);
+    border: var(--divider);
     border-radius: var(--radius);
     background: var(--surface);
+    text-align: left;
+  }
+  .msg-user {
+    text-align: right;
+  }
+  .msg-user .bubble {
+    border-color: var(--band);
+    background: var(--band);
+    color: var(--band-text);
+  }
+  .chat button.chip {
+    background: var(--surface);
+  }
+  .chat button.chip:hover,
+  .chat a.chip:hover {
+    border-color: var(--accent);
+  }
+  .chat a.chip {
+    background: transparent;
+  }
+  /* Three dots while the assistant is looking for the answer. */
+  .typing {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin-right: var(--space-8);
+  }
+  .typing > span {
+    width: var(--space-8);
+    height: var(--space-8);
+    border-radius: 50%;
+    background: var(--accent);
+    animation: typing 1.2s ease-in-out infinite;
+  }
+  .typing > span:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .typing > span:nth-child(3) {
+    animation-delay: 0.3s;
   }
 
   .field {
@@ -738,6 +901,18 @@
 }
 
 /* ---------- motion (section 12) ---------- */
+/* The one animation on the site: the dots while the assistant is working. */
+@keyframes typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.25;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
