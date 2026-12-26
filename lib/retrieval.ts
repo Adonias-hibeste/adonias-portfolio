@@ -7,7 +7,7 @@ import { knowledge, type Chunk } from "./knowledge";
  */
 
 const STOP = new Set(
-  "a an and are as at be by can could did do does for from has have he her him his how i if in is it its me my of on or our please should so tell than that the their them there they this to us was we what when where which who why will with would you your about any".split(" "),
+  "a an and are as at be by can could did do does for from has have he her him his how i if in is it its me my of on or our please should so tell than that the their them there they this to us was we what when where which who why will with would you your about any know knows".split(" "),
 );
 
 export function tokenize(text: string): string[] {

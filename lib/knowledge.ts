@@ -16,6 +16,8 @@ export type Chunk = {
   text: string;
   /** Extra search words that point to this chunk. */
   keywords?: string[];
+  /** Where a visitor can check this source. */
+  href?: string;
 };
 
 const base: Chunk[] = [
@@ -100,7 +102,7 @@ const base: Chunk[] = [
     id: "contact",
     source: "Contact",
     title: "How to contact him",
-    text: `Email ${site.email}. He is also on LinkedIn (linkedin.com/in/adonias-hibeste) and GitHub (github.com/Adonias-hibeste).`,
+    text: `Use the form in the Contact section of this site, or email ${site.email}. He is also on LinkedIn (linkedin.com/in/adonias-hibeste) and GitHub (github.com/Adonias-hibeste).`,
     keywords: ["contact", "email", "reach", "talk", "meeting", "linkedin", "github", "message", "call"],
   },
   {
@@ -180,7 +182,7 @@ const studyChunks: Chunk[] = studies.flatMap((s) => {
     .join(" ");
   const { sections } = splitSections(s.body);
   return [
-    { id: `project-${s.slug}`, source, title: s.title, text: facts, keywords },
+    { id: `project-${s.slug}`, source, title: s.title, text: facts, keywords, href: `/work/${s.slug}` },
     ...sections
       .filter((section) => section.text)
       .map((section, i) => ({
@@ -189,6 +191,7 @@ const studyChunks: Chunk[] = studies.flatMap((s) => {
         title: `${s.title}: ${section.heading}`,
         text: `${s.title}, ${section.heading}. ${plain(section.text).slice(0, 1200)}`,
         keywords: [...keywords, ...words(section.heading)],
+        href: `/work/${s.slug}`,
       })),
   ];
 });
@@ -202,6 +205,7 @@ const projectChunks: Chunk[] = projects
     title: p.title,
     text: `${p.title} (${p.client}, ${p.location}). Role: ${p.role}, ${p.period}. ${p.summary} Problem: ${p.problem} What he built: ${p.built.join("; ")}. Stack: ${p.stack.join(", ")}.`,
     keywords: projectKeywords[p.slug] ?? [],
+    href: `/work/${p.slug}`,
   }));
 
 /**
@@ -227,6 +231,7 @@ function reviewsChunk(): Chunk[] {
           ? parts.join(" ")
           : `Client reviews are not on this site yet. To ask about past clients or references, email ${site.email}.`,
       keywords: ["review", "reviews", "rating", "testimonial", "testimonials", "feedback", "stars", "upwork", "clients", "say", "reputation"],
+      href: parts.length > 0 ? "/#proof" : "/#contact",
     },
   ];
 }
@@ -238,11 +243,19 @@ const faqChunks: Chunk[] = getFaq().map((f, i) => ({
   title: f.question,
   text: `${f.question} ${plain(f.answer)}`,
   keywords: words(f.question),
+  href: "/#questions",
 }));
 
+/** The CV passages link to the CV, the contact passages to the contact section, and the rest to the work list. */
+function baseHref(source: string) {
+  if (source.startsWith("CV")) return site.cv;
+  if (source === "Contact") return "/#contact";
+  if (source === "Project write-ups") return "/work";
+  return undefined;
+}
+
 export const knowledge: Chunk[] = [
-  ...base,
-  experienceChunk,
+  ...[...base, experienceChunk].map((c) => ({ ...c, href: baseHref(c.source) })),
   ...studyChunks,
   ...projectChunks,
   ...reviewsChunk(),

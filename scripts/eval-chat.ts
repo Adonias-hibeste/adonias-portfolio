@@ -28,6 +28,8 @@ const cases: Case[] = [
   { q: "What is Sefere Theme Studio?", expect: "project-sefere-theme-studio" },
   { q: "What did he do at Dopebase?", expect: "dopebase" },
   { q: "Does he do Flutter?", expect: "mobile" },
+  { q: "Does he know Flutter?", expect: "mobile" },
+  { q: "Do you know a good restaurant?", expect: null },
   { q: "Has he built video calling?", expect: "realtime" },
   { q: "What do clients say about him?", expect: "reviews" },
   { q: "How does he work with clients?", expect: "process" },
