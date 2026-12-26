@@ -51,7 +51,7 @@ export function CaseStudy({ study, next }: { study: Study; next?: { href: string
           width={1920}
           height={1080}
           aria-label={`${study.title} demo video`}
-          className="shot mt-12 aspect-[16/9] h-auto w-full"
+          className="shot mt-12 aspect-[16/9] h-auto w-full object-cover"
         >
           <source src={study.clip.src} type="video/mp4" />
           {study.clip.captions && (
