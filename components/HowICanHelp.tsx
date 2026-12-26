@@ -13,7 +13,7 @@ export function HowICanHelp({ lang = "en" }: { lang?: Lang }) {
     <Section id="services" heading={t.ui.services} split>
       <ul className="rows">
         {t.services.map((s) => {
-          const inCategory = work.filter((w) => w.category === s.category);
+          const inCategory = work.filter((w) => w.categories.includes(s.category));
           const project =
             inCategory.find((w) => w.slug === s.prefer) ??
             inCategory.find((w) => w.kind === "product") ??

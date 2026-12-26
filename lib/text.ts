@@ -122,8 +122,10 @@ export type SiteText = {
     stack: string;
     status: string;
     screenshots: string;
-    problem: string;
-    built: string;
+    howItWorks: string;
+    openDemo: string;
+    demoOnRequest: string;
+    demoVideo: string;
     notFoundTitle: string;
     notFoundLead: string;
     backHome: string;
@@ -225,8 +227,10 @@ const en: SiteText = {
     stack: "Stack",
     status: "Status",
     screenshots: "Screenshots",
-    problem: "The problem",
-    built: "What I built",
+    howItWorks: "How it works",
+    openDemo: "Open the live demo",
+    demoOnRequest: "Demo on request",
+    demoVideo: "demo video",
     notFoundTitle: "This page doesn't exist.",
     notFoundLead: "The link may be old, or the project may have moved.",
     backHome: "Back to home",

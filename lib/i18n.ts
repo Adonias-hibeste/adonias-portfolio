@@ -11,7 +11,7 @@ export const langName: Record<Lang, string> = { en: "English", am: "አማርኛ
  * Files, links to a place on the current page and links to other sites are returned as they are.
  */
 export function localHref(lang: Lang, href: string): string {
-  if (lang === "en" || !href.startsWith("/") || /^\/(cv|images|projects|work\/[^/]+\/[^/]+\.)/.test(href)) return href;
+  if (lang === "en" || !href.startsWith("/") || /^\/(cv|images|work\/[^/]+\/[^/]+\.)/.test(href)) return href;
   if (href === "/") return "/am";
   return href.startsWith("/#") ? `/am${href.slice(1)}` : `/am${href}`;
 }

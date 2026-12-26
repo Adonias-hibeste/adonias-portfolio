@@ -3,15 +3,17 @@ import { labelLine, type WorkItem } from "@/lib/work";
 import { Flow } from "./Flow";
 import { WorkImage } from "./WorkImage";
 
-/** The parts of a card, in the order of the design spec: label line, name, result, flow line, stack line. */
+/** The parts of a card, in the order of the design spec: label line, name, summary, flow line, stack line. */
 function CardText({ item }: { item: WorkItem }) {
   return (
     <div>
       <p className="meta">{labelLine(item)}</p>
       <h3 className="card-title mt-2">{item.title}</h3>
-      {item.result && <p className="secondary mt-2">{item.result}</p>}
-      <Flow steps={item.flow} className="mt-4" />
-      {item.stack.length > 0 && <p className="meta mt-4">{item.stack.join(", ")}</p>}
+      <div lang={item.lang}>
+        {item.summary && <p className="secondary mt-2">{item.summary}</p>}
+        <Flow steps={item.flow} className="mt-4" />
+        {item.stack.length > 0 && <p className="meta mt-4">{item.stack.join(", ")}</p>}
+      </div>
     </div>
   );
 }

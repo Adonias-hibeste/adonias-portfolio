@@ -33,7 +33,11 @@ export function WorkRow({ item, priority = false, lang = "en" }: { item: WorkIte
       <div className="md:col-start-2">
         <p className="meta">{labelLine(item)}</p>
         <h2 className="row-title mt-2">{item.title}</h2>
-        {item.summary && <p className="secondary measure mt-3">{item.summary}</p>}
+        {item.summary && (
+          <p lang={item.lang} className="secondary measure mt-3">
+            {item.summary}
+          </p>
+        )}
         {item.stack.length > 0 && (
           <>
             <p className="label mt-6">{ui.builtWith}</p>

@@ -6,8 +6,8 @@ import { FeaturedCard, ProjectCard } from "./ProjectCard";
 import { Section } from "./Section";
 
 /**
- * Selected work: the first product case study as the featured card, then the next two as cards.
- * The section is left out until there is a case study in content/case-studies/.
+ * Selected work: the owner's products, the first as the featured card. The list is in lib/work.ts.
+ * The section is left out while none of them has a file in content/case-studies/.
  */
 export function SelectedWork({ id, lang = "en" }: { id: string; lang?: Lang }) {
   const selected = getSelectedWork(lang);

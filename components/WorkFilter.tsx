@@ -17,10 +17,10 @@ export function WorkFilter({
   /** `showing` has {n} and {m} in it: the number shown and the number of projects. */
   labels: { filter: string; showing: string };
   filters: { key: string; label: string }[];
-  items: { key: string; category: string | null; node: React.ReactNode }[];
+  items: { key: string; categories: string[]; node: React.ReactNode }[];
 }) {
   const [active, setActive] = useState("all");
-  const shown = items.filter((i) => active === "all" || i.category === active);
+  const shown = items.filter((i) => active === "all" || i.categories.includes(active));
 
   return (
     <>

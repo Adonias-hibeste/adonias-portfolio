@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { About } from "@/components/About";
 import { AskSite } from "@/components/AskSite";
 import { CaseStudy } from "@/components/CaseStudy";
-import { ClientProject } from "@/components/ClientProject";
 import { ClientWork } from "@/components/ClientWork";
 import { Contact } from "@/components/Contact";
 import { FactsStrip } from "@/components/FactsStrip";
@@ -20,7 +19,6 @@ import { WorkRow } from "@/components/WorkRow";
 import { getCaseStudies } from "@/lib/content";
 import { fill, localHref, type Lang } from "@/lib/i18n";
 import { alternates } from "@/lib/metadata";
-import { getProject } from "@/lib/projects";
 import { site } from "@/lib/site";
 import { getText } from "@/lib/text";
 import { getCategories, getSelectedWork, getWork } from "@/lib/work";
@@ -66,7 +64,7 @@ export function AllWorkPage({ lang }: { lang: Lang }) {
   // A filter with no project behind it is left out.
   const filters = [
     { key: "all", label: ui.all },
-    ...getCategories(lang).filter((c) => work.some((w) => w.category === c.key)),
+    ...getCategories(lang).filter((c) => work.some((w) => w.categories.includes(c.key))),
   ];
 
   return (
@@ -79,7 +77,7 @@ export function AllWorkPage({ lang }: { lang: Lang }) {
           filters={filters}
           items={work.map((item, i) => ({
             key: item.slug,
-            category: item.category,
+            categories: item.categories,
             node: <WorkRow item={item} priority={i === 0} lang={lang} />,
           }))}
         />
@@ -112,7 +110,7 @@ export function projectParams() {
 export function projectMetadata(lang: Lang, slug: string): Metadata {
   const item = projectPages(lang).find((w) => w.slug === slug);
   if (!item) return {};
-  const description = item.summary || item.result || undefined;
+  const description = item.summary || undefined;
   const image = item.images[0]?.src;
   return {
     title: fill(getText(lang).ui.caseStudyTitle, { title: item.title }),
@@ -127,7 +125,7 @@ export function projectMetadata(lang: Lang, slug: string): Metadata {
   };
 }
 
-/** One project: a case study from content/case-studies/, or a client project. */
+/** One project: a case study from content/case-studies/. */
 export function ProjectPage({ lang, slug }: { lang: Lang; slug: string }) {
   const all = projectPages(lang);
   const index = all.findIndex((w) => w.slug === slug);
@@ -136,21 +134,14 @@ export function ProjectPage({ lang, slug }: { lang: Lang; slug: string }) {
   const nextItem = all.length > 1 ? all[(index + 1) % all.length] : undefined;
   const next = nextItem ? { href: nextItem.href!, title: nextItem.title } : undefined;
 
-  // A case study in content/case-studies/ takes the address before a client project with the same slug.
-  const study = getCaseStudies().find((s) => s.slug === slug && !s.confidential);
-  const project = getProject(slug, lang);
+  const study = getCaseStudies(lang).find((s) => s.slug === slug);
+  if (!study) notFound();
 
   return (
     <>
       <Header lang={lang} />
       <main id="main">
-        {study ? (
-          <CaseStudy study={study} next={next} lang={lang} />
-        ) : project ? (
-          <ClientProject project={project} next={next} lang={lang} />
-        ) : (
-          notFound()
-        )}
+        <CaseStudy study={study} next={next} lang={lang} />
         <Contact lang={lang} />
       </main>
       <Footer flush lang={lang} />

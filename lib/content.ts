@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import type { Lang } from "./i18n";
 import { imageSize, publicFileExists, type Size } from "./image-size";
 import { site } from "./site";
 
@@ -104,51 +105,97 @@ export function getFaq(): Faq[] {
     .slice(0, 5);
 }
 
+/* ---------- content/profile.md ---------- */
+
+/**
+ * What the assistant knows about Adonias that is not a project: content/profile.md, and content/profile.am.md
+ * in Amharic. Each passage is a "## Heading {#id}" with its text under it.
+ */
+export function getProfile(lang: Lang = "en"): { id: string; title: string; text: string }[] {
+  const raw = readText(lang === "am" ? "profile.am.md" : "profile.md");
+  if (raw === null) return [];
+  return splitSections(raw).sections.flatMap((s) => {
+    const m = /^(.*?)\s*\{#([\w-]+)\}$/.exec(s.heading);
+    return m && s.text ? [{ id: m[2], title: m[1], text: s.text }] : [];
+  });
+}
+
 /* ---------- content/case-studies/*.md ---------- */
 
 export type Category = "ai-agents" | "document-assistants" | "saas" | "mobile";
-const categoryKeys: Category[] = ["ai-agents", "document-assistants", "saas", "mobile"];
+
+/** The `types` of a case study that have a filter on /work. Any other type is shown under "All" only. */
+const typeCategories: Record<string, Category> = {
+  "ai agents": "ai-agents",
+  "document assistants": "document-assistants",
+  saas: "saas",
+  mobile: "mobile",
+};
+export const categoryOf = (type: string): Category | null => typeCategories[type.toLowerCase()] ?? null;
 
 export type CaseStudy = {
   slug: string;
   title: string;
-  /** The first part of the label line, such as "AI agent". */
-  type: string;
-  /** The filter on /work that shows this project. */
-  category: Category | null;
-  /** Empty for an own product. */
-  client: string;
+  /** True when `kind` is "Own product". Otherwise `kind` is the client. */
+  own: boolean;
+  kind: string;
+  /** What the project is, such as "AI agents" or "Web app". */
+  types: string[];
+  /** The filters on /work that show this project. */
+  categories: Category[];
   year: string;
-  /** One sentence with a real number. */
-  result: string;
-  /** Two or three sentences for the list on /work. */
+  /** For client work: the months of the work. */
+  period: string;
+  /** One to three sentences, for the cards, the list on /work and the top of the page. */
   summary: string;
   role: string;
   stack: string[];
   status: string;
   /** Three to five steps showing how the system works. */
   flow: string[];
-  /** public/work/<slug>/cover.(png|jpg|webp), shown only with `coverAlt` in the front matter. */
+  /** The address of the demo. Empty: "Demo on request" is shown. Null: the file has no `demo` line, and nothing is shown. */
+  demo: string | null;
+  /** The client's full name and place, for the assistant. */
+  client: string;
+  location: string;
+  /** Extra search words for the assistant. */
+  keywords: string[];
+  /** The assistant's own answer about the project, in the Amharic files. */
+  assistant: string;
+  /** "phone" when the screenshots are tall. */
+  format: "desktop" | "phone";
   cover: Img | null;
-  /** public/work/<slug>/clip.mp4, and clip.vtt for its captions. Shown only when there is a cover for the poster. */
-  clip: { src: string; captions: string | null } | null;
+  /** Shown only when the video file and its poster exist. */
+  clip: { src: string; poster: string; captions: string | null } | null;
+  /** Every screenshot listed under `shots`, in order. One without its file or its description is left out. */
+  shots: Img[];
   /** A confidential project shows a blurred image, its type and year, and nothing else. */
   confidential: boolean;
-  order: number;
+  /** The language the text is written in. */
+  lang: Lang;
   /** The markdown under the front matter. */
   body: string;
 };
 
-function parseFrontMatter(source: string): { data: Record<string, string>; body: string } {
+type Shot = { file: string; show: string };
+type FrontMatter = { data: Record<string, string>; shots: Shot[]; body: string };
+
+/** Front matter: "name: value" lines, and the `shots` list of files with what each one shows. */
+function parseFrontMatter(source: string): FrontMatter {
   const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/.exec(source);
-  if (!match) return { data: {}, body: source };
+  if (!match) return { data: {}, shots: [], body: source };
   const data: Record<string, string> = {};
+  const shots: Shot[] = [];
+  const clean = (v: string) => v.trim().replace(/^(["'])(.*)\1$/, "$2");
   for (const line of match[1].split(/\r?\n/)) {
-    const m = /^([A-Za-z][\w-]*)\s*:\s*(.*)$/.exec(line);
-    if (!m) continue;
-    data[m[1]] = m[2].trim().replace(/^(["'])(.*)\1$/, "$2");
+    const file = /^\s*-\s+file\s*:\s*(.*)$/.exec(line);
+    const show = /^\s+show\s*:\s*(.*)$/.exec(line);
+    const field = /^([A-Za-z][\w-]*)\s*:\s*(.*)$/.exec(line);
+    if (file) shots.push({ file: clean(file[1]), show: "" });
+    else if (show && shots.length > 0) shots[shots.length - 1].show = clean(show[1]);
+    else if (field) data[field[1]] = clean(field[2]);
   }
-  return { data, body: source.slice(match[0].length) };
+  return { data, shots, body: source.slice(match[0].length).trim() };
 }
 
 function parseList(value: string | undefined) {
@@ -182,73 +229,72 @@ export function splitSections(markdown: string): { intro: string; sections: { he
   return { intro: intro.join("\n").trim(), sections };
 }
 
-function findCover(slug: string): string | null {
-  for (const ext of ["png", "jpg", "jpeg", "webp"]) {
-    const src = `/work/${slug}/cover.${ext}`;
-    if (publicFileExists(src)) return src;
-  }
-  return null;
+/** An image is used only when its file exists and there is a description for it. */
+function toImage(src: string, alt: string): Img | null {
+  const size = src && alt ? imageSize(src) : null;
+  return size ? { src, alt, ...size } : null;
 }
 
-/** Product case studies: content/case-studies/*.md. The format is described in the README. */
-export function getCaseStudies(): CaseStudy[] {
+const existing = (src: string | undefined) => (src && publicFileExists(src) ? src : null);
+
+/**
+ * Every project on the site: content/case-studies/*.md, by file name. The format is described in the README.
+ * A file of the same name in content/case-studies/am/ holds the Amharic text. Without one,
+ * the project is shown as written.
+ */
+export function getCaseStudies(lang: Lang = "en"): CaseStudy[] {
   const dir = path.join(contentDir, "case-studies");
   let files: string[];
   try {
-    files = fs.readdirSync(dir).filter((f) => f.endsWith(".md"));
+    files = fs.readdirSync(dir).filter((f) => f.endsWith(".md")).sort();
   } catch {
     return [];
   }
 
-  const studies = files.map((file): CaseStudy => {
+  return files.map((file): CaseStudy => {
     const slug = file.replace(/\.md$/, "");
-    const { data, body: rawBody } = parseFrontMatter(fs.readFileSync(path.join(dir, file), "utf8"));
+    const base = parseFrontMatter(fs.readFileSync(path.join(dir, file), "utf8"));
+    const translation = lang === "en" ? null : readText(path.join("case-studies", lang, file));
+    const local = translation === null ? null : parseFrontMatter(translation);
+    const data = { ...base.data, ...local?.data };
 
-    // A first-level heading in the body is taken as the title when the front matter has none.
-    let body = rawBody.trim();
-    let title = data.title ?? "";
-    const heading = /^#\s+(.+)\r?\n?/.exec(body);
-    if (heading) {
-      if (!title) title = heading[1].trim();
-      body = body.slice(heading[0].length).trim();
-    }
+    const alts = new Map([...base.shots, ...(local?.shots ?? [])].map((s) => [s.file, s.show]));
+    const shots = base.shots
+      .map((s) => toImage(`/work/${slug}/${s.file}`, alts.get(s.file) ?? ""))
+      .filter((s): s is Img => s !== null);
 
-    // An image is shown only when the file exists and has alt text written for it.
-    const coverSrc = findCover(slug);
-    const coverSize = coverSrc ? imageSize(coverSrc) : null;
-    const coverAlt = data.coverAlt ?? "";
-    const cover = coverSrc && coverSize && coverAlt ? { src: coverSrc, alt: coverAlt, ...coverSize } : null;
-
-    const clipSrc = `/work/${slug}/clip.mp4`;
-    const captionsSrc = `/work/${slug}/clip.vtt`;
-    const clip =
-      cover && publicFileExists(clipSrc)
-        ? { src: clipSrc, captions: publicFileExists(captionsSrc) ? captionsSrc : null }
-        : null;
-
-    const category = categoryKeys.find((k) => k === data.category) ?? null;
-    const result = data.result ?? "";
+    const clipSrc = existing(data.clip);
+    const cover = shots.find((s) => s.src === data.cover) ?? null;
+    const poster = existing(data.poster) ?? cover?.src;
 
     return {
       slug,
-      title: title || slug,
-      type: data.type ?? "",
-      category,
-      client: data.client ?? "",
+      title: data.title || slug,
+      own: base.data.kind?.toLowerCase() === "own product",
+      kind: data.kind ?? "",
+      types: parseList(data.types),
+      categories: parseList(base.data.types)
+        .map(categoryOf)
+        .filter((c): c is Category => c !== null),
       year: data.year ?? "",
-      result,
-      summary: data.summary ?? result,
+      period: data.period ?? "",
+      summary: data.summary ?? "",
       role: data.role ?? "",
       stack: parseList(data.stack),
       status: data.status ?? "",
       flow: parseList(data.flow).slice(0, 5),
+      demo: data.demo === undefined ? null : /^https:\/\//.test(data.demo) ? data.demo : "",
+      client: data.client ?? "",
+      location: data.location ?? "",
+      keywords: parseList(data.keywords),
+      assistant: data.assistant ?? "",
+      format: data.format === "phone" ? "phone" : "desktop",
       cover,
-      clip,
+      clip: clipSrc && poster ? { src: clipSrc, poster, captions: existing(data.captions) } : null,
+      shots,
       confidential: data.confidential === "true",
-      order: data.order !== undefined && Number.isFinite(Number(data.order)) ? Number(data.order) : 999,
-      body,
+      lang: local ? lang : "en",
+      body: local?.body || base.body,
     };
   });
-
-  return studies.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
 }
