@@ -1,3 +1,6 @@
+import type { Lang } from "./i18n";
+import { projectsAm } from "./projects.am";
+
 /**
  * Client work, in the words already on the site. Newest first.
  * Each project has a page at /work/<slug> and a row on /work.
@@ -233,6 +236,19 @@ export const projects: Project[] = [
 /** The three client cards on the home page, one for each client, in the order of the design spec. */
 export const homeClientSlugs = ["sefere-social", "doulado", "hababond"] as const;
 
-export function getProject(slug: string) {
-  return projects.find((p) => p.slug === slug);
+/** Every client project in a language. The Amharic text is in lib/projects.am.ts. */
+export function getProjects(lang: Lang = "en"): Project[] {
+  if (lang === "en") return projects;
+  return projects.map((p) => {
+    const { alts = [], ...text } = projectsAm[p.slug] ?? {};
+    return {
+      ...p,
+      ...text,
+      screenshots: p.screenshots.map((s, i) => ({ ...s, alt: alts[i] ?? s.alt })),
+    };
+  });
+}
+
+export function getProject(slug: string, lang: Lang = "en") {
+  return getProjects(lang).find((p) => p.slug === slug);
 }

@@ -1,6 +1,8 @@
 import { getCaseStudies, type Category, type Img } from "./content";
+import { localHref, type Lang } from "./i18n";
 import { imageSize } from "./image-size";
-import { homeClientSlugs, projects } from "./projects";
+import { getProjects, homeClientSlugs } from "./projects";
+import { getText } from "./text";
 
 /**
  * Every project on the site in one shape, for the cards, the list on /work and the filters.
@@ -30,12 +32,12 @@ export type WorkItem = {
 };
 
 /** The filters on /work, in the order of the design spec. "All" comes first and is added by the page. */
-export const categories: readonly { key: Category; label: string }[] = [
-  { key: "ai-agents", label: "AI agents" },
-  { key: "document-assistants", label: "Document assistants" },
-  { key: "saas", label: "SaaS" },
-  { key: "mobile", label: "Mobile" },
-];
+const categoryKeys: readonly Category[] = ["ai-agents", "document-assistants", "saas", "mobile"];
+
+export function getCategories(lang: Lang = "en"): { key: Category; label: string }[] {
+  const labels = getText(lang).ui.categories;
+  return categoryKeys.map((key) => ({ key, label: labels[key] }));
+}
 
 /** "2026" gives 2026, and "2025–26" gives 2026, so that the list can be sorted newest first. */
 function lastYear(year: string) {
@@ -45,13 +47,14 @@ function lastYear(year: string) {
   return years ? Math.max(...years.map(Number)) : 0;
 }
 
-function productItems(): WorkItem[] {
+/** Case study files are written in one language and are shown as written. */
+function productItems(lang: Lang): WorkItem[] {
   return getCaseStudies().map((s) => ({
     slug: s.slug,
     title: s.title,
     kind: s.client ? "client" : "product",
     type: s.type,
-    owner: s.client || "Own product",
+    owner: s.client || getText(lang).ui.ownProduct,
     year: s.year,
     category: s.category,
     result: s.result,
@@ -61,12 +64,12 @@ function productItems(): WorkItem[] {
     format: "desktop",
     images: s.cover ? [s.cover] : [],
     confidential: s.confidential,
-    href: s.confidential ? null : `/work/${s.slug}`,
+    href: s.confidential ? null : localHref(lang, `/work/${s.slug}`),
   }));
 }
 
-function clientItems(): WorkItem[] {
-  return projects.map((p) => {
+function clientItems(lang: Lang): WorkItem[] {
+  return getProjects(lang).map((p) => {
     const images = p.screenshots
       .slice(0, p.format === "phone" ? 3 : 1)
       .map((s) => {
@@ -89,16 +92,16 @@ function clientItems(): WorkItem[] {
       format: p.format,
       images,
       confidential: false,
-      href: `/work/${p.slug}`,
+      href: localHref(lang, `/work/${p.slug}`),
     };
   });
 }
 
 /** Every project, newest first. A case study file takes the place of a client project with the same slug. */
-export function getWork(): WorkItem[] {
-  const products = productItems();
+export function getWork(lang: Lang = "en"): WorkItem[] {
+  const products = productItems(lang);
   const taken = new Set(products.map((p) => p.slug));
-  const all = [...products, ...clientItems().filter((c) => !taken.has(c.slug))];
+  const all = [...products, ...clientItems(lang).filter((c) => !taken.has(c.slug))];
   return all
     .map((item, index) => ({ item, index }))
     .sort((a, b) => lastYear(b.item.year) - lastYear(a.item.year) || a.index - b.index)
@@ -106,14 +109,14 @@ export function getWork(): WorkItem[] {
 }
 
 /** Selected work on the home page: the first case study is the featured card, the next two are cards. */
-export function getSelectedWork(): { featured: WorkItem; cards: WorkItem[] } | null {
-  const [featured, ...rest] = productItems().filter((p) => !p.confidential && p.kind === "product");
+export function getSelectedWork(lang: Lang = "en"): { featured: WorkItem; cards: WorkItem[] } | null {
+  const [featured, ...rest] = productItems(lang).filter((p) => !p.confidential && p.kind === "product");
   return featured ? { featured, cards: rest.slice(0, 2) } : null;
 }
 
 /** Client work on the home page: one card for each client. */
-export function getClientCards(): WorkItem[] {
-  const all = getWork();
+export function getClientCards(lang: Lang = "en"): WorkItem[] {
+  const all = getWork(lang);
   return homeClientSlugs
     .map((slug) => all.find((w) => w.slug === slug && !w.confidential))
     .filter((w): w is WorkItem => w !== undefined);
