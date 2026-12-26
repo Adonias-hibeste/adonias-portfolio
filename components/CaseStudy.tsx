@@ -1,22 +1,38 @@
 import Image from "next/image";
-import type { CaseStudy as Study } from "@/lib/content";
+import { splitSections, type CaseStudy as Study } from "@/lib/content";
+import { CaseSection } from "./CaseSection";
+import { Flow } from "./Flow";
 import { Markdown } from "./Markdown";
 import { MetaRow } from "./MetaRow";
 import { PageEnd } from "./PageEnd";
 
+const is = (heading: string, name: RegExp) => name.test(heading.trim());
+
 /**
- * A product case study, in the order set by section 8 of the design spec:
- * title, one-line result, meta row, main image or clip, the written sections,
- * then a link to the next case study and to Contact.
+ * A case study from content/case-studies/, in the order set by section 10 of the design spec:
+ * label line, title, one-line result, meta row, the video or the cover image, the written sections
+ * (the flow line sits under "How it works"), then the links to the next case study and to Contact.
  */
-export function CaseStudy({ study, next }: { study: Study; next?: Study }) {
-  const hasStackSection = /^#{1,3}\s+stack\b/im.test(study.body);
+export function CaseStudy({ study, next }: { study: Study; next?: { href: string; title: string } }) {
+  const { intro, sections } = splitSections(study.body);
+
+  // "How it works" always shows the flow line. When the file has no such heading,
+  // the section is added after "What I built".
+  const hasHow = sections.some((s) => is(s.heading, /^how it works/i));
+  const ordered = [...sections];
+  if (!hasHow && study.flow.length > 0) {
+    const after = ordered.findIndex((s) => is(s.heading, /^what i built/i));
+    ordered.splice(after === -1 ? Math.min(ordered.length, 2) : after + 1, 0, { heading: "How it works", text: "" });
+  }
+  if (!ordered.some((s) => is(s.heading, /^stack$/i)) && study.stack.length > 0) {
+    ordered.push({ heading: "Stack", text: study.stack.join(", ") });
+  }
 
   return (
     <article className="pt-12 md:pt-18">
-      <p className="label">Own product</p>
+      <p className="meta">{[study.type, study.client || "Own product", study.year].filter(Boolean).join(" · ")}</p>
       <h1 className="page-title mt-2">{study.title}</h1>
-      {study.result && <p className="secondary measure mt-4">{study.result}</p>}
+      {study.result && <p className="lead measure mt-4">{study.result}</p>}
       <MetaRow
         items={[
           ["Role", study.role],
@@ -26,41 +42,46 @@ export function CaseStudy({ study, next }: { study: Study; next?: Study }) {
         ]}
       />
 
-      {study.clip ? (
+      {study.clip && study.cover ? (
         <video
           controls
-          preload="metadata"
+          preload="none"
           playsInline
-          poster={study.image?.src}
-          aria-label={study.image?.alt ?? `${study.title} demo clip`}
-          className="shot mt-12 aspect-[16/10] w-full"
+          poster={study.cover.src}
+          width={1920}
+          height={1080}
+          aria-label={`${study.title} demo video`}
+          className="shot mt-12 aspect-[16/9] h-auto w-full"
         >
-          <source src={study.clip} />
+          <source src={study.clip.src} type="video/mp4" />
+          {study.clip.captions && (
+            <track kind="captions" src={study.clip.captions} srcLang="en" label="English" default />
+          )}
         </video>
       ) : (
-        study.image && (
+        study.cover && (
           <Image
-            src={study.image.src}
-            alt={study.image.alt}
-            width={study.image.width}
-            height={study.image.height}
+            src={study.cover.src}
+            alt={study.cover.alt}
+            width={study.cover.width}
+            height={study.cover.height}
             sizes="(min-width: 73rem) 1120px, 100vw"
             priority
-            className="shot mt-12 aspect-[16/10] w-full object-cover object-top"
+            className="shot mt-12 aspect-[16/10] h-auto w-full object-cover object-top"
           />
         )
       )}
 
-      <Markdown>{study.body}</Markdown>
+      <Markdown className="mt-12">{intro}</Markdown>
 
-      {!hasStackSection && study.stack.length > 0 && (
-        <section className="prose">
-          <h2 className="label">Stack</h2>
-          <p>{study.stack.join(", ")}</p>
-        </section>
-      )}
+      {ordered.map((s) => (
+        <CaseSection key={s.heading} heading={s.heading}>
+          {is(s.heading, /^how it works/i) && <Flow steps={study.flow} large className="mt-6" />}
+          <Markdown className="mt-4">{s.text}</Markdown>
+        </CaseSection>
+      ))}
 
-      <PageEnd next={next && { href: `/work/${next.slug}`, title: next.title, label: "Next case study" }} />
+      <PageEnd next={next} />
     </article>
   );
 }

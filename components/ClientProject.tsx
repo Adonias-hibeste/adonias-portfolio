@@ -1,11 +1,15 @@
 import Image from "next/image";
 import { imageSize } from "@/lib/image-size";
 import type { Project } from "@/lib/projects";
+import { CaseSection } from "./CaseSection";
 import { MetaRow } from "./MetaRow";
 import { PageEnd } from "./PageEnd";
 
-/** The short page for a client project: what it was, his role, real screenshots, the problem, what he built. */
-export function ClientProject({ project: p, next }: { project: Project; next?: Project }) {
+/**
+ * The page for a client project, in the same order as a case study.
+ * The sections that the existing site text does not cover are left out.
+ */
+export function ClientProject({ project: p, next }: { project: Project; next?: { href: string; title: string } }) {
   const shots = p.screenshots
     .map((s) => ({ ...s, size: imageSize(s.src) }))
     .filter((s): s is typeof s & { size: NonNullable<typeof s.size> } => s.size !== null);
@@ -13,14 +17,14 @@ export function ClientProject({ project: p, next }: { project: Project; next?: P
 
   return (
     <article className="pt-12 md:pt-18">
-      <p className="label">Client work</p>
+      <p className="meta">{[p.type, p.clientShort, p.year].join(" · ")}</p>
       <h1 className="page-title mt-2">{p.title}</h1>
-      <p className="secondary measure mt-4">{p.summary}</p>
+      <p className="lead measure mt-4">{p.summary}</p>
       <MetaRow
         items={[
-          ["Client", `${p.client}, ${p.location}`],
           ["Role", p.role],
-          ["When", p.period],
+          ["Year", p.period],
+          ["Stack", p.stack.join(", ")],
           ["Status", p.status ?? ""],
         ]}
       />
@@ -49,27 +53,34 @@ export function ClientProject({ project: p, next }: { project: Project; next?: P
                       : "(min-width: 73rem) 548px, (min-width: 48rem) 50vw, 100vw"
                 }
                 priority={i === 0}
-                className={isPhone ? "shot h-auto w-full" : "shot aspect-[16/10] w-full object-cover object-top"}
+                className={isPhone ? "shot h-auto w-full" : "shot aspect-[16/10] h-auto w-full object-cover object-top"}
               />
             </li>
           ))}
         </ul>
       )}
 
-      <div className="prose">
-        <h2 className="label">The problem</h2>
-        <p>{p.problem}</p>
-        <h2 className="label">What I built</h2>
-        <ul>
-          {p.built.map((b) => (
-            <li key={b}>{b}</li>
-          ))}
-        </ul>
-        <h2 className="label">Stack</h2>
-        <p>{p.stack.join(", ")}</p>
-      </div>
+      <CaseSection heading="The problem">
+        <div className="prose mt-4">
+          <p>{p.problem}</p>
+        </div>
+      </CaseSection>
+      <CaseSection heading="What I built">
+        <div className="prose mt-4">
+          <ul>
+            {p.built.map((b) => (
+              <li key={b}>{b}</li>
+            ))}
+          </ul>
+        </div>
+      </CaseSection>
+      <CaseSection heading="Stack">
+        <div className="prose mt-4">
+          <p>{p.stack.join(", ")}</p>
+        </div>
+      </CaseSection>
 
-      <PageEnd next={next && { href: `/work/${next.slug}`, title: next.title, label: "Next project" }} />
+      <PageEnd next={next} />
     </article>
   );
 }
