@@ -9,10 +9,12 @@ export const site = {
   email: "adonias.software.developer@gmail.com",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://adonias-hibeste.vercel.app",
   cv: "/cv/Adonias_Hibeste_CV.pdf",
-  /** The photo in the opening. The opening is one column until this file exists in public/. */
+  /** The photo in the opening. The opening is one column when this file is not in public/. */
   photo: "/images/adonias.jpg",
-  /** Used only for link previews (Open Graph). */
-  ogImage: "/images/portrait.jpg",
+  /** The small round photo in the title bar of the assistant. */
+  avatar: "/images/adonias-avatar.jpg",
+  /** The picture in link previews (Open Graph): the same photo. Its size is written in lib/metadata.ts. */
+  ogImage: "/images/adonias.jpg",
   links: {
     linkedin: "https://www.linkedin.com/in/adonias-hibeste",
     github: "https://github.com/Adonias-hibeste",

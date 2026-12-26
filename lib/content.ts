@@ -33,7 +33,7 @@ function readJson(file: string): unknown {
 
 const text = (v: unknown) => (typeof v === "string" ? v.trim() : typeof v === "number" ? String(v) : "");
 
-/** The photo in the opening: public/images/adonias.jpg. */
+/** The photo in the opening: the file named in lib/site.ts. */
 export function getPhoto(): ({ src: string } & Size) | null {
   if (!publicFileExists(site.photo)) return null;
   const size = imageSize(site.photo);
