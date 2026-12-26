@@ -16,11 +16,12 @@ function CardText({ item }: { item: WorkItem }) {
   );
 }
 
-/** A project card. The whole card links to the case study. */
+/** A project card: the screenshots, then the text. The whole card links to the case study. */
 export function ProjectCard({ item }: { item: WorkItem }) {
   if (!item.href) return null;
   return (
-    <Link href={item.href} className="card h-full">
+    <Link href={item.href} className="card grid h-full content-start gap-6">
+      <WorkImage item={item} sizes="(min-width: 64rem) 310px, 90vw" />
       <CardText item={item} />
     </Link>
   );

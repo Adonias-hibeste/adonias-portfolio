@@ -3,13 +3,15 @@
 import { useState } from "react";
 
 /**
- * The filter chips above the list on /work, and the list itself.
+ * The top of /work: the page title and the filter chips on the band, then the list.
  * Choosing a chip changes the list at once, with no page reload. The chips are buttons, so they work by keyboard.
  */
 export function WorkFilter({
+  title,
   filters,
   items,
 }: {
+  title: string;
   filters: { key: string; label: string }[];
   items: { key: string; category: string | null; node: React.ReactNode }[];
 }) {
@@ -18,25 +20,30 @@ export function WorkFilter({
 
   return (
     <>
-      {filters.length > 1 && (
-        <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-2">
-          {filters.map((f) => (
-            <button
-              key={f.key}
-              type="button"
-              className="chip"
-              aria-pressed={active === f.key}
-              onClick={() => setActive(f.key)}
-            >
-              {f.label}
-            </button>
-          ))}
+      <div className="band">
+        <div className="page py-12">
+          <h1 className="page-title">{title}</h1>
+          {filters.length > 1 && (
+            <div role="group" aria-label="Filter projects" className="mt-8 flex flex-wrap gap-2">
+              {filters.map((f) => (
+                <button
+                  key={f.key}
+                  type="button"
+                  className="chip"
+                  aria-pressed={active === f.key}
+                  onClick={() => setActive(f.key)}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
+          )}
+          <p className="meta mt-4" aria-live="polite">
+            Showing {shown.length} of {items.length} projects
+          </p>
         </div>
-      )}
-      <p className="meta mt-4" aria-live="polite">
-        Showing {shown.length} of {items.length} projects
-      </p>
-      <ul className="rows rows-wide mt-8">
+      </div>
+      <ul className="page rows rows-wide mt-12 md:mt-18">
         {shown.map((i) => (
           <li key={i.key}>{i.node}</li>
         ))}

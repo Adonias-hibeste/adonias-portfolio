@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { WorkFilter } from "@/components/WorkFilter";
@@ -24,20 +25,19 @@ export default function AllWork() {
   return (
     <>
       <Header />
-      <main id="main" className="page pt-12 md:pt-18">
-        <h1 className="page-title">All work</h1>
-        <div className="mt-8">
-          <WorkFilter
-            filters={filters}
-            items={work.map((item, i) => ({
-              key: item.slug,
-              category: item.category,
-              node: <WorkRow item={item} priority={i === 0} />,
-            }))}
-          />
-        </div>
+      <main id="main">
+        <WorkFilter
+          title="All work"
+          filters={filters}
+          items={work.map((item, i) => ({
+            key: item.slug,
+            category: item.category,
+            node: <WorkRow item={item} priority={i === 0} />,
+          }))}
+        />
+        <Contact />
       </main>
-      <Footer />
+      <Footer flush />
     </>
   );
 }
