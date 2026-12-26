@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 /*
-  Quiet Paper.
-  Every value here comes from PORTFOLIO_DESIGN_SPEC.md, sections 4 to 6.
+  Clear Paper.
+  Every value here comes from PORTFOLIO_DESIGN_SPEC.md (version 2), sections 4 to 6.
   Do not add colours, sizes or effects that are not in that file.
 */
 
@@ -11,24 +11,30 @@
   /* Colour (section 4). Light only. */
   --bg: #f6f7f8;
   --surface: #eceef0;
+  --card: #ffffff;
   --line: #dadde1;
   --text: #14161a;
   --text-2: #4a4f57;
   --text-3: #636973;
   --accent: #1d3fd0;
+  --band: #14161a;
+  --band-text: #f6f7f8;
+  --band-label: #a9aeb6;
 
   /* Type (section 5). The font variables are set by next/font in app/layout.tsx. */
   --font-sans: var(--font-schibsted), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
-  --size-statement: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
+  --size-headline: clamp(2rem, 1.2rem + 3.2vw, 3.25rem);
   --size-title: clamp(2rem, 1.4rem + 2.4vw, 3rem);
-  --size-name: 1.125rem;
+  --size-section: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --size-card-title: 1.125rem;
+  --size-lead: 1.1875rem;
   --size-body: 1.0625rem;
   --size-meta: 0.875rem;
   --measure: 66ch;
 
-  /* Space (section 6). The scale in px: 4 8 12 16 24 32 48 72 112 160. */
+  /* Space (section 6). The scale in px: 4 8 12 16 24 32 48 72 112. */
   --space-4: 0.25rem;
   --space-8: 0.5rem;
   --space-12: 0.75rem;
@@ -38,21 +44,21 @@
   --space-48: 3rem;
   --space-72: 4.5rem;
   --space-112: 7rem;
-  --space-160: 10rem;
 
   /* Shape (section 6). */
   --page: 70rem; /* 1120 px of content, with the side padding outside it */
-  --radius: 0.5rem; /* 8 px, on images and the one button only */
+  --radius: 0.5rem; /* 8 px: cards, images, buttons */
+  --radius-chip: 0.25rem; /* 4 px: small chips */
   --divider: 1px solid var(--line);
 
-  /* Motion (section 10). Colour changes only. */
+  /* Motion (section 12). Colour changes only. */
   --ease: 120ms ease-out;
 }
 
 /*
   Tailwind is used for layout only. Its default palette, type scale, shadows and
   animations are switched off so that nothing outside the tokens can be used.
-  Spacing utilities use a 4 px step: 1 2 3 4 6 8 12 18 28 40 are the allowed steps.
+  Spacing utilities use a 4 px step: 1 2 3 4 6 8 12 18 28 are the allowed steps.
 */
 @theme {
   --*: initial;
@@ -65,11 +71,15 @@
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
+  --color-card: var(--card);
   --color-line: var(--line);
   --color-text: var(--text);
   --color-text-2: var(--text-2);
   --color-text-3: var(--text-3);
   --color-accent: var(--accent);
+  --color-band: var(--band);
+  --color-band-text: var(--band-text);
+  --color-band-label: var(--band-label);
 }
 
 /* ---------- base ---------- */
@@ -114,6 +124,11 @@
     outline-offset: 2px;
   }
 
+  /* The header is sticky, so a section reached by a link stops below it. */
+  [id] {
+    scroll-margin-top: var(--space-72);
+  }
+
   code,
   pre {
     font-family: var(--font-mono);
@@ -121,13 +136,13 @@
   }
 }
 
-/* ---------- type roles (section 5) ---------- */
 @layer components {
-  .statement {
-    font-size: var(--size-statement);
-    font-weight: 500;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
+  /* ---------- type roles (section 5) ---------- */
+  .headline {
+    font-size: var(--size-headline);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
 
@@ -139,22 +154,31 @@
     text-wrap: balance;
   }
 
-  .project-name {
-    font-size: var(--size-name);
+  .section-heading {
+    font-size: var(--size-section);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .card-title {
+    font-size: var(--size-card-title);
     font-weight: 500;
     line-height: 1.35;
     letter-spacing: -0.01em;
   }
 
-  .meta {
-    font-size: var(--size-meta);
+  .lead {
+    font-size: var(--size-lead);
     font-weight: 400;
-    line-height: 1.5;
+    line-height: 1.55;
     letter-spacing: 0;
-    color: var(--text-3);
+    color: var(--text-2);
   }
 
-  /* Section label: sentence case, meta size, meta colour. */
+  /* Labels and meta: sentence case, in --text-3. */
+  .meta,
   .label {
     font-size: var(--size-meta);
     font-weight: 400;
@@ -184,7 +208,7 @@
     }
   }
 
-  /* 72 between sections on mobile, 112 from 768, 160 around the work from 1024. */
+  /* 72 between sections on mobile, 112 on desktop. */
   .section {
     margin-top: var(--space-72);
   }
@@ -193,13 +217,209 @@
       margin-top: var(--space-112);
     }
   }
-  @media (width >= 64rem) {
-    .section-wide {
-      margin-top: var(--space-160);
+
+  /* ---------- header (section 7) ---------- */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--bg);
+    border-bottom: var(--divider);
+  }
+
+  /* ---------- buttons (section 7) ---------- */
+  .button {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--space-48);
+    padding: var(--space-12) var(--space-24);
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    font-weight: 500;
+    line-height: 1.35;
+    text-align: left;
+    text-decoration-line: none;
+    cursor: pointer;
+    transition:
+      background-color var(--ease),
+      border-color var(--ease),
+      color var(--ease);
+  }
+  .button-primary {
+    background: var(--accent);
+    color: var(--band-text);
+  }
+  .button-primary:hover {
+    background: var(--text);
+    color: var(--band-text);
+  }
+  .button-secondary {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--text);
+  }
+  .button-secondary:hover {
+    border-color: var(--text-3);
+    color: var(--text);
+  }
+  /* The small "Get in touch" button in the header: ink background, light text. */
+  .button-ink {
+    background: var(--band);
+    color: var(--band-text);
+  }
+  .button-ink:hover {
+    background: var(--text-2);
+    color: var(--band-text);
+  }
+  .button-small {
+    min-height: 0;
+    padding: var(--space-8) var(--space-16);
+    font-size: var(--size-meta);
+    line-height: 1.5;
+  }
+  .button:disabled {
+    cursor: not-allowed;
+    color: var(--text-3);
+  }
+
+  /* ---------- cards (section 6 and 7) ---------- */
+  .card {
+    display: block;
+    padding: var(--space-24);
+    border: var(--divider);
+    border-radius: var(--radius);
+    background: var(--card);
+    color: var(--text);
+    text-decoration-line: none;
+    transition: border-color var(--ease);
+  }
+  a.card:hover {
+    border-color: var(--text-3);
+    color: var(--text);
+  }
+
+  /* ---------- chips and the flow line (section 7) ---------- */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-4) var(--space-8);
+    border: var(--divider);
+    border-radius: var(--radius-chip);
+    font-size: var(--size-meta);
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--text-2);
+    text-align: left;
+  }
+  button.chip {
+    padding: var(--space-8) var(--space-12);
+    background: var(--card);
+    color: var(--text);
+    cursor: pointer;
+    transition:
+      background-color var(--ease),
+      border-color var(--ease),
+      color var(--ease);
+  }
+  button.chip:hover {
+    border-color: var(--text-3);
+  }
+  button.chip[aria-pressed="true"] {
+    border-color: var(--band);
+    background: var(--band);
+    color: var(--band-text);
+  }
+  button.chip:disabled {
+    cursor: not-allowed;
+    color: var(--text-3);
+  }
+
+  /* Three to five bordered steps, read left to right. */
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-8);
+  }
+  .flow > li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+  }
+  .flow > li + li::before {
+    content: "→";
+    content: "→" / "";
+    font-size: var(--size-meta);
+    color: var(--text-3);
+  }
+  .flow-large .chip {
+    padding: var(--space-8) var(--space-12);
+    font-size: var(--size-body);
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  /* ---------- the ink band, once per page (section 4) ---------- */
+  .band {
+    background: var(--band);
+    color: var(--band-text);
+  }
+  .band .label {
+    color: var(--band-label);
+  }
+
+  /* The availability dot. */
+  .dot {
+    display: inline-block;
+    width: var(--space-8);
+    height: var(--space-8);
+    margin-right: var(--space-8);
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* ---------- panel: the assistant (section 8) ---------- */
+  .panel {
+    padding: var(--space-24);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  @media (width >= 48rem) {
+    .panel {
+      padding: var(--space-32);
     }
   }
 
-  /* ---------- rows: lines between rows, never around boxes ---------- */
+  .field {
+    width: 100%;
+    min-height: var(--space-48);
+    padding: var(--space-8) var(--space-12);
+    border: 1px solid var(--text-3);
+    border-radius: var(--radius);
+    background: var(--card);
+    color: var(--text);
+  }
+  .field::placeholder {
+    color: var(--text-3);
+    opacity: 1;
+  }
+
+  /* A button that reads as a text link. */
+  .link-button {
+    padding-block: var(--space-8);
+    color: var(--text);
+    text-align: left;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+    transition: color var(--ease);
+  }
+  .link-button:hover {
+    color: var(--text-2);
+  }
+
+  /* ---------- rows: lines between rows ---------- */
   .rows > * + * {
     border-top: var(--divider);
   }
@@ -213,7 +433,7 @@
     padding-bottom: 0;
   }
 
-  /* ---------- images (section 9) ---------- */
+  /* ---------- images (section 11) ---------- */
   .shot {
     display: block;
     border: var(--divider);
@@ -221,42 +441,42 @@
     background: var(--surface);
   }
 
-  /* ---------- the one filled button (section 4) ---------- */
-  .button {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--space-48);
-    padding: var(--space-12) var(--space-24);
+  /* A 16:10 image well, for phone screenshots shown side by side. */
+  .well {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-12);
+    aspect-ratio: 16 / 10;
+    padding: var(--space-16) var(--space-16) 0;
+    overflow: hidden;
+    border: var(--divider);
     border-radius: var(--radius);
-    background: var(--text);
-    color: var(--bg);
-    font-weight: 500;
-    text-align: left;
-    text-decoration-line: none;
-    transition: background-color var(--ease);
+    background: var(--surface);
   }
-  .button:hover {
-    background: var(--text-2);
-    color: var(--bg);
-  }
-
-  /* The one availability mark: a small cobalt square before the availability sentence. */
-  .availability-mark {
-    display: inline-block;
-    width: 0.3em;
-    height: 0.3em;
-    margin-right: 0.35em;
-    vertical-align: 0.12em;
-    background: var(--accent);
+  .well > img {
+    width: auto;
+    height: 100%;
+    min-width: 0;
+    object-fit: contain;
+    object-position: top;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-width: 0;
   }
 
-  /* ---------- case study text (section 8) ---------- */
-  /* Text stays in the 66ch column. Images and clips may use the full page width. */
+  /* A confidential project: the image is blurred and nothing else is shown. */
+  .confidential-image {
+    filter: blur(var(--space-16));
+  }
+
+  /* ---------- case study text (section 10) ---------- */
+  /* Text stays in the 66ch column. Images and video may use the full page width. */
   .prose > * {
     max-width: var(--measure);
   }
   .prose > .media,
-  .prose > .table-wrap {
+  .prose > .table-wrap,
+  .prose > .flow {
     max-width: none;
   }
   .prose > * + * {
@@ -269,7 +489,6 @@
   .prose > h4 {
     margin-top: var(--space-32);
   }
-  .prose > h2 + *,
   .prose > h3 + *,
   .prose > h4 + * {
     margin-top: var(--space-8);
@@ -277,17 +496,17 @@
   .prose > .media {
     margin-block: var(--space-32);
   }
-  .prose ul,
-  .prose ol {
+  .prose ul:not(.flow),
+  .prose ol:not(.flow) {
     padding-left: var(--space-24);
   }
-  .prose ul {
+  .prose ul:not(.flow) {
     list-style: disc;
   }
-  .prose ol {
+  .prose ol:not(.flow) {
     list-style: decimal;
   }
-  .prose li + li {
+  .prose :not(.flow) > li + li {
     margin-top: var(--space-8);
   }
   .prose li::marker {
@@ -303,6 +522,7 @@
   }
   .prose pre {
     padding: var(--space-16);
+    border-radius: var(--radius);
     background: var(--surface);
     overflow-x: auto;
   }
@@ -327,51 +547,12 @@
     vertical-align: top;
   }
 
-  /* ---------- the assistant at /ask ---------- */
-  .field {
-    width: 100%;
-    min-height: var(--space-48);
-    padding: var(--space-8) var(--space-12);
-    border: 1px solid var(--text-3);
-    background: var(--bg);
-    color: var(--text);
-  }
-  .field::placeholder {
-    color: var(--text-3);
-    opacity: 1;
-  }
-
-  /* A button that reads as a text link. */
-  .link-button {
-    padding-block: var(--space-8);
-    color: var(--text);
-    text-align: left;
-    text-decoration-line: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
-    cursor: pointer;
-    transition: color var(--ease);
-  }
-  .link-button:hover {
-    color: var(--text-2);
-  }
-  .link-button:disabled,
-  .button:disabled {
-    cursor: not-allowed;
-  }
-  .link-button:disabled {
-    color: var(--text-3);
-    text-decoration-line: none;
-  }
-  .button:disabled {
-    background: var(--text-3);
-  }
-
-  /* ---------- skip link (section 12) ---------- */
+  /* ---------- skip link (section 14) ---------- */
   .skip-link {
     position: absolute;
     left: var(--space-16);
     top: var(--space-16);
+    z-index: 20;
     padding: var(--space-8) var(--space-12);
     background: var(--bg);
     clip-path: inset(50%);
@@ -382,7 +563,7 @@
   }
 }
 
-/* ---------- motion (section 10) ---------- */
+/* ---------- motion (section 12) ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
