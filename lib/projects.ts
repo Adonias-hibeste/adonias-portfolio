@@ -1,15 +1,21 @@
-/** Client work. Newest first. Each project has a short page at /work/<slug>. */
+/**
+ * Client work, in the words already on the site. Newest first.
+ * Each project has a page at /work/<slug> and a row on /work.
+ */
 export type Project = {
   slug: string;
   title: string;
+  /** The first part of the label line, such as "Mobile app". */
+  type: string;
+  /** The filter on /work that shows this project. Null: it shows under "All" only. */
+  category: "ai-agents" | "document-assistants" | "saas" | "mobile" | null;
   client: string;
+  /** The client's name as it appears in the label line. */
+  clientShort: string;
   location: string;
   role: string;
   period: string;
-  /** Shown in the year column of the client work rows. */
   year: string;
-  /** What it was, in a few words, for the client work rows. */
-  what: string;
   /** Only when there is a plain fact to state, such as a store release. */
   status?: string;
   /** "phone" screenshots are tall; "desktop" screenshots are wide. */
@@ -26,12 +32,14 @@ export const projects: Project[] = [
   {
     slug: "hababond",
     title: "Hababond",
+    type: "Mobile app",
+    category: "mobile",
     client: "Hababond Inc.",
+    clientShort: "Hababond Inc.",
     location: "Toronto, Canada",
     role: "Mobile App Developer, full-time",
     period: "Jul – Nov 2026",
     year: "2026",
-    what: "Social and dating platform for iOS and Android",
     format: "phone",
     summary:
       "Worked on the iOS and Android apps of a social and dating platform built on Firebase: real-time chat and video calling, plus stability and performance work.",
@@ -58,12 +66,14 @@ export const projects: Project[] = [
   {
     slug: "hababond-social",
     title: "Hababond Social",
+    type: "Mobile app",
+    category: "mobile",
     client: "Hababond Inc.",
+    clientShort: "Hababond Inc.",
     location: "Toronto, Canada",
     role: "Mobile App Developer, full-time",
     period: "Jul – Nov 2026",
     year: "2026",
-    what: "Social media and marketplace app",
     format: "phone",
     summary:
       "A social media and marketplace app with feeds, listings, real-time messaging and chat about items for sale.",
@@ -88,12 +98,14 @@ export const projects: Project[] = [
   {
     slug: "doulado",
     title: "Doulado",
+    type: "Mobile app",
+    category: "mobile",
     client: "Doulado",
+    clientShort: "Doulado",
     location: "Wyoming, USA",
     role: "Flutter Developer, full-time",
     period: "Mar – Jul 2026",
     year: "2026",
-    what: "Practice management platform for doulas, moved from web to a Flutter app",
     format: "phone",
     summary:
       "Moved a clinical practice management web platform to a cross-platform Flutter app, with modules for scheduling, clinical notes, invoicing, secure chat and telehealth video.",
@@ -119,12 +131,14 @@ export const projects: Project[] = [
   {
     slug: "sefere-social",
     title: "Sefere Social",
+    type: "Mobile app",
+    category: "mobile",
     client: "Sefere (individual client)",
+    clientShort: "Sefere",
     location: "USA",
     role: "Flutter Developer, contract",
     period: "Dec 2025 – Mar 2026",
     year: "2025–26",
-    what: "Social networking app for the Ethiopian and Habesha community in the US",
     status: "Released on the iOS App Store",
     format: "phone",
     summary:
@@ -153,12 +167,14 @@ export const projects: Project[] = [
   {
     slug: "sefere-web",
     title: "Sefere Web Portal",
+    type: "Web app",
+    category: null,
     client: "Sefere (individual client)",
+    clientShort: "Sefere",
     location: "USA",
     role: "Full-Stack Developer",
     period: "Dec 2025 – Mar 2026",
     year: "2025–26",
-    what: "Multi-role web portal for the Sefere platform",
     format: "desktop",
     summary:
       "A multi-role web portal for the Sefere platform with dashboards for admins, organizers, professionals and advertisers, in English and Amharic.",
@@ -184,12 +200,14 @@ export const projects: Project[] = [
   {
     slug: "sefere-theme-studio",
     title: "Sefere Theme Studio",
+    type: "Web app",
+    category: null,
     client: "Sefere (individual client)",
+    clientShort: "Sefere",
     location: "USA",
     role: "Frontend Developer",
     period: "Dec 2025 – Mar 2026",
     year: "2025–26",
-    what: "Visual theme editor that exports design tokens",
     format: "desktop",
     summary:
       "A visual theme editor that previews colour, type, layout and motion changes live, and exports design tokens for the Sefere mobile and web apps.",
@@ -211,6 +229,9 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+/** The three client cards on the home page, one for each client, in the order of the design spec. */
+export const homeClientSlugs = ["sefere-social", "doulado", "hababond"] as const;
 
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);

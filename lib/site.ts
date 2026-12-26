@@ -9,60 +9,90 @@ export const site = {
   email: "adonias.software.developer@gmail.com",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://adonias-hibeste.vercel.app",
   cv: "/cv/Adonias_Hibeste_CV.pdf",
-  /** The photo in the opening. The slot is left out until this file exists in public/. */
+  /** The photo in the opening. The opening is one column until this file exists in public/. */
   photo: "/images/adonias.jpg",
   /** Used only for link previews (Open Graph). */
   ogImage: "/images/portrait.jpg",
   links: {
     linkedin: "https://www.linkedin.com/in/adonias-hibeste",
     github: "https://github.com/Adonias-hibeste",
-    /** Add the Upwork profile address here. The Upwork links are left out while this is empty. */
-    upwork: "",
   },
 } as const;
 
-/** The opening sentences. Draft text from the design spec; the owner must approve it. */
+/** The header links. Each one goes to a section of the home page. */
+export const nav = [
+  { href: "/#work", label: "Work" },
+  { href: "/#services", label: "Services" },
+  { href: "/#about", label: "About" },
+  { href: "/#contact", label: "Contact" },
+] as const;
+
+/** The opening. Draft text from the design spec; the owner must approve it. */
 export const opening = {
-  statements: [
-    "I'm Adonias Hibeste, a full-stack AI developer in Addis Ababa.",
-    "I build AI agents, document assistants, and the web and mobile apps around them.",
-    "Since 2025 I've built mobile apps with client teams, and AI products of my own.",
-  ],
-  availability: "Open to remote roles and freelance projects. UTC+3.",
+  headline: "I build AI agents and the apps around them.",
+  lead: "Full-stack AI developer. Three products of my own built and tested, and mobile apps built with four client teams.",
+  primary: { label: "Tell me about your project", href: "/#contact" },
+  secondary: { label: "See my work", href: "/#work" },
 } as const;
 
-/** Each service names the project that shows it. Leave `shownIn` out when no project on the site shows it yet. */
+/** The facts strip: label above, value below. */
+export const facts = [
+  { label: "Availability", value: "Now", dot: true },
+  { label: "I build", value: "AI agents · Document assistants · Web and mobile apps", dot: false },
+  { label: "Location", value: "Addis Ababa · UTC+3 · Remote", dot: false },
+] as const;
+
+/**
+ * How I can help. "Shown in" is worked out from the projects on the site:
+ * the first project in `category`, or `fallback` when there is none yet.
+ * With neither, the "Shown in" line is left out.
+ */
 export const services: readonly {
   name: string;
   line: string;
-  shownIn?: { label: string; href: string };
+  category: "ai-agents" | "document-assistants" | "saas" | "mobile";
+  /** The project to name first when it is on the site. */
+  prefer?: string;
+  fallback?: { label: string; href: string };
 }[] = [
   {
-    name: "AI agents",
+    name: "AI chat agents (WhatsApp, Telegram, web)",
     line: "Agents that use LLM APIs and tool calling to carry out a task.",
+    category: "ai-agents",
   },
   {
-    name: "Document assistants",
+    name: "Document assistants that answer from your own files",
     line: "Chatbots that answer only from your documents and show where each answer came from.",
-    shownIn: { label: "the assistant on this site", href: "/ask" },
+    category: "document-assistants",
+    fallback: { label: "Ask this site", href: "/#ask" },
   },
   {
-    name: "Web apps",
+    name: "AI web apps and SaaS",
     line: "Next.js apps with sign-in, user roles and a database behind them.",
-    shownIn: { label: "Sefere Web Portal", href: "/work/sefere-web" },
+    category: "saas",
   },
   {
-    name: "Mobile apps",
-    line: "Flutter and React Native apps for iOS and Android, through to App Store release.",
-    shownIn: { label: "Sefere Social", href: "/work/sefere-social" },
+    name: "Mobile apps (Flutter, React Native)",
+    line: "Apps for iOS and Android, through to App Store release.",
+    category: "mobile",
+    prefer: "sefere-social",
   },
 ];
 
-export const howIWork = [
-  "I agree the scope in writing before I start.",
-  "I share working demos often, not just status messages.",
-  "I test AI features against a set of real questions before launch.",
-  "I hand over the code in your repository, with a README and notes.",
+/** The assistant panel on the home page. */
+export const assistant = {
+  intro:
+    "This assistant answers questions about my work from my CV and project write-ups. It is a working sample of the chatbots I build.",
+  suggestions: ["What has he shipped?", "Does he build AI agents?", "Is he available?"],
+  builtWith:
+    "Built with Next.js, a keyword search over my CV and project write-ups, and a language model. Your messages are sent to the model provider.",
+} as const;
+
+/** About: three short paragraphs, condensed from the text already on the site. The owner must approve them. */
+export const about = [
+  "I'm a full-stack AI developer in Addis Ababa. I build AI agents, document assistants, and the web and mobile apps around them.",
+  "I've freelanced since August 2025, with client teams in the US, Canada and Romania. Mobile is my longest-running skill, and I took a Flutter app from concept to release on the iOS App Store.",
+  "I work remotely from UTC+3, which overlaps a full working day with Europe. I build with AI coding tools such as Claude Code and Cursor, and I review, test and take responsibility for all the code I ship.",
 ] as const;
 
 export const experience = [
@@ -101,12 +131,7 @@ export const education = [
   },
 ] as const;
 
-export const assistant = {
-  sentence:
-    "The assistant on this site answers questions about my work from my CV and project write-ups, as a working sample of the AI chatbots I build.",
-  link: "Ask the assistant",
-} as const;
-
 export const contact = {
+  heading: "Let's talk",
   sentence: "Tell me what you want to build, and I'll reply with how I'd approach it and what I'd need from you.",
 } as const;
