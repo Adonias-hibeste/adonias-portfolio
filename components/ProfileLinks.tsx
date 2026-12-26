@@ -1,13 +1,14 @@
+import { getUpwork } from "@/lib/content";
 import { site } from "@/lib/site";
 
-/** The row of text links: Email, CV, LinkedIn, GitHub and Upwork. A link with no address is left out. */
-export function ProfileLinks({ email = true, className = "" }: { email?: boolean; className?: string }) {
+/** The row of text links: CV, LinkedIn, GitHub and Upwork. The Upwork link needs content/upwork.json. */
+export function ProfileLinks({ className = "" }: { className?: string }) {
+  const upwork = getUpwork();
   const links = [
-    email ? { label: "Email", href: `mailto:${site.email}`, external: false } : null,
     { label: "CV", href: site.cv, external: false },
     { label: "LinkedIn", href: site.links.linkedin, external: true },
     { label: "GitHub", href: site.links.github, external: true },
-    site.links.upwork ? { label: "Upwork", href: site.links.upwork, external: true } : null,
+    upwork?.profile ? { label: "Upwork", href: upwork.profile, external: true } : null,
   ].filter((l) => l !== null);
 
   return (

@@ -11,24 +11,9 @@ type Message = {
   error?: boolean;
 };
 
-const GREETING: Message = {
-  id: 0,
-  role: "assistant",
-  content:
-    "Hi! I'm Adonias's portfolio assistant. Ask about his projects, skills, experience or availability. I only answer from his CV and project write-ups.",
-};
-
-const SUGGESTIONS = [
-  "What has he shipped?",
-  "Does he build AI agents?",
-  "Is he available?",
-  "Which time zone?",
-  "Has he used Firebase?",
-  "What's his tech stack?",
-];
-
-export function AskChat() {
-  const [messages, setMessages] = useState<Message[]>([GREETING]);
+/** The assistant panel: a "Live" mark, the conversation, three suggested questions and the input. */
+export function AskChat({ suggestions }: { suggestions: readonly string[] }) {
+  const [messages, setMessages] = useState<Message[]>([]);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
   const [waiting, setWaiting] = useState(false);
@@ -41,9 +26,7 @@ export function AskChat() {
     const question = raw.trim();
     if (!question || busy) return;
 
-    const history = messages
-      .filter((m) => m.id !== 0 && !m.error)
-      .map((m) => ({ role: m.role, content: m.content }));
+    const history = messages.filter((m) => !m.error).map((m) => ({ role: m.role, content: m.content }));
 
     const userMsg: Message = { id: idRef.current++, role: "user", content: question };
     const botId = idRef.current++;
@@ -114,34 +97,55 @@ export function AskChat() {
 
   function reset() {
     abortRef.current?.abort();
-    setMessages([GREETING]);
+    setMessages([]);
     setDraft("");
     setBusy(false);
     setWaiting(false);
   }
 
+  const started = messages.length > 0 || waiting;
+
   return (
-    <section aria-label="Conversation" className="measure mt-12 md:mt-18">
-      <ol aria-live="polite" className="rows">
-        {messages.map((m) => (
-          <li key={m.id}>
-            <p className="meta">{m.role === "user" ? "You" : m.error ? "Problem" : "Assistant"}</p>
-            <p className="whitespace-pre-wrap">{m.content}</p>
-            {!m.streaming && m.sources && m.sources.length > 0 && (
-              <p className="meta mt-1">Source: {m.sources.join(", ")}</p>
+    <div className="panel">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+        <p className="secondary">Ask about my projects, skills, experience or availability.</p>
+        <span className="chip">Live</span>
+      </div>
+
+      <div aria-live="polite">
+        {started && (
+          <ol className="rows measure mt-6">
+            {messages.map((m) => (
+              <li key={m.id}>
+                <p className="meta">{m.role === "user" ? "You" : m.error ? "Problem" : "Assistant"}</p>
+                <p className="whitespace-pre-wrap">{m.content}</p>
+                {!m.streaming && m.sources && m.sources.length > 0 && (
+                  <p className="meta mt-1">Source: {m.sources.join(", ")}</p>
+                )}
+              </li>
+            ))}
+            {waiting && (
+              <li>
+                <p className="meta">Assistant</p>
+                <p className="secondary">Looking through the CV and project write-ups.</p>
+              </li>
             )}
+          </ol>
+        )}
+      </div>
+
+      <ul aria-label="Suggested questions" className="mt-6 flex flex-wrap gap-2">
+        {suggestions.map((q) => (
+          <li key={q}>
+            <button type="button" disabled={busy} onClick={() => ask(q)} className="chip">
+              {q}
+            </button>
           </li>
         ))}
-        {waiting && (
-          <li>
-            <p className="meta">Assistant</p>
-            <p className="secondary">Looking through the CV and project write-ups.</p>
-          </li>
-        )}
-      </ol>
+      </ul>
 
       <form
-        className="mt-8"
+        className="mt-6"
         onSubmit={(e) => {
           e.preventDefault();
           ask(draft);
@@ -161,30 +165,19 @@ export function AskChat() {
             placeholder="For example: has he worked with Firebase?"
             className="field min-w-0 flex-1 basis-[16rem]"
           />
-          <button type="submit" disabled={busy || !draft.trim()} className="button">
+          <button type="submit" disabled={busy || !draft.trim()} className="button button-secondary">
             Ask
           </button>
         </div>
       </form>
 
-      <h2 className="label mt-8">Questions to try</h2>
-      <ul className="mt-1 flex flex-wrap gap-x-6">
-        {SUGGESTIONS.map((q) => (
-          <li key={q}>
-            <button type="button" disabled={busy} onClick={() => ask(q)} className="link-button">
-              {q}
-            </button>
-          </li>
-        ))}
-      </ul>
-
-      {messages.length > 1 && (
-        <p className="mt-6">
+      {started && (
+        <p className="mt-4">
           <button type="button" onClick={reset} className="link-button">
             Start a new chat
           </button>
         </p>
       )}
-    </section>
+    </div>
   );
 }
