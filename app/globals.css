@@ -191,6 +191,10 @@
     color: var(--text-2);
   }
 
+  .medium {
+    font-weight: 500;
+  }
+
   .measure {
     max-width: var(--measure);
   }
@@ -215,6 +219,19 @@
   @media (width >= 48rem) {
     .section {
       margin-top: var(--space-112);
+    }
+  }
+
+  /* The opening: two columns from 900 px up, and only when there is a photo. */
+  .opening-photo {
+    display: grid;
+    gap: var(--space-32);
+  }
+  @media (width >= 56.25rem) {
+    .opening-photo {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+      gap: var(--space-48);
+      align-items: center;
     }
   }
 
@@ -431,6 +448,15 @@
   }
   .rows > :last-child {
     padding-bottom: 0;
+  }
+
+  .rows-wide > * {
+    padding-block: var(--space-32);
+  }
+  @media (width >= 48rem) {
+    .rows-wide > * {
+      padding-block: var(--space-48);
+    }
   }
 
   /* ---------- images (section 11) ---------- */
