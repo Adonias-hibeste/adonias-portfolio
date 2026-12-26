@@ -12,11 +12,11 @@ He builds AI agents, RAG (retrieval-augmented generation) chatbots and AI featur
 
 ## Tech stack {#stack}
 
-AI: AI agents, tool calling, RAG, vector search (pgvector), LLM APIs (OpenAI, Anthropic Claude, Google Gemini, OpenRouter), chatbot development, prompt design. Backend: TypeScript, JavaScript, Node.js, Express, REST APIs, Server-Sent Events, Gmail API. Data: Supabase, PostgreSQL, Firebase. Mobile: React Native, Flutter, Dart, Swift, Riverpod, App Store Connect, Google Play Console. Tools: Git, Docker, Claude Code, Cursor.
+AI: AI agents, tool calling, RAG, vector search (pgvector), LLM APIs (OpenAI, Anthropic Claude, Google Gemini, OpenRouter), chatbot development, prompt design. Backend: TypeScript, JavaScript, Node.js, Express, REST APIs, Server-Sent Events, Gmail API. Data: Supabase, PostgreSQL, Firebase. Mobile: React Native, Flutter, Dart, Riverpod, App Store Connect, Google Play Console. Tools: Git, Docker, Claude Code, Cursor.
 
 ## Mobile development {#mobile}
 
-Mobile is his longest-running skill: Flutter, Dart, React Native and Swift, with Riverpod, BLoC and Provider for state management, and App Store Connect and Google Play Console for releases. He released Sefere Social on the iOS App Store and worked on iOS and Android apps at Doulado and Hababond.
+Mobile is his longest-running skill: Flutter, Dart and React Native, with Riverpod, BLoC and Provider for state management, and App Store Connect and Google Play Console for releases. He released Sefere Social on the iOS App Store and worked on iOS and Android apps at Doulado and Hababond.
 
 ## Web and full-stack work {#web}
 
@@ -32,11 +32,11 @@ He lives in Addis Ababa, Ethiopia (UTC+3), which overlaps a full working day wit
 
 ## Availability {#availability}
 
-Yes, he is open to new projects: AI agents, RAG, and full-stack web or mobile apps, freelance or contract. Email adonias.software.developer@gmail.com with a short description of what you want to build.
+Yes, he is open to new projects: AI agents, RAG, and full-stack web or mobile apps, freelance or contract. Email adoniassahile12@gmail.com with a short description of what you want to build.
 
 ## Pricing {#pricing}
 
-Pricing depends on the scope of the project. Send a short description of what you want to build to adonias.software.developer@gmail.com and he will reply with how he'd approach it and an estimate.
+Pricing depends on the scope of the project. Send a short description of what you want to build to adoniassahile12@gmail.com and he will reply with how he'd approach it and an estimate.
 
 ## Education {#education}
 
@@ -44,7 +44,7 @@ BSc in Electrical and Computer Engineering from Arba Minch University, Ethiopia,
 
 ## How to contact him {#contact}
 
-Use the form in the Contact section of this site, or email adonias.software.developer@gmail.com. He is also on LinkedIn (linkedin.com/in/adonias-hibeste) and GitHub (github.com/Adonias-hibeste).
+Use the form in the Contact section of this site, or email adoniassahile12@gmail.com. He is also on LinkedIn (linkedin.com/in/adonias-hibeste) and GitHub (github.com/Adonias-hibeste).
 
 ## How he works {#process}
 
@@ -56,7 +56,7 @@ He builds fast with AI coding tools such as Claude Code and Cursor, and he revie
 
 ## Dopebase {#dopebase}
 
-At Dopebase (Romania), August to December 2025, he maintained and updated commercial mobile app templates in Flutter, React Native and Swift, fixed bugs, replaced deprecated code and answered developers' technical questions.
+At Dopebase (Romania), August to December 2025, he maintained and updated commercial mobile app templates in Flutter and React Native, fixed bugs, replaced deprecated code and answered developers' technical questions.
 
 ## Work history {#experience}
 

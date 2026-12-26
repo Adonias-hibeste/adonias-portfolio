@@ -6,7 +6,7 @@ export const site = {
   city: "Addis Ababa",
   location: "Addis Ababa, Ethiopia",
   timezone: "UTC+3",
-  email: "adonias.software.developer@gmail.com",
+  email: "adoniassahile12@gmail.com",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://adonias-hibeste.vercel.app",
   cv: "/cv/Adonias_Hibeste_CV.pdf",
   /** The photo in the opening. The opening is one column when this file is not in public/. */

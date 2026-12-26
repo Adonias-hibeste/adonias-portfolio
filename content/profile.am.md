@@ -12,11 +12,11 @@ AI ኤጀንቶችን፣ RAG (retrieval-augmented generation) ቻትቦቶችን
 
 ## Tech stack {#stack}
 
-AI፦ AI ኤጀንቶች፣ tool calling፣ RAG፣ vector search (pgvector)፣ LLM APIዎች (OpenAI፣ Anthropic Claude፣ Google Gemini፣ OpenRouter)፣ ቻትቦት ግንባታ፣ prompt design። Backend፦ TypeScript፣ JavaScript፣ Node.js፣ Express፣ REST APIs፣ Server-Sent Events፣ Gmail API። ዳታ፦ Supabase፣ PostgreSQL፣ Firebase። ሞባይል፦ React Native፣ Flutter፣ Dart፣ Swift፣ Riverpod፣ App Store Connect፣ Google Play Console። መሣሪያዎች፦ Git፣ Docker፣ Claude Code፣ Cursor።
+AI፦ AI ኤጀንቶች፣ tool calling፣ RAG፣ vector search (pgvector)፣ LLM APIዎች (OpenAI፣ Anthropic Claude፣ Google Gemini፣ OpenRouter)፣ ቻትቦት ግንባታ፣ prompt design። Backend፦ TypeScript፣ JavaScript፣ Node.js፣ Express፣ REST APIs፣ Server-Sent Events፣ Gmail API። ዳታ፦ Supabase፣ PostgreSQL፣ Firebase። ሞባይል፦ React Native፣ Flutter፣ Dart፣ Riverpod፣ App Store Connect፣ Google Play Console። መሣሪያዎች፦ Git፣ Docker፣ Claude Code፣ Cursor።
 
 ## Mobile development {#mobile}
 
-ሞባይል ረጅሙን ጊዜ የሠራበት ክህሎቱ ነው፦ Flutter፣ Dart፣ React Native እና Swift፤ ለstate management Riverpod፣ BLoC እና Provider፤ ለልቀት ደግሞ App Store Connect እና Google Play Console ይጠቀማል። Sefere Socialን በiOS App Store ላይ ለቋል፤ በDoulado እና በHababond የiOS እና የAndroid መተግበሪያዎች ላይም ሠርቷል።
+ሞባይል ረጅሙን ጊዜ የሠራበት ክህሎቱ ነው፦ Flutter፣ Dart እና React Native፤ ለstate management Riverpod፣ BLoC እና Provider፤ ለልቀት ደግሞ App Store Connect እና Google Play Console ይጠቀማል። Sefere Socialን በiOS App Store ላይ ለቋል፤ በDoulado እና በHababond የiOS እና የAndroid መተግበሪያዎች ላይም ሠርቷል።
 
 ## Web and full-stack work {#web}
 
@@ -32,11 +32,11 @@ AI፦ AI ኤጀንቶች፣ tool calling፣ RAG፣ vector search (pgvector)፣ L
 
 ## Availability {#availability}
 
-አዎ፣ ለአዳዲስ ፕሮጀክቶች ዝግጁ ነው፦ AI ኤጀንቶች፣ RAG፣ እና ፉል-ስታክ የድር ወይም የሞባይል መተግበሪያዎች፤ በፍሪላንስ ወይም በኮንትራት። ምን መገንባት እንደሚፈልጉ በአጭሩ ገልጸው ወደ adonias.software.developer@gmail.com ኢሜይል ይላኩ።
+አዎ፣ ለአዳዲስ ፕሮጀክቶች ዝግጁ ነው፦ AI ኤጀንቶች፣ RAG፣ እና ፉል-ስታክ የድር ወይም የሞባይል መተግበሪያዎች፤ በፍሪላንስ ወይም በኮንትራት። ምን መገንባት እንደሚፈልጉ በአጭሩ ገልጸው ወደ adoniassahile12@gmail.com ኢሜይል ይላኩ።
 
 ## Pricing {#pricing}
 
-ዋጋው በፕሮጀክቱ ስፋት ላይ የተመሠረተ ነው። ምን መገንባት እንደሚፈልጉ በአጭሩ ገልጸው ወደ adonias.software.developer@gmail.com ይላኩ፤ እንዴት እንደሚሠራው እና ግምታዊ ዋጋውን ይመልስልዎታል።
+ዋጋው በፕሮጀክቱ ስፋት ላይ የተመሠረተ ነው። ምን መገንባት እንደሚፈልጉ በአጭሩ ገልጸው ወደ adoniassahile12@gmail.com ይላኩ፤ እንዴት እንደሚሠራው እና ግምታዊ ዋጋውን ይመልስልዎታል።
 
 ## Education {#education}
 
@@ -44,7 +44,7 @@ AI፦ AI ኤጀንቶች፣ tool calling፣ RAG፣ vector search (pgvector)፣ L
 
 ## How to contact him {#contact}
 
-በዚህ ድረ-ገጽ «እንነጋገር» ክፍል ያለውን ቅጽ ይጠቀሙ፣ ወይም ወደ adonias.software.developer@gmail.com ኢሜይል ይላኩ። በLinkedIn (linkedin.com/in/adonias-hibeste) እና በGitHub (github.com/Adonias-hibeste) ላይም ይገኛል።
+በዚህ ድረ-ገጽ «እንነጋገር» ክፍል ያለውን ቅጽ ይጠቀሙ፣ ወይም ወደ adoniassahile12@gmail.com ኢሜይል ይላኩ። በLinkedIn (linkedin.com/in/adonias-hibeste) እና በGitHub (github.com/Adonias-hibeste) ላይም ይገኛል።
 
 ## How he works {#process}
 
@@ -56,7 +56,7 @@ AI፦ AI ኤጀንቶች፣ tool calling፣ RAG፣ vector search (pgvector)፣ L
 
 ## Dopebase {#dopebase}
 
-በDopebase (ሮማኒያ)፣ ከኦገስት እስከ ዲሴምበር 2025፣ በFlutter፣ በReact Native እና በSwift የተሠሩ ለሽያጭ የሚቀርቡ የሞባይል መተግበሪያ ቴምፕሌቶችን ጠብቋል፣ አዘምኗል፤ ስህተቶችን አስተካክሏል፣ ጊዜ ያለፈበትን ኮድ ተክቷል፣ የዴቨሎፐሮችን ቴክኒካል ጥያቄዎችም መልሷል።
+በDopebase (ሮማኒያ)፣ ከኦገስት እስከ ዲሴምበር 2025፣ በFlutter እና በReact Native የተሠሩ ለሽያጭ የሚቀርቡ የሞባይል መተግበሪያ ቴምፕሌቶችን ጠብቋል፣ አዘምኗል፤ ስህተቶችን አስተካክሏል፣ ጊዜ ያለፈበትን ኮድ ተክቷል፣ የዴቨሎፐሮችን ቴክኒካል ጥያቄዎችም መልሷል።
 
 ## Work history {#experience}
 
