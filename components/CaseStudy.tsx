@@ -1,5 +1,7 @@
 import Image from "next/image";
 import { splitSections, type CaseStudy as Study } from "@/lib/content";
+import type { Lang } from "@/lib/i18n";
+import { getText } from "@/lib/text";
 import { CaseSection } from "./CaseSection";
 import { Flow } from "./Flow";
 import { Markdown } from "./Markdown";
@@ -14,7 +16,16 @@ const is = (heading: string, name: RegExp) => name.test(heading.trim());
  * label line, title, one-line result, meta row, the video or the cover image, the written sections
  * (the flow line sits under "How it works"), then the links to the next case study and to Contact.
  */
-export function CaseStudy({ study, next }: { study: Study; next?: { href: string; title: string } }) {
+export function CaseStudy({
+  study,
+  next,
+  lang = "en",
+}: {
+  study: Study;
+  next?: { href: string; title: string };
+  lang?: Lang;
+}) {
+  const { ui } = getText(lang);
   const { intro, sections } = splitSections(study.body);
 
   // "How it works" always shows the flow line. When the file has no such heading,
@@ -32,15 +43,15 @@ export function CaseStudy({ study, next }: { study: Study; next?: { href: string
   return (
     <article>
       <PageBand>
-        <p className="meta">{[study.type, study.client || "Own product", study.year].filter(Boolean).join(" · ")}</p>
+        <p className="meta">{[study.type, study.client || ui.ownProduct, study.year].filter(Boolean).join(" · ")}</p>
         <h1 className="page-title mt-2">{study.title}</h1>
         {study.result && <p className="lead measure mt-4">{study.result}</p>}
         <MetaRow
           items={[
-            ["Role", study.role],
-            ["Year", study.year],
-            ["Stack", study.stack.join(", ")],
-            ["Status", study.status],
+            [ui.role, study.role],
+            [ui.year, study.year],
+            [ui.stack, study.stack.join(", ")],
+            [ui.status, study.status],
           ]}
         />
       </PageBand>
@@ -86,7 +97,7 @@ export function CaseStudy({ study, next }: { study: Study; next?: { href: string
         </CaseSection>
       ))}
 
-      <PageEnd next={next} />
+      <PageEnd next={next} lang={lang} />
       </div>
     </article>
   );

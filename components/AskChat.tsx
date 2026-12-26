@@ -1,7 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import type { Lang } from "@/lib/i18n";
+import type { ChatText } from "@/lib/text";
 
 type Source = { label: string; href?: string };
 
@@ -21,6 +24,11 @@ type Props = {
   suggestions: readonly string[];
   placeholder: string;
   privacy: string;
+  /** The small round photo in the title bar, when the file exists. */
+  avatar: string | null;
+  /** The language of the page. The assistant answers in it. */
+  lang: Lang;
+  t: ChatText;
 };
 
 /** Reads the sources header. Each source is a label and, when there is one, a place to check it. */
@@ -37,10 +45,10 @@ function readSources(header: string | null): Source[] {
 }
 
 /**
- * The chat window: a title bar with a "Live" mark, the conversation with suggested questions,
+ * The chat window: a title bar with a photo and a "Live" mark, the conversation with suggested questions,
  * and the question box. Answers arrive word by word, each with the sources it came from.
  */
-export function AskChat({ name, scope, greeting, suggestions, placeholder, privacy }: Props) {
+export function AskChat({ name, scope, greeting, suggestions, placeholder, privacy, avatar, lang, t }: Props) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
@@ -79,13 +87,13 @@ export function AskChat({ name, scope, greeting, suggestions, placeholder, priva
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question, history }),
+        body: JSON.stringify({ question, history, lang }),
         signal: controller.signal,
       });
 
       if (!res.ok || !res.body) {
         const text = await res.text().catch(() => "");
-        throw new Error(text || "Something went wrong.");
+        throw new Error(text || t.wrong);
       }
 
       const sources = readSources(res.headers.get("X-Sources"));
@@ -105,7 +113,7 @@ export function AskChat({ name, scope, greeting, suggestions, placeholder, priva
       }
 
       const finalText = text.trim();
-      if (!finalText) throw new Error("No answer came back. Please try asking again.");
+      if (!finalText) throw new Error(t.noAnswer);
       setMessages((m) =>
         m.map((msg) => (msg.id === botId ? { ...msg, content: finalText, streaming: false, sources } : msg)),
       );
@@ -121,7 +129,7 @@ export function AskChat({ name, scope, greeting, suggestions, placeholder, priva
         );
         return;
       }
-      const problem = (err as Error).message || "Something went wrong. Please try again.";
+      const problem = (err as Error).message || t.wrong;
       setMessages((m) => [
         ...m.filter((msg) => msg.id !== botId),
         { id: botId, role: "assistant", error: true, content: problem },
@@ -151,31 +159,31 @@ export function AskChat({ name, scope, greeting, suggestions, placeholder, priva
   return (
     <div className="card chat">
       <div className="chat-head">
+        {avatar && <Image src={avatar} alt="" width={48} height={48} className="chat-avatar" />}
         <div>
           <p className="card-title">{name}</p>
           <p className="meta">{scope}</p>
         </div>
-        <span className="chip shrink-0">Live</span>
+        <span className="chip chat-live">
+          <span className="dot" aria-hidden="true" />
+          {t.live}
+        </span>
       </div>
 
-      <div ref={logRef} className="chat-log" role="region" aria-label="Conversation" tabIndex={0}>
+      <div ref={logRef} className="chat-log" role="region" aria-label={t.conversation} tabIndex={0}>
         <ol className="grid gap-6">
           <li>
-            <p className="meta">Assistant</p>
-            <p className="measure mt-1">{greeting}</p>
+            <p className="meta">{t.assistant}</p>
+            <p className="bubble mt-1">{greeting}</p>
           </li>
           {messages.map((m) => (
-            <li key={m.id}>
-              <p className="meta">{m.role === "user" ? "You" : m.error ? "Problem" : "Assistant"}</p>
-              {m.role === "user" ? (
-                <p className="bubble mt-1 whitespace-pre-wrap">{m.content}</p>
-              ) : (
-                <p className="measure mt-1 whitespace-pre-wrap">{m.content}</p>
-              )}
+            <li key={m.id} className={m.role === "user" ? "msg-user" : undefined}>
+              <p className="meta">{m.role === "user" ? t.you : m.error ? t.problem : t.assistant}</p>
+              <p className="bubble mt-1 whitespace-pre-wrap">{m.content}</p>
               {!m.streaming && m.sources && m.sources.length > 0 && (
-                <ul aria-label="Sources" className="mt-3 flex flex-wrap items-center gap-2">
+                <ul aria-label={t.sources} className="mt-3 flex flex-wrap items-center gap-2">
                   <li className="meta" aria-hidden="true">
-                    Sources
+                    {t.sources}
                   </li>
                   {m.sources.map((s) => (
                     <li key={s.label}>
@@ -194,14 +202,21 @@ export function AskChat({ name, scope, greeting, suggestions, placeholder, priva
           ))}
           {waiting && (
             <li>
-              <p className="meta">Assistant</p>
-              <p className="secondary mt-1">Looking through the CV and project write-ups.</p>
+              <p className="meta">{t.assistant}</p>
+              <p className="bubble secondary mt-1">
+                <span className="typing" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                </span>
+                {t.looking}
+              </p>
             </li>
           )}
         </ol>
 
-        <p className="meta mt-6">{started ? "More questions to try" : "Pick a question or type your own"}</p>
-        <ul aria-label="Suggested questions" className="mt-2 flex flex-wrap gap-2">
+        <p className="meta mt-6">{started ? t.more : t.pick}</p>
+        <ul aria-label={t.suggested} className="mt-2 flex flex-wrap gap-2">
           {suggestions.map((q) => (
             <li key={q}>
               <button type="button" aria-disabled={busy} onClick={() => ask(q)} className="chip">
@@ -225,7 +240,7 @@ export function AskChat({ name, scope, greeting, suggestions, placeholder, priva
         }}
       >
         <label htmlFor="ask-input" className="sr-only">
-          Your question
+          {t.yourQuestion}
         </label>
         <div className="flex gap-3">
           <input
@@ -241,11 +256,11 @@ export function AskChat({ name, scope, greeting, suggestions, placeholder, priva
           />
           {busy ? (
             <button type="button" onClick={stop} className="button button-secondary">
-              Stop
+              {t.stop}
             </button>
           ) : (
-            <button type="submit" className="button button-ink">
-              Ask
+            <button type="submit" className="button button-primary">
+              {t.ask}
             </button>
           )}
         </div>
@@ -253,7 +268,7 @@ export function AskChat({ name, scope, greeting, suggestions, placeholder, priva
           <p className="meta py-2">{privacy}</p>
           {started && (
             <button type="button" onClick={reset} className="link-button meta">
-              Start a new chat
+              {t.newChat}
             </button>
           )}
         </div>

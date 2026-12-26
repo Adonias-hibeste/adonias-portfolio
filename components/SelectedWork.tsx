@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { localHref, type Lang } from "@/lib/i18n";
+import { getText } from "@/lib/text";
 import { getSelectedWork } from "@/lib/work";
 import { FeaturedCard, ProjectCard } from "./ProjectCard";
 import { Section } from "./Section";
@@ -7,12 +9,13 @@ import { Section } from "./Section";
  * Selected work: the first product case study as the featured card, then the next two as cards.
  * The section is left out until there is a case study in content/case-studies/.
  */
-export function SelectedWork({ id }: { id: string }) {
-  const selected = getSelectedWork();
+export function SelectedWork({ id, lang = "en" }: { id: string; lang?: Lang }) {
+  const selected = getSelectedWork(lang);
   if (!selected) return null;
+  const t = getText(lang);
 
   return (
-    <Section id={id} heading="Selected work">
+    <Section id={id} heading={t.ui.selectedWork}>
       <FeaturedCard item={selected.featured} />
       {selected.cards.length > 0 && (
         <ul className="mt-6 grid gap-6 md:grid-cols-2">
@@ -24,8 +27,8 @@ export function SelectedWork({ id }: { id: string }) {
         </ul>
       )}
       <p className="mt-6">
-        <Link href="/work" className="inline-block py-2">
-          All work
+        <Link href={localHref(lang, "/work")} className="inline-block py-2">
+          {t.ui.allWork}
         </Link>
       </p>
     </Section>

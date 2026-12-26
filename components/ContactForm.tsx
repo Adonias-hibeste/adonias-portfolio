@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { fill, type Lang } from "@/lib/i18n";
+import type { FormText } from "@/lib/text";
 
 type Values = { name: string; email: string; company: string; message: string; website: string };
 type Errors = Partial<Record<"name" | "email" | "message", string>>;
@@ -8,11 +10,11 @@ type Status = "idle" | "sending" | "sent" | "opened" | "failed";
 
 const empty: Values = { name: "", email: "", company: "", message: "", website: "" };
 
-function check(v: Values): Errors {
+function check(v: Values, t: FormText): Errors {
   const errors: Errors = {};
-  if (!v.name.trim()) errors.name = "Please write your name.";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim())) errors.email = "Please write an email address I can reply to.";
-  if (v.message.trim().length < 10) errors.message = "Please write a sentence or two about your project.";
+  if (!v.name.trim()) errors.name = t.errorName;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim())) errors.email = t.errorEmail;
+  if (v.message.trim().length < 10) errors.message = t.errorMessage;
   return errors;
 }
 
@@ -20,7 +22,19 @@ function check(v: Values): Errors {
  * The contact form. With `direct`, the message is sent from the site.
  * Without it, the form opens the visitor's email app with the message already written.
  */
-export function ContactForm({ direct, email, note }: { direct: boolean; email: string; note: string }) {
+export function ContactForm({
+  direct,
+  email,
+  note,
+  t,
+  lang,
+}: {
+  direct: boolean;
+  email: string;
+  note: string;
+  t: FormText;
+  lang: Lang;
+}) {
   const [values, setValues] = useState<Values>(empty);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
@@ -35,7 +49,7 @@ export function ContactForm({ direct, email, note }: { direct: boolean; email: s
     e.preventDefault();
     if (status === "sending") return;
 
-    const found = check(values);
+    const found = check(values, t);
     setErrors(found);
     setProblem("");
     const first = (["name", "email", "message"] as const).find((k) => found[k]);
@@ -46,7 +60,7 @@ export function ContactForm({ direct, email, note }: { direct: boolean; email: s
 
     if (!direct) {
       const lines = [values.message.trim(), "", values.name.trim(), values.company.trim()].filter((l, i) => i < 3 || l);
-      const subject = `Project enquiry from ${values.name.trim()}`;
+      const subject = fill(t.subject, { name: values.name.trim() });
       window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
       setStatus("opened");
       return;
@@ -64,7 +78,8 @@ export function ContactForm({ direct, email, note }: { direct: boolean; email: s
       setStatus("sent");
       requestAnimationFrame(() => doneRef.current?.focus());
     } catch (err) {
-      setProblem((err as Error).message || "The message could not be sent.");
+      // The route answers in English. Other languages show their own sentence.
+      setProblem((lang === "en" && (err as Error).message) || t.failed);
       setStatus("failed");
     }
   }
@@ -72,9 +87,9 @@ export function ContactForm({ direct, email, note }: { direct: boolean; email: s
   if (status === "sent") {
     return (
       <div ref={doneRef} tabIndex={-1} role="status">
-        <h3 className="card-title">Message sent</h3>
+        <h3 className="card-title">{t.sentTitle}</h3>
         <p className="secondary mt-2">
-          Thank you, {values.name.trim()}. I&apos;ll reply to {values.email.trim()}.
+          {fill(t.sentText, { name: values.name.trim(), email: values.email.trim() })}
         </p>
         <p className="mt-4">
           <button
@@ -85,7 +100,7 @@ export function ContactForm({ direct, email, note }: { direct: boolean; email: s
               setStatus("idle");
             }}
           >
-            Send another message
+            {t.another}
           </button>
         </p>
       </div>
@@ -111,19 +126,19 @@ export function ContactForm({ direct, email, note }: { direct: boolean; email: s
 
   return (
     <form ref={formRef} onSubmit={submit} noValidate>
-      <h3 className="card-title">Send me a message</h3>
+      <h3 className="card-title">{t.title}</h3>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="contact-name" className="label">
-            Name
+            {t.name}
           </label>
           <input type="text" autoComplete="name" maxLength={100} {...field("name")} />
           {error("name")}
         </div>
         <div>
           <label htmlFor="contact-email" className="label">
-            Email
+            {t.email}
           </label>
           <input type="email" autoComplete="email" maxLength={200} {...field("email")} />
           {error("email")}
@@ -132,7 +147,7 @@ export function ContactForm({ direct, email, note }: { direct: boolean; email: s
 
       <div className="mt-4">
         <label htmlFor="contact-company" className="label">
-          Company (optional)
+          {t.company}
         </label>
         <input
           id="contact-company"
@@ -148,7 +163,7 @@ export function ContactForm({ direct, email, note }: { direct: boolean; email: s
 
       <div className="mt-4">
         <label htmlFor="contact-message" className="label">
-          What do you want to build?
+          {t.message}
         </label>
         <textarea rows={5} maxLength={4000} {...field("message")} />
         {error("message")}
@@ -156,7 +171,7 @@ export function ContactForm({ direct, email, note }: { direct: boolean; email: s
 
       {/* Left empty by people. A filled value marks an automated sender. */}
       <div hidden>
-        <label htmlFor="contact-website">Website</label>
+        <label htmlFor="contact-website">{t.website}</label>
         <input
           id="contact-website"
           name="website"
@@ -170,7 +185,7 @@ export function ContactForm({ direct, email, note }: { direct: boolean; email: s
 
       <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
         <button type="submit" className="button button-primary" aria-disabled={status === "sending"}>
-          {status === "sending" ? "Sending" : direct ? "Send message" : "Write it in your email app"}
+          {status === "sending" ? t.sending : direct ? t.send : t.writeInApp}
         </button>
         <p className="meta">{note}</p>
       </div>
@@ -178,13 +193,12 @@ export function ContactForm({ direct, email, note }: { direct: boolean; email: s
       <div aria-live="polite">
         {status === "failed" && (
           <p className="medium mt-4">
-            {problem} You can also write to <a href={`mailto:${email}`}>{email}</a>.
+            {problem} {t.alsoWrite} <a href={`mailto:${email}`}>{email}</a>
           </p>
         )}
         {status === "opened" && (
           <p className="secondary mt-4">
-            Your email app should now be open with the message ready to send. If nothing opened, write to{" "}
-            <a href={`mailto:${email}`}>{email}</a>.
+            {t.opened} <a href={`mailto:${email}`}>{email}</a>
           </p>
         )}
       </div>

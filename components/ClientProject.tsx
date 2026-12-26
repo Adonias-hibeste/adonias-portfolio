@@ -1,6 +1,8 @@
 import Image from "next/image";
+import type { Lang } from "@/lib/i18n";
 import { imageSize } from "@/lib/image-size";
 import type { Project } from "@/lib/projects";
+import { getText } from "@/lib/text";
 import { CaseSection } from "./CaseSection";
 import { MetaRow } from "./MetaRow";
 import { PageBand } from "./PageBand";
@@ -10,7 +12,16 @@ import { PageEnd } from "./PageEnd";
  * The page for a client project, in the same order as a case study.
  * The sections that the existing site text does not cover are left out.
  */
-export function ClientProject({ project: p, next }: { project: Project; next?: { href: string; title: string } }) {
+export function ClientProject({
+  project: p,
+  next,
+  lang = "en",
+}: {
+  project: Project;
+  next?: { href: string; title: string };
+  lang?: Lang;
+}) {
+  const { ui } = getText(lang);
   const shots = p.screenshots
     .map((s) => ({ ...s, size: imageSize(s.src) }))
     .filter((s): s is typeof s & { size: NonNullable<typeof s.size> } => s.size !== null);
@@ -24,10 +35,10 @@ export function ClientProject({ project: p, next }: { project: Project; next?: {
         <p className="lead measure mt-4">{p.summary}</p>
         <MetaRow
           items={[
-            ["Role", p.role],
-            ["Year", p.period],
-            ["Stack", p.stack.join(", ")],
-            ["Status", p.status ?? ""],
+            [ui.role, p.role],
+            [ui.year, p.period],
+            [ui.stack, p.stack.join(", ")],
+            [ui.status, p.status ?? ""],
           ]}
         />
       </PageBand>
@@ -36,7 +47,7 @@ export function ClientProject({ project: p, next }: { project: Project; next?: {
 
       {shots.length > 0 && (
         <ul
-          aria-label="Screenshots"
+          aria-label={ui.screenshots}
           className={
             isPhone
               ? "mt-12 grid grid-cols-2 items-start gap-4 sm:grid-cols-3 md:gap-6 lg:grid-cols-5"
@@ -65,12 +76,12 @@ export function ClientProject({ project: p, next }: { project: Project; next?: {
         </ul>
       )}
 
-      <CaseSection heading="The problem">
+      <CaseSection heading={ui.problem}>
         <div className="prose mt-4">
           <p>{p.problem}</p>
         </div>
       </CaseSection>
-      <CaseSection heading="What I built">
+      <CaseSection heading={ui.built}>
         <div className="prose mt-4">
           <ul>
             {p.built.map((b) => (
@@ -79,13 +90,13 @@ export function ClientProject({ project: p, next }: { project: Project; next?: {
           </ul>
         </div>
       </CaseSection>
-      <CaseSection heading="Stack">
+      <CaseSection heading={ui.stack}>
         <div className="prose mt-4">
           <p>{p.stack.join(", ")}</p>
         </div>
       </CaseSection>
 
-      <PageEnd next={next} />
+      <PageEnd next={next} lang={lang} />
       </div>
     </article>
   );

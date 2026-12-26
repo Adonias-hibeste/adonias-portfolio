@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { fill } from "@/lib/i18n";
 
 /**
  * The top of /work: the page title and the filter chips on the band, then the list.
@@ -8,10 +9,13 @@ import { useState } from "react";
  */
 export function WorkFilter({
   title,
+  labels,
   filters,
   items,
 }: {
   title: string;
+  /** `showing` has {n} and {m} in it: the number shown and the number of projects. */
+  labels: { filter: string; showing: string };
   filters: { key: string; label: string }[];
   items: { key: string; category: string | null; node: React.ReactNode }[];
 }) {
@@ -24,7 +28,7 @@ export function WorkFilter({
         <div className="page py-12">
           <h1 className="page-title">{title}</h1>
           {filters.length > 1 && (
-            <div role="group" aria-label="Filter projects" className="mt-8 flex flex-wrap gap-2">
+            <div role="group" aria-label={labels.filter} className="mt-8 flex flex-wrap gap-2">
               {filters.map((f) => (
                 <button
                   key={f.key}
@@ -39,7 +43,7 @@ export function WorkFilter({
             </div>
           )}
           <p className="meta mt-4" aria-live="polite">
-            Showing {shown.length} of {items.length} projects
+            {fill(labels.showing, { n: shown.length, m: items.length })}
           </p>
         </div>
       </div>

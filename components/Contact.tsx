@@ -1,5 +1,7 @@
 import { Fragment } from "react";
-import { contact, site } from "@/lib/site";
+import type { Lang } from "@/lib/i18n";
+import { site } from "@/lib/site";
+import { getText } from "@/lib/text";
 import { ContactForm } from "./ContactForm";
 import { ProfileLinks } from "./ProfileLinks";
 
@@ -8,7 +10,9 @@ import { ProfileLinks } from "./ProfileLinks";
  * and the message form in a card on the right.
  * The form sends from the site when a mail key is set. Without one it opens the visitor's email app.
  */
-export function Contact() {
+export function Contact({ lang = "en" }: { lang?: Lang }) {
+  const t = getText(lang);
+  const { contact } = t;
   const direct = Boolean(process.env.RESEND_API_KEY);
   // The address may break after a dot or before the @ on narrow screens.
   const [user, domain] = site.email.split("@");
@@ -25,7 +29,7 @@ export function Contact() {
 
           <dl className="mt-8 grid gap-6">
             <div>
-              <dt className="label">Email</dt>
+              <dt className="label">{t.ui.email}</dt>
               <dd className="mt-1">
                 <a href={`mailto:${site.email}`} className="card-title">
                   {parts.map((part, i) => (
@@ -39,7 +43,7 @@ export function Contact() {
               </dd>
             </div>
             <div>
-              <dt className="label">It helps to say</dt>
+              <dt className="label">{t.ui.helpsLabel}</dt>
               <dd className="mt-1">
                 <ul className="list-disc pl-5">
                   {contact.helps.map((h) => (
@@ -49,7 +53,7 @@ export function Contact() {
               </dd>
             </div>
             <div>
-              <dt className="label">Elsewhere</dt>
+              <dt className="label">{t.ui.elsewhere}</dt>
               <dd className="medium">
                 <ProfileLinks />
               </dd>
@@ -59,14 +63,14 @@ export function Contact() {
           {site.links.booking && (
             <p className="mt-6">
               <a href={site.links.booking} rel="noopener noreferrer" className="button button-secondary">
-                Book a call
+                {t.ui.bookCall}
               </a>
             </p>
           )}
         </div>
 
         <div className="card">
-          <ContactForm direct={direct} email={site.email} note={contact.formNote} />
+          <ContactForm direct={direct} email={site.email} note={contact.formNote} t={t.form} lang={lang} />
         </div>
       </div>
     </section>

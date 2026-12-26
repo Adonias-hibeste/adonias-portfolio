@@ -1,4 +1,6 @@
 import Image from "next/image";
+import type { Lang } from "@/lib/i18n";
+import { getText } from "@/lib/text";
 import type { WorkItem } from "@/lib/work";
 
 /**
@@ -11,6 +13,7 @@ export function WorkImage({
   sizes,
   priority = false,
   large = false,
+  lang = "en",
 }: {
   item: Pick<WorkItem, "images" | "format" | "confidential">;
   /** The `sizes` value for one wide image. */
@@ -18,6 +21,7 @@ export function WorkImage({
   priority?: boolean;
   /** The large 4:3 well in the list on /work. */
   large?: boolean;
+  lang?: Lang;
 }) {
   const [first] = item.images;
   if (!first) return null;
@@ -27,7 +31,7 @@ export function WorkImage({
       <div className={`shot overflow-hidden ${large ? "aspect-[4/3]" : "aspect-[16/10]"}`}>
         <Image
           src={first.src}
-          alt="Blurred screenshot of a confidential project"
+          alt={getText(lang).ui.blurredAlt}
           width={first.width}
           height={first.height}
           sizes={sizes}
