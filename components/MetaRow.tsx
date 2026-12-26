@@ -7,7 +7,7 @@ export function MetaRow({ items }: { items: [label: string, value: string][] }) 
       {shown.map(([label, value]) => (
         <div key={label}>
           <dt className="label">{label}</dt>
-          <dd>{value}</dd>
+          <dd className="medium mt-1">{value}</dd>
         </div>
       ))}
     </dl>

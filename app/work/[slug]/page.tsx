@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CaseStudy } from "@/components/CaseStudy";
 import { ClientProject } from "@/components/ClientProject";
+import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { getCaseStudies } from "@/lib/content";
@@ -58,10 +59,11 @@ export default async function WorkPage({ params }: { params: Params }) {
   return (
     <>
       <Header />
-      <main id="main" className="page">
+      <main id="main">
         {study ? <CaseStudy study={study} next={next} /> : project ? <ClientProject project={project} next={next} /> : notFound()}
+        <Contact />
       </main>
-      <Footer />
+      <Footer flush />
     </>
   );
 }

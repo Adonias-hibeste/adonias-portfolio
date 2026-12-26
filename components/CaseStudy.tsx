@@ -4,6 +4,7 @@ import { CaseSection } from "./CaseSection";
 import { Flow } from "./Flow";
 import { Markdown } from "./Markdown";
 import { MetaRow } from "./MetaRow";
+import { PageBand } from "./PageBand";
 import { PageEnd } from "./PageEnd";
 
 const is = (heading: string, name: RegExp) => name.test(heading.trim());
@@ -29,18 +30,22 @@ export function CaseStudy({ study, next }: { study: Study; next?: { href: string
   }
 
   return (
-    <article className="pt-12 md:pt-18">
-      <p className="meta">{[study.type, study.client || "Own product", study.year].filter(Boolean).join(" · ")}</p>
-      <h1 className="page-title mt-2">{study.title}</h1>
-      {study.result && <p className="lead measure mt-4">{study.result}</p>}
-      <MetaRow
-        items={[
-          ["Role", study.role],
-          ["Year", study.year],
-          ["Stack", study.stack.join(", ")],
-          ["Status", study.status],
-        ]}
-      />
+    <article>
+      <PageBand>
+        <p className="meta">{[study.type, study.client || "Own product", study.year].filter(Boolean).join(" · ")}</p>
+        <h1 className="page-title mt-2">{study.title}</h1>
+        {study.result && <p className="lead measure mt-4">{study.result}</p>}
+        <MetaRow
+          items={[
+            ["Role", study.role],
+            ["Year", study.year],
+            ["Stack", study.stack.join(", ")],
+            ["Status", study.status],
+          ]}
+        />
+      </PageBand>
+
+      <div className="page">
 
       {study.clip && study.cover ? (
         <video
@@ -82,6 +87,7 @@ export function CaseStudy({ study, next }: { study: Study; next?: { href: string
       ))}
 
       <PageEnd next={next} />
+      </div>
     </article>
   );
 }

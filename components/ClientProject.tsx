@@ -3,6 +3,7 @@ import { imageSize } from "@/lib/image-size";
 import type { Project } from "@/lib/projects";
 import { CaseSection } from "./CaseSection";
 import { MetaRow } from "./MetaRow";
+import { PageBand } from "./PageBand";
 import { PageEnd } from "./PageEnd";
 
 /**
@@ -16,18 +17,22 @@ export function ClientProject({ project: p, next }: { project: Project; next?: {
   const isPhone = p.format === "phone";
 
   return (
-    <article className="pt-12 md:pt-18">
-      <p className="meta">{[p.type, p.clientShort, p.year].join(" · ")}</p>
-      <h1 className="page-title mt-2">{p.title}</h1>
-      <p className="lead measure mt-4">{p.summary}</p>
-      <MetaRow
-        items={[
-          ["Role", p.role],
-          ["Year", p.period],
-          ["Stack", p.stack.join(", ")],
-          ["Status", p.status ?? ""],
-        ]}
-      />
+    <article>
+      <PageBand>
+        <p className="meta">{[p.type, p.clientShort, p.year].join(" · ")}</p>
+        <h1 className="page-title mt-2">{p.title}</h1>
+        <p className="lead measure mt-4">{p.summary}</p>
+        <MetaRow
+          items={[
+            ["Role", p.role],
+            ["Year", p.period],
+            ["Stack", p.stack.join(", ")],
+            ["Status", p.status ?? ""],
+          ]}
+        />
+      </PageBand>
+
+      <div className="page">
 
       {shots.length > 0 && (
         <ul
@@ -81,6 +86,7 @@ export function ClientProject({ project: p, next }: { project: Project; next?: {
       </CaseSection>
 
       <PageEnd next={next} />
+      </div>
     </article>
   );
 }
