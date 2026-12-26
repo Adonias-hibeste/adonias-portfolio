@@ -17,11 +17,13 @@
   --text: #14161a;
   --text-2: #4a4f57;
   --text-3: #636973;
-  --accent: #1d3fd0;
-  /* The colour band: the brand colour, the same cobalt as the accent. Change these three to change the brand. */
-  --band: #1d3fd0;
+  --accent: #0b5a43;
+  /* The colour band: the brand colour, the same emerald as the accent, with lime for small details.
+     Change --accent and these four to change the brand. */
+  --band: #0b5a43;
   --band-text: #f6f7f8;
-  --band-label: #c9d3fa;
+  --band-label: #cfe9dd;
+  --band-detail: #c8f31d;
 
   /* Type (section 5). The font variables are set by next/font in app/layout.tsx. */
   --font-sans: var(--font-schibsted), system-ui, sans-serif;
@@ -409,10 +411,13 @@
   .band a {
     color: var(--band-text);
   }
-  .band a:hover {
-    color: var(--band-label);
+  .band .label {
+    color: var(--band-detail);
   }
-  /* The cobalt focus ring cannot be seen on the cobalt band, so it is light there. */
+  .band a:hover {
+    color: var(--band-detail);
+  }
+  /* The emerald focus ring cannot be seen on the emerald band, so it is light there. */
   .band :focus-visible {
     outline-color: var(--band-text);
   }
@@ -443,7 +448,7 @@
     height: var(--space-8);
     margin-right: var(--space-8);
     border-radius: 50%;
-    background: var(--band-text);
+    background: var(--band-detail);
   }
 
   /* ---------- the assistant (section 8) ---------- */
