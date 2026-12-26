@@ -1,9 +1,13 @@
+import { getCaseStudies, getFaq, getReviews, getUpwork, splitSections } from "./content";
 import { projects } from "./projects";
 import { experience, site } from "./site";
 
 /**
- * The assistant's knowledge base. Every fact here comes from Adonias's CV and
- * project write-ups. The assistant may only answer from these chunks.
+ * The assistant's knowledge base. The facts about Adonias come from his CV.
+ * The projects are only the ones on this site: the case studies in content/case-studies/
+ * and the client projects in lib/projects.ts. Reviews, Upwork facts and the client
+ * questions are added only when their files exist in content/.
+ * The assistant may only answer from these chunks.
  */
 export type Chunk = {
   id: string;
@@ -33,7 +37,7 @@ const base: Chunk[] = [
     id: "ai",
     source: "CV · Skills",
     title: "AI work and skills",
-    text: "He builds AI agents, RAG (retrieval-augmented generation) chatbots and AI features using LLM APIs from OpenAI, Anthropic Claude, Google Gemini and OpenRouter, with tool calling, prompt design and vector search with pgvector. This assistant is one example: it retrieves passages from his CV and project write-ups and answers only from them. New AI case studies will be published on this site soon.",
+    text: "He builds AI agents, RAG (retrieval-augmented generation) chatbots and AI features using LLM APIs from OpenAI, Anthropic Claude, Google Gemini and OpenRouter, with tool calling, prompt design and vector search with pgvector. This assistant is one example: it retrieves passages from his CV and project write-ups and answers only from them.",
     keywords: ["ai", "agent", "agents", "rag", "llm", "llms", "chatbot", "gpt", "claude", "openai", "gemini", "openrouter", "vector", "pgvector", "embeddings", "prompt", "machine", "learning", "ml", "automation", "assistant"],
   },
   {
@@ -100,15 +104,8 @@ const base: Chunk[] = [
     keywords: ["contact", "email", "reach", "talk", "meeting", "linkedin", "github", "message", "call"],
   },
   {
-    id: "reviews",
-    source: "Upwork reviews",
-    title: "Client reviews",
-    text: "His Upwork reviews are five stars, for work including a dating app, a social media app, a Flutter migration and a delivery app.",
-    keywords: ["review", "reviews", "rating", "testimonial", "testimonials", "feedback", "stars", "upwork", "clients", "reputation"],
-  },
-  {
     id: "process",
-    source: "How I work",
+    source: "How he works",
     title: "How he works",
     text: "He agrees the scope in writing before starting, shares working demos often, tests AI features against a set of real questions before launch, and hands over code in your repository with a README and notes.",
     keywords: ["process", "workflow", "communicate", "communication", "approach", "method", "testing", "tests", "evals", "handover", "deliver", "work with", "clients", "collaborate", "updates", "scope"],
@@ -149,12 +146,105 @@ const projectKeywords: Record<string, string[]> = {
   "sefere-theme-studio": ["theme", "studio", "design", "tokens", "editor"],
 };
 
-const projectChunks: Chunk[] = projects.map((p) => ({
-  id: `project-${p.slug}`,
-  source: `${p.title} case study`,
-  title: p.title,
-  text: `${p.title} (${p.client}, ${p.location}). Role: ${p.role}, ${p.period}. ${p.summary} Problem: ${p.problem} What he built: ${p.built.join("; ")}. Stack: ${p.stack.join(", ")}.`,
-  keywords: projectKeywords[p.slug] ?? [],
+/** Markdown as plain text, for the search and for the model. */
+function plain(markdown: string) {
+  return markdown
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/[#*_`>|]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+const words = (text: string) => text.toLowerCase().split(/[^a-z0-9+.]+/).filter((w) => w.length > 2);
+
+// A confidential project is never described to the assistant.
+const studies = getCaseStudies().filter((s) => !s.confidential);
+const studySlugs = new Set(studies.map((s) => s.slug));
+
+/** One passage for the facts of a case study, and one for each of its written sections. */
+const studyChunks: Chunk[] = studies.flatMap((s) => {
+  const source = `${s.title} case study`;
+  const keywords = [...words(s.title), ...words(s.type), s.slug];
+  const facts = [
+    `${s.title} (${s.client || "own product"}${s.year ? `, ${s.year}` : ""}).`,
+    s.type && `Type: ${s.type}.`,
+    s.result,
+    s.summary !== s.result ? s.summary : "",
+    s.role && `Role: ${s.role}.`,
+    s.status && `Status: ${s.status}.`,
+    s.flow.length > 0 && `How it works: ${s.flow.join(", then ")}.`,
+    s.stack.length > 0 && `Stack: ${s.stack.join(", ")}.`,
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const { sections } = splitSections(s.body);
+  return [
+    { id: `project-${s.slug}`, source, title: s.title, text: facts, keywords },
+    ...sections
+      .filter((section) => section.text)
+      .map((section, i) => ({
+        id: `project-${s.slug}-${i + 1}`,
+        source,
+        title: `${s.title}: ${section.heading}`,
+        text: `${s.title}, ${section.heading}. ${plain(section.text).slice(0, 1200)}`,
+        keywords: [...keywords, ...words(section.heading)],
+      })),
+  ];
+});
+
+// A case study file takes the place of a client project with the same slug.
+const projectChunks: Chunk[] = projects
+  .filter((p) => !studySlugs.has(p.slug))
+  .map((p) => ({
+    id: `project-${p.slug}`,
+    source: `${p.title} case study`,
+    title: p.title,
+    text: `${p.title} (${p.client}, ${p.location}). Role: ${p.role}, ${p.period}. ${p.summary} Problem: ${p.problem} What he built: ${p.built.join("; ")}. Stack: ${p.stack.join(", ")}.`,
+    keywords: projectKeywords[p.slug] ?? [],
+  }));
+
+/**
+ * Upwork facts and reviews, only from content/upwork.json and content/reviews.json.
+ * Until those files exist, the assistant says that reviews are not on the site yet.
+ */
+function reviewsChunk(): Chunk[] {
+  const upwork = getUpwork();
+  const reviews = getReviews();
+  const parts = [
+    upwork && upwork.facts.length > 0 ? `On Upwork: ${upwork.facts.join(", ")}.` : "",
+    ...reviews.map(
+      (r) => `"${r.quote.replace(/\*\*/g, "")}" ${[r.name, r.role].filter(Boolean).join(", ")} (${r.source}, ${r.date}).`,
+    ),
+  ].filter(Boolean);
+  return [
+    {
+      id: "reviews",
+      source: parts.length > 0 ? "Upwork and client reviews" : "Contact",
+      title: "Client reviews",
+      text:
+        parts.length > 0
+          ? parts.join(" ")
+          : `Client reviews are not on this site yet. To ask about past clients or references, email ${site.email}.`,
+      keywords: ["review", "reviews", "rating", "testimonial", "testimonials", "feedback", "stars", "upwork", "clients", "say", "reputation"],
+    },
+  ];
+}
+
+/** The questions clients ask, from content/faq.md. */
+const faqChunks: Chunk[] = getFaq().map((f, i) => ({
+  id: `faq-${i + 1}`,
+  source: "Questions clients ask",
+  title: f.question,
+  text: `${f.question} ${plain(f.answer)}`,
+  keywords: words(f.question),
 }));
 
-export const knowledge: Chunk[] = [...base, experienceChunk, ...projectChunks];
+export const knowledge: Chunk[] = [
+  ...base,
+  experienceChunk,
+  ...studyChunks,
+  ...projectChunks,
+  ...reviewsChunk(),
+  ...faqChunks,
+];
