@@ -5,9 +5,9 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
-  // The old list of all projects is now the work section of the home page.
-  async redirects() {
-    return [{ source: "/work", destination: "/#work", permanent: true }];
+  // The assistant reads the files in content/ when it answers, so they ship with its route.
+  outputFileTracingIncludes: {
+    "/api/chat": ["./content/**/*"],
   },
   async headers() {
     return [
