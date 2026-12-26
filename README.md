@@ -66,12 +66,15 @@ The design rules are in `PORTFOLIO_DESIGN_SPEC.md` (version 2, "Clear Paper"): c
 components, sections and what must not be added.
 The tokens live in `app/globals.css`. Measurements and audit scores are in `docs/design-notes.md`.
 
+The brand colour is cobalt. It fills the band at the top and bottom of every page, the image wells and the
+primary button. To change it, change `--band`, `--band-label` and `--accent` at the top of `app/globals.css`.
+
 ## Pages
 
 | Address | What it is |
 |---|---|
 | `/` | Home: opening, facts band, Ask this site, Selected work, Client work, How I can help, Proof, Questions clients ask, About, Contact band with the form |
-| `/work` | All work: every project, newest first, with filter chips |
+| `/work` | All work: every project, newest first, as large screenshots with filter chips |
 | `/work/<slug>` | A case study |
 
 ## Edit content

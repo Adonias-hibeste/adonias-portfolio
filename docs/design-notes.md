@@ -95,7 +95,26 @@ written spec, at the owner's request:
 | The ink band once per page | The band opens the home page (facts and the assistant heading) and closes it (Contact) | The reference closes on a band. It gives the page a clear end |
 | Contact: sentence, email, links | The same, plus a message form in a card, and "It helps to say" hints | A visitor can write without leaving the page |
 
-Everything still uses only the tokens in sections 4 to 6.
+Later the same day the owner asked for three more changes, after looking at martinkogut.de/en and
+andrejgajdos.com/projects again:
+
+| Before | Now | Why |
+|---|---|---|
+| The band was ink, `#14161A` | The band is the brand colour, cobalt `#1D3FD0`, with labels in `#C9D3FA` | The owner wanted a colour band like the reference, in a different colour, not black and white |
+| Only the home page had bands | Every page opens with the band (title and first facts) and closes with the Contact band and form | The owner asked for all pages to look like the reference |
+| `/work` rows had a small 16:10 image | Each row has a large 4:3 well in the brand colour with the screenshots on it, a larger name, and a "Built with" list | The owner asked for the way andrejgajdos.com shows work |
+| Home client cards were text only | Each card starts with its screenshots in a well | The same request |
+
+What follows from the colour:
+- Cobalt is now the band, the image wells and the primary button. The spec's rule that cobalt appears in three places only no longer holds.
+- The header button and the chosen filter chip stay ink, so they stand out on the band.
+- The focus ring is light on the band and cobalt everywhere else, because a cobalt ring cannot be seen on cobalt.
+- The availability dot is light, for the same reason.
+- Contrast on the band: text 7.3 : 1, labels 5.3 : 1.
+- To change the brand colour, change `--band`, `--band-label` and `--accent` in `app/globals.css`.
+  Petrol `#0B5D6B`, violet `#4A2FBD` and plum `#7A1F5C` were shown to the owner as alternatives. All pass contrast with light text.
+
+Sizes, spacing and radius still come from sections 4 to 6.
 
 ### The chat window
 - Title bar with the assistant's name, what it answers from, and a "Live" chip.
@@ -123,7 +142,7 @@ The sections that need content files were checked with temporary sample files, w
 ### Rules measured in the browser
 Checked at 320, 390, 768 and 1440 px on every page. Result: no problems found.
 - Every colour is one of the eleven tokens. White is used on cards, card-style buttons, chips that are links or buttons, and the inputs.
-- Cobalt appears on the primary button and the availability dot, and on the focus ring.
+- Cobalt appears on the band, the image wells, the primary button and the focus ring.
 - No two primary buttons share a screen. The home page has one at the top and one in the contact form.
 - No text under 14 px. No uppercase text. All text is left-aligned. Reading text is no wider than 66ch.
 - Radius is 8 px or, on chips, 4 px. No shadows, gradients, blur or running animations.
@@ -131,7 +150,7 @@ Checked at 320, 390, 768 and 1440 px on every page. Result: no problems found.
 - One `h1` per page. Every image has alt text, a width and height, and a 1 px border.
 - No sideways scroll at 320 px or at 200% zoom.
 - Every link and control is reached with the Tab key and shows the 2 px cobalt ring.
-  The first stop is the skip link. The home page has 34 stops at 1440 px.
+  The ring is light on the band. The first stop is the skip link. The home page has 34 stops at 1440 px.
 - The canonical and Open Graph address use `adonias-hibeste.vercel.app`, the live address.
 
 ### Links
@@ -186,7 +205,7 @@ build on a local server, so the speed numbers favour this build and must be meas
 | Lighthouse mobile: performance, accessibility, best practices, SEO | 100, 100, 100, 100 | 98, 96, 81, 100 |
 | Lighthouse desktop: the same four | 100, 100, 100, 100 | 92, 96, 81, 100 |
 | axe-core violations | 0 | 2 rules: colour contrast on 3 elements, and a label that does not match its visible text |
-| Page weight | 193 KB | 2,214 KB |
+| Page weight | 251 KB | 2,214 KB |
 | Smallest text | 14 px | 12 px |
 | Form fields | Visible labels, errors tied to fields | Placeholder text in place of labels |
 | Assistant answers | Sources are links to the CV or the case study | Sources shown |
