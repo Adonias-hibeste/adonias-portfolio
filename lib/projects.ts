@@ -111,7 +111,7 @@ export const projects: Project[] = [
     cover: "/projects/doulado/doulado_dashboard.jpg",
     screenshots: [
       { src: "/projects/doulado/doulado_dashboard.jpg", alt: "Doulado dashboard screen" },
-      { src: "/projects/doulado/doulado_profile.jpg", alt: "Doulado profile screen" },
+      { src: "/projects/doulado/doulado_profile.jpg", alt: "Doulado client profile screen" },
       { src: "/projects/doulado/doulado_chat.jpg", alt: "Doulado secure chat screen" },
       { src: "/projects/doulado/doulado_settings.jpg", alt: "Doulado settings screen" },
     ],

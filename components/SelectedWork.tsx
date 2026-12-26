@@ -13,7 +13,7 @@ function WorkItem({ study, full, priority }: { study: CaseStudy; full: boolean; 
           alt={study.image.alt}
           width={study.image.width}
           height={study.image.height}
-          sizes={full ? "(min-width: 70rem) 1072px, 100vw" : "(min-width: 70rem) 524px, (min-width: 48rem) 50vw, 100vw"}
+          sizes={full ? "(min-width: 73rem) 1120px, 100vw" : "(min-width: 73rem) 548px, (min-width: 48rem) 50vw, 100vw"}
           priority={priority}
           className="shot mb-4 aspect-[16/10] w-full object-cover object-top md:mb-6"
         />

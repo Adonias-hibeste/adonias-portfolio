@@ -44,7 +44,7 @@ export function CaseStudy({ study, next }: { study: Study; next?: Study }) {
             alt={study.image.alt}
             width={study.image.width}
             height={study.image.height}
-            sizes="(min-width: 70rem) 1072px, 100vw"
+            sizes="(min-width: 73rem) 1120px, 100vw"
             priority
             className="shot mt-12 aspect-[16/10] w-full object-cover object-top"
           />

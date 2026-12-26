@@ -1,7 +1,7 @@
 # Adonias Hibeste — Portfolio
 
 Personal site for a Full-Stack AI Developer. Next.js 15 (App Router), TypeScript, Tailwind CSS 4.
-No database: all content lives in `lib/`.
+No database: content lives in `lib/` and in the files listed below.
 
 ## Run it
 

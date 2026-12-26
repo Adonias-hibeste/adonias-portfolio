@@ -43,10 +43,10 @@ export function ClientProject({ project: p, next }: { project: Project; next?: P
                 height={s.size.height}
                 sizes={
                   isPhone
-                    ? "(min-width: 64rem) 195px, (min-width: 30rem) 33vw, 50vw"
+                    ? "(min-width: 73rem) 205px, (min-width: 64rem) 20vw, (min-width: 30rem) 33vw, 50vw"
                     : i === 0
-                      ? "(min-width: 70rem) 1072px, 100vw"
-                      : "(min-width: 70rem) 524px, (min-width: 48rem) 50vw, 100vw"
+                      ? "(min-width: 73rem) 1120px, 100vw"
+                      : "(min-width: 73rem) 548px, (min-width: 48rem) 50vw, 100vw"
                 }
                 priority={i === 0}
                 className={isPhone ? "shot h-auto w-full" : "shot aspect-[16/10] w-full object-cover object-top"}

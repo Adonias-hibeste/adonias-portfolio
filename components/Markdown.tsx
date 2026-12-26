@@ -24,7 +24,7 @@ function Media({ src, alt }: { src: string; alt: string }) {
       alt={alt}
       width={size.width}
       height={size.height}
-      sizes="(min-width: 70rem) 1072px, 100vw"
+      sizes="(min-width: 73rem) 1120px, 100vw"
       className="shot h-auto w-full"
     />
   );
