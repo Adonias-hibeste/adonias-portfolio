@@ -16,6 +16,8 @@ export const site = {
   links: {
     linkedin: "https://www.linkedin.com/in/adonias-hibeste",
     github: "https://github.com/Adonias-hibeste",
+    /** A page where a visitor can book a call. The "Book a call" button is shown only when this is set. */
+    booking: "",
   },
 } as const;
 
@@ -35,12 +37,30 @@ export const opening = {
   secondary: { label: "See my work", href: "/#work" },
 } as const;
 
-/** The facts strip: label above, value below. */
-export const facts = [
+/**
+ * The facts band: label above, value below.
+ * A fact with `links` shows those links in place of a value.
+ */
+export const facts: readonly {
+  label: string;
+  value?: string;
+  dot?: boolean;
+  links?: readonly { label: string; href: string }[];
+}[] = [
   { label: "Availability", value: "Now", dot: true },
-  { label: "I build", value: "AI agents · Document assistants · Web and mobile apps", dot: false },
-  { label: "Location", value: "Addis Ababa · UTC+3 · Remote", dot: false },
-] as const;
+  { label: "I build", value: "AI agents · Document assistants · Web and mobile apps" },
+  { label: "Location", value: "Addis Ababa · UTC+3 · Remote" },
+  { label: "Client teams", value: "United States · Canada · Romania" },
+  { label: "Education", value: "BSc, Electrical and Computer Engineering" },
+  {
+    label: "Profile",
+    links: [
+      { label: "CV (PDF)", href: site.cv },
+      { label: "LinkedIn", href: site.links.linkedin },
+      { label: "GitHub", href: site.links.github },
+    ],
+  },
+];
 
 /**
  * How I can help. "Shown in" is worked out from the projects on the site:
@@ -79,13 +99,18 @@ export const services: readonly {
   },
 ];
 
-/** The assistant panel on the home page. */
+/** The assistant on the home page. */
 export const assistant = {
   intro:
-    "This assistant answers questions about my work from my CV and project write-ups. It is a working sample of the chatbots I build.",
+    "I built this assistant the way I build them for clients. It answers questions about my work, only from my CV and project write-ups, and it shows where each answer came from.",
+  name: "Portfolio assistant",
+  scope: "Answers only from my CV and project write-ups",
+  greeting:
+    "Hello. Ask me about Adonias's projects, skills, experience or availability. When the answer is not in his CV or project write-ups, I say so and do not guess.",
   suggestions: ["What has he shipped?", "Does he build AI agents?", "Is he available?"],
-  builtWith:
-    "Built with Next.js, a keyword search over my CV and project write-ups, and a language model. Your messages are sent to the model provider.",
+  placeholder: "Ask a question about my work",
+  privacy: "Please don't enter personal or confidential details. Your messages are sent to the model provider to write the answer.",
+  builtWith: "Built with Next.js, a keyword search over my CV and project write-ups, and a language model.",
 } as const;
 
 /** About: three short paragraphs, condensed from the text already on the site. The owner must approve them. */
@@ -134,4 +159,7 @@ export const education = [
 export const contact = {
   heading: "Let's talk",
   sentence: "Tell me what you want to build, and I'll reply with how I'd approach it and what I'd need from you.",
+  formNote: "Your details are used only to reply to you.",
+  /** What a useful first message covers. */
+  helps: ["What the product should do", "Who will use it", "When you need it"],
 } as const;

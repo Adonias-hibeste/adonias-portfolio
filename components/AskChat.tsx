@@ -1,26 +1,62 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+
+type Source = { label: string; href?: string };
 
 type Message = {
   id: number;
   role: "user" | "assistant";
   content: string;
-  sources?: string[];
+  sources?: Source[];
   streaming?: boolean;
   error?: boolean;
 };
 
-/** The assistant panel: a "Live" mark, the conversation, three suggested questions and the input. */
-export function AskChat({ suggestions }: { suggestions: readonly string[] }) {
+type Props = {
+  name: string;
+  scope: string;
+  greeting: string;
+  suggestions: readonly string[];
+  placeholder: string;
+  privacy: string;
+};
+
+/** Reads the sources header. Each source is a label and, when there is one, a place to check it. */
+function readSources(header: string | null): Source[] {
+  try {
+    const parsed: unknown = JSON.parse(decodeURIComponent(header ?? "%5B%5D"));
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .map((s) => (typeof s === "string" ? { label: s } : (s as Source)))
+      .filter((s) => typeof s?.label === "string" && s.label);
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * The chat window: a title bar with a "Live" mark, the conversation with suggested questions,
+ * and the question box. Answers arrive word by word, each with the sources it came from.
+ */
+export function AskChat({ name, scope, greeting, suggestions, placeholder, privacy }: Props) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
   const [waiting, setWaiting] = useState(false);
+  const [announcement, setAnnouncement] = useState("");
   const abortRef = useRef<AbortController | null>(null);
+  const logRef = useRef<HTMLDivElement | null>(null);
   const idRef = useRef(1);
 
   useEffect(() => () => abortRef.current?.abort(), []);
+
+  // Keep the newest words in view. Only the conversation scrolls, never the page.
+  useEffect(() => {
+    const log = logRef.current;
+    if (log) log.scrollTop = messages.length === 0 && !waiting ? 0 : log.scrollHeight;
+  }, [messages, waiting]);
 
   async function ask(raw: string) {
     const question = raw.trim();
@@ -34,6 +70,7 @@ export function AskChat({ suggestions }: { suggestions: readonly string[] }) {
     setDraft("");
     setBusy(true);
     setWaiting(true);
+    setAnnouncement("");
 
     const controller = new AbortController();
     abortRef.current = controller;
@@ -51,12 +88,7 @@ export function AskChat({ suggestions }: { suggestions: readonly string[] }) {
         throw new Error(text || "Something went wrong.");
       }
 
-      let sources: string[] = [];
-      try {
-        sources = JSON.parse(decodeURIComponent(res.headers.get("X-Sources") ?? "%5B%5D"));
-      } catch {
-        sources = [];
-      }
+      const sources = readSources(res.headers.get("X-Sources"));
 
       setWaiting(false);
       setMessages((m) => [...m, { id: botId, role: "assistant", content: "", streaming: true }]);
@@ -77,22 +109,32 @@ export function AskChat({ suggestions }: { suggestions: readonly string[] }) {
       setMessages((m) =>
         m.map((msg) => (msg.id === botId ? { ...msg, content: finalText, streaming: false, sources } : msg)),
       );
+      setAnnouncement(finalText);
     } catch (err) {
-      if ((err as Error).name === "AbortError") return;
       setWaiting(false);
+      if ((err as Error).name === "AbortError") {
+        // Stopped by the visitor: keep the words that arrived, and drop an answer that never started.
+        setMessages((m) =>
+          m
+            .filter((msg) => msg.id !== botId || msg.content.trim())
+            .map((msg) => (msg.id === botId ? { ...msg, streaming: false } : msg)),
+        );
+        return;
+      }
+      const problem = (err as Error).message || "Something went wrong. Please try again.";
       setMessages((m) => [
         ...m.filter((msg) => msg.id !== botId),
-        {
-          id: botId,
-          role: "assistant",
-          error: true,
-          content: (err as Error).message || "Something went wrong. Please try again.",
-        },
+        { id: botId, role: "assistant", error: true, content: problem },
       ]);
+      setAnnouncement(problem);
     } finally {
       setBusy(false);
       setWaiting(false);
     }
+  }
+
+  function stop() {
+    abortRef.current?.abort();
   }
 
   function reset() {
@@ -101,83 +143,121 @@ export function AskChat({ suggestions }: { suggestions: readonly string[] }) {
     setDraft("");
     setBusy(false);
     setWaiting(false);
+    setAnnouncement("");
   }
 
   const started = messages.length > 0 || waiting;
 
   return (
-    <div className="panel">
-      <div className="flex items-start justify-between gap-4">
-        <p className="secondary">Ask about my projects, skills, experience or availability.</p>
+    <div className="card chat">
+      <div className="chat-head">
+        <div>
+          <p className="card-title">{name}</p>
+          <p className="meta">{scope}</p>
+        </div>
         <span className="chip shrink-0">Live</span>
       </div>
 
-      <div aria-live="polite">
-        {started && (
-          <ol className="rows measure mt-6">
-            {messages.map((m) => (
-              <li key={m.id}>
-                <p className="meta">{m.role === "user" ? "You" : m.error ? "Problem" : "Assistant"}</p>
-                <p className="whitespace-pre-wrap">{m.content}</p>
-                {!m.streaming && m.sources && m.sources.length > 0 && (
-                  <p className="meta mt-1">Source: {m.sources.join(", ")}</p>
-                )}
-              </li>
-            ))}
-            {waiting && (
-              <li>
-                <p className="meta">Assistant</p>
-                <p className="secondary">Looking through the CV and project write-ups.</p>
-              </li>
-            )}
-          </ol>
-        )}
+      <div ref={logRef} className="chat-log" role="region" aria-label="Conversation" tabIndex={0}>
+        <ol className="grid gap-6">
+          <li>
+            <p className="meta">Assistant</p>
+            <p className="measure mt-1">{greeting}</p>
+          </li>
+          {messages.map((m) => (
+            <li key={m.id}>
+              <p className="meta">{m.role === "user" ? "You" : m.error ? "Problem" : "Assistant"}</p>
+              {m.role === "user" ? (
+                <p className="bubble mt-1 whitespace-pre-wrap">{m.content}</p>
+              ) : (
+                <p className="measure mt-1 whitespace-pre-wrap">{m.content}</p>
+              )}
+              {!m.streaming && m.sources && m.sources.length > 0 && (
+                <ul aria-label="Sources" className="mt-3 flex flex-wrap items-center gap-2">
+                  <li className="meta" aria-hidden="true">
+                    Sources
+                  </li>
+                  {m.sources.map((s) => (
+                    <li key={s.label}>
+                      {s.href ? (
+                        <Link href={s.href} className="chip">
+                          {s.label}
+                        </Link>
+                      ) : (
+                        <span className="chip">{s.label}</span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+          {waiting && (
+            <li>
+              <p className="meta">Assistant</p>
+              <p className="secondary mt-1">Looking through the CV and project write-ups.</p>
+            </li>
+          )}
+        </ol>
+
+        <p className="meta mt-6">{started ? "More questions to try" : "Pick a question or type your own"}</p>
+        <ul aria-label="Suggested questions" className="mt-2 flex flex-wrap gap-2">
+          {suggestions.map((q) => (
+            <li key={q}>
+              <button type="button" aria-disabled={busy} onClick={() => ask(q)} className="chip">
+                {q}
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
 
-      <ul aria-label="Suggested questions" className="mt-6 flex flex-wrap gap-2">
-        {suggestions.map((q) => (
-          <li key={q}>
-            <button type="button" disabled={busy} onClick={() => ask(q)} className="chip">
-              {q}
-            </button>
-          </li>
-        ))}
-      </ul>
+      {/* Read out once, when the whole answer has arrived. */}
+      <p className="sr-only" aria-live="polite">
+        {announcement}
+      </p>
 
       <form
-        className="mt-6"
+        className="chat-foot"
         onSubmit={(e) => {
           e.preventDefault();
           ask(draft);
         }}
       >
-        <label htmlFor="ask-input" className="label">
+        <label htmlFor="ask-input" className="sr-only">
           Your question
         </label>
-        <div className="mt-2 flex flex-wrap gap-3">
+        <div className="flex gap-3">
           <input
             id="ask-input"
             type="text"
             value={draft}
             maxLength={500}
             autoComplete="off"
+            enterKeyHint="send"
             onChange={(e) => setDraft(e.target.value)}
-            placeholder="For example: has he worked with Firebase?"
-            className="field min-w-0 flex-1 basis-[16rem]"
+            placeholder={placeholder}
+            className="field min-w-0 flex-1"
           />
-          <button type="submit" disabled={busy || !draft.trim()} className="button button-secondary">
-            Ask
-          </button>
+          {busy ? (
+            <button type="button" onClick={stop} className="button button-secondary">
+              Stop
+            </button>
+          ) : (
+            <button type="submit" className="button button-ink">
+              Ask
+            </button>
+          )}
+        </div>
+        <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-6">
+          <p className="meta py-2">{privacy}</p>
+          {started && (
+            <button type="button" onClick={reset} className="link-button meta">
+              Start a new chat
+            </button>
+          )}
         </div>
       </form>
-
-      {started && (
-        <p className="mt-4">
-          <button type="button" onClick={reset} className="link-button">
-            Start a new chat
-          </button>
-        </p>
-      )}
     </div>
   );
 }

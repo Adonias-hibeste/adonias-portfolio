@@ -296,6 +296,9 @@
     font-size: var(--size-meta);
     line-height: 1.5;
   }
+  .button[aria-disabled="true"] {
+    cursor: progress;
+  }
   .button:disabled {
     cursor: not-allowed;
     color: var(--text-3);
@@ -348,9 +351,23 @@
     background: var(--band);
     color: var(--band-text);
   }
-  button.chip:disabled {
+  button.chip:disabled,
+  button.chip[aria-disabled="true"] {
     cursor: not-allowed;
     color: var(--text-3);
+  }
+  /* A chip that is a link: the source of an answer. */
+  a.chip {
+    background: var(--card);
+    color: var(--text);
+    text-decoration-line: underline;
+    transition:
+      border-color var(--ease),
+      color var(--ease);
+  }
+  a.chip:hover {
+    border-color: var(--text-3);
+    color: var(--text);
   }
 
   /* Three to five bordered steps, read left to right. */
@@ -378,13 +395,36 @@
     color: var(--text);
   }
 
-  /* ---------- the ink band, once per page (section 4) ---------- */
+  /* ---------- the ink band (section 4) ---------- */
+  /* On the home page it opens with the facts and the assistant, and closes with Contact. */
   .band {
     background: var(--band);
     color: var(--band-text);
   }
-  .band .label {
+  .band :is(.label, .meta, .lead, .secondary) {
     color: var(--band-label);
+  }
+  .band a {
+    color: var(--band-text);
+  }
+  .band a:hover {
+    color: var(--band-label);
+  }
+  /* A card on the band is a piece of the light page again. */
+  .band .card {
+    color: var(--text);
+  }
+  .band .card :is(.label, .meta) {
+    color: var(--text-3);
+  }
+  .band .card :is(.lead, .secondary) {
+    color: var(--text-2);
+  }
+  .band .card a {
+    color: var(--text);
+  }
+  .band .card a:hover {
+    color: var(--text-2);
   }
 
   /* The availability dot. */
@@ -397,16 +437,67 @@
     background: var(--accent);
   }
 
-  /* ---------- panel: the assistant (section 8) ---------- */
-  .panel {
-    padding: var(--space-24);
-    border-radius: var(--radius);
-    background: var(--surface);
+  /* ---------- the assistant (section 8) ---------- */
+  /* The band runs on behind the top of the chat window. */
+  .ask-head {
+    padding-bottom: calc(var(--space-72) + var(--space-32));
+  }
+  .ask-window {
+    margin-top: calc(-1 * var(--space-72));
   }
   @media (width >= 48rem) {
-    .panel {
-      padding: var(--space-32);
+    .ask-head {
+      padding-bottom: calc(var(--space-112) + var(--space-32));
     }
+    .ask-window {
+      margin-top: calc(-1 * var(--space-112));
+    }
+  }
+
+  /* The chat window: a card with a title bar, the conversation, and the question box. */
+  .chat {
+    padding: 0;
+  }
+  .chat-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-16);
+    padding: var(--space-16);
+    border-bottom: var(--divider);
+  }
+  .chat-log {
+    min-height: 18rem;
+    max-height: 30rem;
+    overflow-y: auto;
+    padding: var(--space-24) var(--space-16);
+  }
+  .chat-log:focus-visible {
+    outline-offset: -2px;
+  }
+  .chat-foot {
+    padding: var(--space-16) var(--space-16) var(--space-8);
+    border-top: var(--divider);
+  }
+  @media (width >= 48rem) {
+    .chat-head {
+      padding: var(--space-16) var(--space-24);
+    }
+    .chat-log {
+      min-height: 22rem;
+      padding: var(--space-24);
+    }
+    .chat-foot {
+      padding: var(--space-16) var(--space-24) var(--space-8);
+    }
+  }
+  /* The visitor's own question. */
+  .bubble {
+    display: inline-block;
+    max-width: var(--measure);
+    padding: var(--space-8) var(--space-12);
+    border-radius: var(--radius);
+    background: var(--surface);
   }
 
   .field {
@@ -417,6 +508,23 @@
     border-radius: var(--radius);
     background: var(--card);
     color: var(--text);
+  }
+  textarea.field {
+    display: block;
+    min-height: var(--space-112);
+    resize: vertical;
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--text);
+    outline: 1px solid var(--text);
+  }
+  .field[aria-invalid="true"]:focus-visible {
+    outline: 2px solid var(--accent);
+  }
+  .field-error {
+    font-size: var(--size-meta);
+    font-weight: 500;
+    line-height: 1.5;
   }
   .field::placeholder {
     color: var(--text-3);
