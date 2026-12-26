@@ -4,6 +4,7 @@
  * Run: npm run eval
  */
 import { retrieve, isAnswerable } from "../lib/retrieval";
+import { englishSearchWords, hasAmharic } from "../lib/retrieval.am";
 
 type Case = { q: string; expect: string | string[] | null };
 
@@ -39,11 +40,24 @@ const cases: Case[] = [
   // Out of scope: must NOT match anything strongly.
   { q: "What is his favourite football team?", expect: null },
   { q: "Can you write me a poem about cats?", expect: null },
+  // Amharic. These use only the word list, the way the site does before it asks the model.
+  { q: "ምን ምን ሠርቷል?", expect: "shipped" },
+  { q: "AI ኤጀንቶችን ይገነባል?", expect: "ai" },
+  { q: "ለሥራ ዝግጁ ነው?", expect: "availability" },
+  { q: "የት ነው የተማረው?", expect: "education" },
+  { q: "ዋጋው ስንት ነው?", expect: "pricing" },
+  { q: "የት ይኖራል?", expect: "location" },
+  { q: "እንዴት ላግኘው እችላለሁ?", expect: "contact" },
+  { q: "Flutter ያውቃል?", expect: "mobile" },
+  { q: "ስለ Doulado ንገረኝ", expect: "project-doulado" },
+  { q: "የሥራ ልምዱ ምንድን ነው?", expect: "experience" },
+  { q: "የኢትዮጵያ ዋና ከተማ ማን ናት?", expect: null },
+  { q: "ጥሩ ምግብ ቤት ታውቃለህ?", expect: null },
 ];
 
 let pass = 0;
 for (const c of cases) {
-  const hits = retrieve(c.q, 3);
+  const hits = retrieve(hasAmharic(c.q) ? `${englishSearchWords(c.q)} ${c.q}` : c.q, 3);
   const top = hits[0];
   const got = isAnswerable(top) ? top.chunk.id : null;
   // An answer the owner wrote in content/faq.md may take the place of the built-in passage.

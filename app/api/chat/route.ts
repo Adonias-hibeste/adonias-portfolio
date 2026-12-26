@@ -1,5 +1,8 @@
 import { NextRequest } from "next/server";
+import { localHref, type Lang } from "@/lib/i18n";
+import { answerAm, sourceLabelAm } from "@/lib/knowledge.am";
 import { retrieve, isAnswerable, type Hit } from "@/lib/retrieval";
+import { englishSearchWords, hasAmharic } from "@/lib/retrieval.am";
 import { site } from "@/lib/site";
 
 export const runtime = "nodejs";
@@ -24,7 +27,15 @@ function rateLimited(ip: string) {
   return recent.length > LIMIT;
 }
 
-const NOT_FOUND = `I don't have that in his CV or project write-ups, so I won't guess. You can ask him directly at ${site.email}.`;
+const NOT_FOUND: Record<Lang, string> = {
+  en: `I don't have that in his CV or project write-ups, so I won't guess. You can ask him directly at ${site.email}.`,
+  am: `ይህ መረጃ በCVው ወይም በፕሮጀክት ማብራሪያዎቹ ውስጥ የለኝም፣ ስለዚህ አልገምትም። በቀጥታ በ${site.email} ሊጠይቁት ይችላሉ።`,
+};
+
+/** Added to the rules when the visitor writes in Amharic. The model's own "I don't have it" sentence is fixed, so it can be recognised. */
+const AMHARIC_RULES = `
+- Write the whole answer in Amharic (አማርኛ), in Ge'ez script. Keep names of people, companies, products and technologies in English letters.
+- If the context does not answer the question, reply with exactly this sentence and nothing else: ${NOT_FOUND.am}`;
 
 const SYSTEM = `You are the portfolio assistant for ${site.name}, a ${site.role}.
 Answer questions from recruiters and potential clients about him.
@@ -79,13 +90,16 @@ function cleanAnswer(text: string) {
  * Returns null when there is no key, the model fails, or the answer is empty,
  * so the caller can fall back to the best matching passage.
  */
-async function llmAnswer(question: string, history: Msg[], context: Hit[]): Promise<string | null> {
+/** One request to the model. Returns its text, or null when there is no key or the request fails. */
+async function complete(
+  messages: { role: string; content: string }[],
+  timeoutMs: number,
+  modelName?: string,
+): Promise<string | null> {
   const apiKey = process.env.LLM_API_KEY;
   const baseUrl = (process.env.LLM_BASE_URL || "https://openrouter.ai/api/v1").replace(/\/$/, "");
-  const model = process.env.LLM_MODEL || "openrouter/free";
+  const model = modelName || process.env.LLM_MODEL || "openrouter/free";
   if (!apiKey) return null;
-
-  const contextText = context.map((h, i) => `[${i + 1}] (${h.chunk.source}) ${h.chunk.text}`).join("\n\n");
 
   const res = await fetch(`${baseUrl}/chat/completions`, {
     method: "POST",
@@ -102,13 +116,9 @@ async function llmAnswer(question: string, history: Msg[], context: Hit[]): Prom
       max_tokens: 1500,
       // OpenRouter: keep any reasoning out of the answer text (ignored by other providers).
       reasoning: { effort: "low", exclude: true },
-      messages: [
-        { role: "system", content: `${SYSTEM}\n\nCONTEXT:\n${contextText}` },
-        ...history,
-        { role: "user", content: question },
-      ],
+      messages,
     }),
-    signal: AbortSignal.timeout(25000),
+    signal: AbortSignal.timeout(timeoutMs),
   });
 
   if (!res.ok) {
@@ -118,12 +128,40 @@ async function llmAnswer(question: string, history: Msg[], context: Hit[]): Prom
 
   const data = await res.json().catch(() => null);
   const raw: unknown = data?.choices?.[0]?.message?.content;
-  const answer = typeof raw === "string" ? cleanAnswer(raw) : "";
-  if (answer.length < 12) {
-    console.error("LLM returned an empty answer", { model: data?.model, finish: data?.choices?.[0]?.finish_reason });
+  const text = typeof raw === "string" ? cleanAnswer(raw) : "";
+  if (!text) {
+    console.error("LLM returned an empty answer", {
+      model: data?.model,
+      finish: data?.choices?.[0]?.finish_reason,
+      error: data?.error?.message,
+    });
     return null;
   }
-  return answer;
+  return text;
+}
+
+/**
+ * Asks the model for a complete answer, then checks it before anything is shown.
+ * Returns null when there is no key, the model fails, or the answer is empty,
+ * so the caller can fall back to the best matching passage.
+ */
+async function llmAnswer(
+  question: string,
+  history: Msg[],
+  context: Hit[],
+  lang: Lang,
+  modelName?: string,
+): Promise<string | null> {
+  const contextText = context.map((h, i) => `[${i + 1}] (${h.chunk.source}) ${h.chunk.text}`).join("\n\n");
+  const rules = lang === "am" ? SYSTEM + AMHARIC_RULES : SYSTEM;
+  const messages = [
+    { role: "system", content: `${rules}\n\nCONTEXT:\n${contextText}` },
+    ...history,
+    { role: "user", content: question },
+  ];
+  // A free model sometimes returns nothing. One more try often reaches a model that answers.
+  const answer = (await complete(messages, 25000, modelName)) ?? (await complete(messages, 25000, modelName));
+  return answer && answer.length >= 12 ? answer : null;
 }
 
 export async function POST(req: NextRequest) {
@@ -134,7 +172,7 @@ export async function POST(req: NextRequest) {
     });
   }
 
-  let body: { question?: unknown; history?: unknown };
+  let body: { question?: unknown; history?: unknown; lang?: unknown };
   try {
     body = await req.json();
   } catch {
@@ -151,32 +189,50 @@ export async function POST(req: NextRequest) {
         .map((m) => ({ role: m.role, content: m.content.slice(0, 800) }))
     : [];
 
+  // The answer is in Amharic on the Amharic pages, and anywhere a visitor writes in Amharic.
+  // The CV and the project write-ups are in English, so an Amharic question is searched with the
+  // English words from the list in lib/retrieval.am.ts. English words in the question still match too.
+  const amharic = hasAmharic(question);
+  const lang: Lang = body.lang === "am" || amharic ? "am" : "en";
+  const search = amharic ? `${englishSearchWords(question)} ${question}` : question;
+
   // Retrieval: use the last user turn too, so follow-ups like "and his rates?" still match.
-  const lastUser = [...history].reverse().find((m) => m.role === "user")?.content ?? "";
-  let context = retrieve(question, 3);
+  const lastUserTurn = [...history].reverse().find((m) => m.role === "user")?.content ?? "";
+  const lastUser = hasAmharic(lastUserTurn) ? `${englishSearchWords(lastUserTurn)} ${lastUserTurn}` : lastUserTurn;
+  let context = retrieve(search, 3);
   if (!isAnswerable(context[0]) && lastUser) {
-    const withHistory = retrieve(`${lastUser} ${question}`, 3);
+    const withHistory = retrieve(`${lastUser} ${search}`, 3);
     if (isAnswerable(withHistory[0])) context = withHistory;
   }
-
   if (!isAnswerable(context[0])) {
-    return textStream(NOT_FOUND, []);
+    return textStream(NOT_FOUND[lang], []);
   }
 
-  const toSource = (h: Hit): Source => ({ label: h.chunk.source, href: h.chunk.href });
+  // The links go to the page in the visitor's language.
+  const toSource = (h: Hit): Source => ({
+    label: body.lang === "am" ? sourceLabelAm(h.chunk.source) : h.chunk.source,
+    href: h.chunk.href && (body.lang === "am" ? localHref("am", h.chunk.href) : h.chunk.href),
+  });
   const sources = context
     .map(toSource)
     .filter((s, i, all) => all.findIndex((o) => o.label === s.label) === i)
     .slice(0, 2);
 
+  // Amharic: the hand-written passage, unless a model that writes good Amharic has been named.
+  const amharicModel = process.env.LLM_MODEL_AM;
+  if (lang === "am" && !amharicModel) {
+    return textStream(answerAm(context[0].chunk.id) ?? context[0].chunk.text, [toSource(context[0])]);
+  }
+
   try {
-    const answer = await llmAnswer(question, history, context);
+    const answer = await llmAnswer(question, history, context, lang, lang === "am" ? amharicModel : undefined);
     // When the model says the context does not cover the question, there is no source to show.
-    if (answer) return textStream(answer, /\bdon['’]t have (that|this|the|any) /i.test(answer) ? [] : sources);
+    if (answer) return textStream(answer, /\bdon['’]t have (that|this|the|any) |መረጃ[^።]*የለኝም/i.test(answer) ? [] : sources);
   } catch (err) {
     console.error("LLM error", err);
   }
 
   // No API key or the model failed: answer with the best matching passage.
-  return textStream(context[0].chunk.text, [toSource(context[0])]);
+  const passage = (lang === "am" && answerAm(context[0].chunk.id)) || context[0].chunk.text;
+  return textStream(passage, [toSource(context[0])]);
 }
