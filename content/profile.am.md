@@ -2,6 +2,10 @@
 
 Adonias Hibeste በአዲስ አበባ፣ ኢትዮጵያ (UTC+3) የሚኖር ፉል-ስታክ AI ዴቨሎፐር ነው። AI ኤጀንቶችን፣ የሰነድ ረዳቶችን፣ RAG ቻትቦቶችን እና የሚሠሩባቸውን የድር እና የሞባይል መተግበሪያዎች ይነድፋል፣ ይገነባል፣ ለአገልግሎት ያበቃል። በአሜሪካ፣ በካናዳ እና በሮማኒያ ካሉ ቡድኖች ጋር ምርቶችን አቅርቧል፤ ከእነዚህም አንዱ በiOS App Store ላይ የተለቀቀ የFlutter መተግበሪያ ነው።
 
+## His title {#title}
+
+የAdonias የሙያ መጠሪያ ፉል-ስታክ AI ዴቨሎፐር ነው። ቀደም ባሉት ሥራዎቹ በHababond የሞባይል መተግበሪያ ዴቨሎፐር፣ በDoulado እና በSefere Flutter ዴቨሎፐር፣ በDopebase ደግሞ የሞባይል መተግበሪያ ዴቨሎፐር እና ድጋፍ ሰጪ ነበር።
+
 ## What he has shipped {#shipped}
 
 አብሯቸው ከሠራቸው ቡድኖች ጋር Sefere Socialን ከሐሳብ ጀምሮ በiOS App Store ላይ እስኪለቀቅ ድረስ አድርሷል፤ የDouladoን የድር መድረክ ወደ Flutter መተግበሪያ አዛውሯል፤ በቶሮንቶ በሚገኘው የHababond የiOS እና የAndroid መተግበሪያዎች ላይ ሠርቷል፤ የDopebaseን የመተግበሪያ ቴምፕሌቶችም ጠብቋል። ለSefere በተጨማሪ ባለ ብዙ ሚና የድር ፖርታል እና የገጽታ ማረሚያ ገንብቷል።
@@ -61,3 +65,7 @@ AI፦ AI ኤጀንቶች፣ tool calling፣ RAG፣ vector search (pgvector)፣ L
 ## Work history {#experience}
 
 የሥራ ታሪክ፦ የሞባይል መተግበሪያ ዴቨሎፐር፣ ሙሉ ጊዜ፣ Hababond Inc.፣ ጁላይ – ኖቬምበር 2026 (በርቀት · ቶሮንቶ፣ ካናዳ)፤ Flutter ዴቨሎፐር፣ ሙሉ ጊዜ፣ Doulado፣ ማርች – ጁላይ 2026 (በርቀት · ዋዮሚንግ፣ አሜሪካ)፤ Flutter ዴቨሎፐር፣ በኮንትራት፣ Sefere፣ ዲሴምበር 2025 – ማርች 2026 (በርቀት · አሜሪካ)፤ የሞባይል መተግበሪያ ዴቨሎፐር እና ድጋፍ ሰጪ፣ በኮንትራት፣ Dopebase፣ ኦገስት – ዲሴምበር 2025 (በርቀት · ሮማኒያ)።
+
+## What clients say {#reviews}
+
+Hawi K. ስለ Adonias ሲገልጹ "turned a sluggish app into a blazing-fast experience" ብለዋል። የማኅበራዊ ሚዲያ መተግበሪያ ደንበኛ ደግሞ "handled everything, from user authentication to the activity feed, with ease" ብለዋል። ሌሎች ደንበኞች ግልጽ ግንኙነቱን፣ ሰዓት አክባሪነቱን እና ለዝርዝር ነገሮች የሚሰጠውን ትኩረት አድንቀዋል። እያንዳንዱን አስተያየት በመነሻ ገጹ "ማስረጃ" በሚለው ክፍል ማንበብ ይችላሉ።

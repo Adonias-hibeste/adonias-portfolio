@@ -14,6 +14,8 @@ export type Chunk = {
   source: string;
   title: string;
   text: string;
+  /** What a visitor reads when the model gives no answer in time. Without it, `text` is shown. */
+  short?: string;
   /** Extra search words that point to this chunk. */
   keywords?: string[];
   /** Where a visitor can check this source. */
@@ -23,6 +25,7 @@ export type Chunk = {
 /** Where each passage of content/profile.md comes from, and the words that should find it. */
 const PROFILE: Record<string, { source: string; keywords: string[] }> = {
   overview: { source: "CV", keywords: ["who", "about", "introduce", "summary", "background", "adonias"] },
+  title: { source: "CV", keywords: ["title", "titled", "senior", "junior", "architect", "lead", "principal", "expert", "level", "seniority", "position"] },
   shipped: {
     source: "CV · Experience",
     keywords: ["shipped", "built", "projects", "portfolio", "work", "products", "done", "made"],
@@ -129,7 +132,10 @@ function baseHref(source: string) {
   return undefined;
 }
 
-const profileChunks: Chunk[] = getProfile().map((p) => {
+/** The summary of the reviews in content/profile.md is the short answer of the reviews passage, not a passage of its own. */
+const REVIEWS = "reviews";
+
+const profileChunks: Chunk[] = getProfile().filter((p) => p.id !== REVIEWS).map((p) => {
   const { source, keywords } = PROFILE[p.id] ?? { source: "CV", keywords: words(p.title) };
   return { ...p, text: p.text + (additions[p.id] ?? ""), source, keywords, href: baseHref(source) };
 });
@@ -182,6 +188,18 @@ const studyChunks: Chunk[] = studies.flatMap((s) => {
 });
 
 /**
+ * A client may write what they were looking for, such as "a Senior Architect", or name the job that way.
+ * That is not a title of Adonias, so the assistant never reads it: the sentence, or the name of the job, is left out.
+ * The pictures on the page show every review whole.
+ */
+const TITLE = /\b(senior|architect|lead|principal|expert)\b/i;
+const withoutTitles = (quote: string) =>
+  quote
+    .split(/(?<=[.!?])\s+/)
+    .map((sentence) => (TITLE.test(sentence) ? "[…]" : sentence))
+    .join(" ");
+
+/**
  * Upwork facts and reviews, only from content/upwork.json and content/reviews.json.
  * Until those files exist, the assistant says that reviews are not on the site yet.
  */
@@ -191,18 +209,19 @@ function reviewsChunk(): Chunk[] {
   const parts = [
     upwork && upwork.facts.length > 0 ? `On Upwork: ${upwork.facts.join(", ")}.` : "",
     ...reviews.map(
-      (r) => `"${r.quote.replace(/\*\*/g, "")}" ${[r.name, r.role].filter(Boolean).join(", ")} (${r.source}, ${r.date}).`,
+      (r) => `"${withoutTitles(r.quote.replace(/\*\*/g, ""))}" ${[r.name, TITLE.test(r.role) ? "" : r.role].filter(Boolean).join(", ")} (${r.source}, ${r.date}).`,
     ),
   ].filter(Boolean);
   return [
     {
-      id: "reviews",
+      id: REVIEWS,
       source: parts.length > 0 ? "Upwork and client reviews" : "Contact",
       title: "Client reviews",
       text:
         parts.length > 0
           ? parts.join(" ")
           : `Client reviews are not on this site yet. To ask about past clients or references, email ${site.email}.`,
+      short: reviews.length > 0 ? getProfile().find((p) => p.id === REVIEWS)?.text : undefined,
       keywords: ["review", "reviews", "rating", "testimonial", "testimonials", "feedback", "stars", "upwork", "clients", "say", "reputation"],
       href: parts.length > 0 ? "/#proof" : "/#contact",
     },

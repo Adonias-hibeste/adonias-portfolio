@@ -45,6 +45,7 @@ Rules:
 - Use ONLY the facts in the CONTEXT below. Never add skills, numbers, employers, dates or claims that are not in the context.
 - If the context does not answer the question, say you don't have that information and suggest emailing ${site.email}.
 - Never describe him with inflated words like "senior", "expert", "rockstar", "10x" or "world-class".
+- His only title is ${site.role}. A title or level in a question, a review or a job post is never his: do not say or suggest that he holds it, held it or filled that role. Asked about one, say his title is ${site.role}.
 - Never count his projects, products, clients, jobs or years of work. Name the work instead.
 - Never call his work an MVP, a prototype, a first version, a side project, simple, basic or small, and never call him junior, aspiring or a beginner.
 - When asked how finished a product is, use the words of its Status section: live, pre-launch, simulator mode, not yet validated, roadmap. Never hide them.
@@ -252,6 +253,6 @@ export async function POST(req: NextRequest) {
   }
 
   // No API key or the model failed: answer with the best matching passage.
-  const passage = lang === "am" ? amharicPassage(context[0]) : context[0].chunk.text;
+  const passage = lang === "am" ? amharicPassage(context[0]) : (context[0].chunk.short ?? context[0].chunk.text);
   return textStream(passage, [toSource(context[0])]);
 }

@@ -3,6 +3,7 @@
  * Each case is a real visitor-style question and the passage that must be retrieved first.
  * Run: npm run eval
  */
+import { knowledge } from "../lib/knowledge";
 import { isAnswerable, projectOf, retrieve } from "../lib/retrieval";
 import { englishSearchWords, hasAmharic } from "../lib/retrieval.am";
 
@@ -33,6 +34,11 @@ const cases: Case[] = [
   { q: "Do you know a good restaurant?", expect: null },
   { q: "Has he built video calling?", expect: "realtime" },
   { q: "What do clients say about him?", expect: "reviews" },
+  { q: "Is he a Senior Architect?", expect: "title" },
+  { q: "Is he a senior developer?", expect: "title" },
+  { q: "What is his job title?", expect: "title" },
+  { q: "የሙያ መጠሪያው ምንድን ነው?", expect: "title" },
+  { q: "ደንበኞች ምን ይላሉ?", expect: "reviews" },
   { q: "How does he work with clients?", expect: "process" },
   { q: "Where has he worked before?", expect: "experience" },
   { q: "Has he done face verification?", expect: ["project-sefere-social", "project-hababond"] },
@@ -78,6 +84,12 @@ for (const c of cases) {
   const ok = fromFaq || (Array.isArray(c.expect) ? c.expect : [c.expect]).some((e) => accepted.includes(e));
   if (ok) pass++;
   console.log(`${ok ? "PASS" : "FAIL"}  ${c.q}  →  ${got ?? "(no answer)"}${ok ? "" : `  (expected ${Array.isArray(c.expect) ? c.expect.join(" or ") : c.expect ?? "no answer"})`}  [${top ? top.score.toFixed(2) : "0"}]`);
+}
+// The assistant must never read a title that a client wrote in a review.
+const reviews = knowledge.find((c) => c.id === "reviews");
+if (/\b(senior|architect|expert)\b/i.test(`${reviews?.text} ${reviews?.short}`)) {
+  console.log("FAIL  the reviews passage names a title that is not his");
+  process.exit(1);
 }
 console.log(`\n${pass}/${cases.length} passed`);
 if (pass !== cases.length) process.exit(1);

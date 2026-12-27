@@ -40,6 +40,7 @@ const TOPICS: Entry[] = [
   { stems: ["ማን ነው", "ማነው", "ስለ እሱ", "ስለሱ", "ራሱን"], english: "who about summary background" },
   { stems: ["የቪዲዮ ጥሪ", "ቪዲዮ", "ቀጥታ", "ቅጽበታዊ"], english: "real-time chat video calling" },
   { stems: ["የፊት ማረጋገጫ", "ፊት ማረጋገጥ"], english: "face verification" },
+  { stems: ["መጠሪያ", "ሲኒየር", "አርክቴክት", "ማዕረግ"], english: "title" },
   { stems: ["አስተያየ", "ምስክርነ", "ደንበኞች ምን ይላሉ"], english: "reviews clients say" },
   { stems: ["እንዴት ነው የሚሠራው", "አሠራር", "ሂደት", "ከደንበኞች ጋር"], english: "process work with clients" },
 ];

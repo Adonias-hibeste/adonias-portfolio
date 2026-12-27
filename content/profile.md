@@ -2,6 +2,10 @@
 
 Adonias Hibeste is a Full-Stack AI Developer based in Addis Ababa, Ethiopia (UTC+3). He designs, builds and ships AI agents, document assistants, RAG chatbots and the web and mobile apps they run in. He has shipped products with teams in the US, Canada and Romania, including a Flutter app released on the iOS App Store.
 
+## His title {#title}
+
+Adonias's title is Full-Stack AI Developer. In his past roles he was a Mobile App Developer at Hababond, a Flutter Developer at Doulado and Sefere, and a Mobile App Developer and Support at Dopebase.
+
 ## What he has shipped {#shipped}
 
 With the teams he has worked for, he took Sefere Social from concept to release on the iOS App Store, moved Doulado's web platform to a Flutter app, developed features for the iOS and Android apps at Hababond in Toronto, and maintained the app templates at Dopebase. For Sefere he also built a multi-role web portal and a visual theme editor.
@@ -61,3 +65,7 @@ At Dopebase (Romania), August to December 2025, he maintained and updated commer
 ## Work history {#experience}
 
 Work history: Mobile App Developer, full-time at Hababond Inc., Jul – Nov 2026 (Remote · Toronto, Canada); Flutter Developer, full-time at Doulado, Mar – Jul 2026 (Remote · Wyoming, USA); Flutter Developer, contract at Sefere, Dec 2025 – Mar 2026 (Remote · USA); Mobile App Developer & Support, contract at Dopebase, Aug – Dec 2025 (Remote · Romania).
+
+## What clients say {#reviews}
+
+Hawi K. says Adonias "turned a sluggish app into a blazing-fast experience". The client of a social media app says he "handled everything, from user authentication to the activity feed, with ease". Other clients praise his clear communication, his punctuality and his attention to detail. You can read each review on the home page, under Proof.

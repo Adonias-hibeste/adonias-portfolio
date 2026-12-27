@@ -24,7 +24,7 @@ It sits near the top of the home page. It is a small RAG system, built from scra
 2. **Retrieval** — `lib/retrieval.ts`. A BM25 search over the knowledge base with keyword boosting. No vector DB needed at this size.
 3. **Generation** — `app/api/chat/route.ts`. Sends the top 3 passages to an LLM, or the whole case study when the question is about a project, with strict "answer only from context" rules and streams the answer back word by word. Each answer shows its sources as links: the CV, a case study page, or a section of the site.
 4. **Guardrails** — questions that don't match the knowledge base never reach the LLM; the assistant says it doesn't know. Rate limit: 20 questions per 10 minutes per IP. Questions capped at 500 characters.
-5. **Evals** — `npm run eval` runs 53 visitor questions, 13 of them in Amharic, and checks the right passage is retrieved (including off-topic questions that must be refused).
+5. **Evals** — `npm run eval` runs 58 visitor questions, 15 of them in Amharic, and checks the right passage is retrieved (including off-topic questions that must be refused).
 
 ### Turn on the LLM
 
