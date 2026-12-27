@@ -10,11 +10,19 @@ year: 2026
 status: Live on Vercel, Render and Supabase. Email delivery and payments are pre-launch.
 demo: https://applyvue.vercel.app/demo
 stack: [Next.js, TypeScript, Tailwind, Tiptap, Supabase Postgres, pg-boss, grammY, OpenRouter, Zod, Playwright, pgTAP, k6, GitHub Actions]
-cover: /work/applyvue/cover.png
+highlights: [Next.js, TypeScript, Supabase Postgres, OpenRouter, grammY, Playwright]
+system: Freelancer and client > Freelancer in the browser | Freelancer in Telegram | Client on a shared link
+system: Apps > Next.js web app on Vercel | grammY bot on Render
+system: Supabase > Postgres | Sign-in | Private file storage
+system: Background work on Render > pg-boss worker: reads posts, drafts, checks, makes PDFs
+system: Outside services > Models via OpenRouter
+cover: /work/applyvue/card.png
 clip: /work/applyvue/clip.mp4
 captions: /work/applyvue/clip.vtt
 poster: /work/applyvue/poster.png
 shots:
+  - file: card.png
+    show: A proposal signed by the freelancer and the client, with the total beside it
   - file: cover.png
     show: A finished proposal in the editor
   - file: application.png
@@ -43,24 +51,30 @@ I left sending on other platforms to the user: ApplyVue never sends anything the
 
 **A signature freezes the document.** I store the signed version with a fingerprint, and the database refuses any change to it afterwards. Both sides get the signed PDF.
 
+## Status
+
+### Live now
+
+- The web app on Vercel, with Google sign-in and two-step sign-in
+- The public demo page
+- The Telegram bot on Render, with the database on Supabase
+
+### Not yet
+
+- Pre-launch, before its first paying customer. Email delivery and payments are not set up. The billing code has run only in automated tests and is not yet validated on the payment sandbox.
+- Not yet validated on the current prompts: the live AI runs under Proof. The prompts have changed since December 10.
+- Roadmap, not built yet: lead finding, invoices and payment processing.
+
 ## Proof
 
-Unit tests, database tests and coverage measured on December 26, 2026; browser and load tests on December 24.
+Unit tests, database tests and coverage measured on December 26, 2026; browser and load tests on December 24. All of them use test data.
 
 | Check | Result |
 |---|---|
 | Unit tests | 715 passed |
 | Database tests | 637 passed |
-| Browser tests on the production build | 43 passed, one after its reference screenshot was updated |
+| Browser tests on the production build | 43 passed |
 | Money and deal code covered by tests | 99.9% of lines |
 | Load test on a local production build | 854 of 854 checks, 176 ms at the 95th percentile |
 
 Live AI runs on fictional job posts, December 10: 130 of 145 fields read correctly, and 39 of 40 AI edit cases passed.
-
-## Status
-
-- **Live:** the web app on Vercel, with Google sign-in, two-step sign-in and a demo page, and the Telegram bot on Render. The database runs on Supabase.
-- **Pre-launch:** email delivery and payments are not set up yet. There are no paying users, and every number above comes from test data.
-- **Not yet validated on the payment sandbox:** the billing code, which has run only in automated tests.
-- **Not yet validated on the current prompts:** the live AI runs above. The prompts have changed since December 10.
-- **Roadmap, not built yet:** lead finding, invoices and payment processing.

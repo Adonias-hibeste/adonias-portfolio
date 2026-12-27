@@ -17,6 +17,7 @@ export type WorkItem = {
   categories: Category[];
   summary: string;
   flow: string[];
+  /** Up to six technologies. The full list is on the case study. */
   stack: string[];
   /** One wide screenshot, or up to three phone screenshots shown side by side. */
   format: "desktop" | "phone";
@@ -74,7 +75,7 @@ function toItem(s: CaseStudy, lang: Lang): WorkItem {
     categories: s.categories,
     summary: s.summary,
     flow: s.flow,
-    stack: s.stack,
+    stack: s.highlights,
     format: s.format,
     images: s.format === "phone" ? s.shots.slice(0, 3) : s.cover ? [s.cover] : [],
     confidential: s.confidential,

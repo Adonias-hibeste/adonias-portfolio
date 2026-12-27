@@ -11,8 +11,11 @@ function CardText({ item }: { item: WorkItem }) {
       <h3 className="card-title mt-2">{item.title}</h3>
       <div lang={item.lang}>
         {item.summary && <p className="secondary mt-2">{item.summary}</p>}
-        <Flow steps={item.flow} className="mt-4" />
-        {item.stack.length > 0 && <p className="meta mt-4">{item.stack.join(", ")}</p>}
+        {/* Phones get the shorter card. Both lines are on the case study. */}
+        <div className="hidden md:block">
+          <Flow steps={item.flow} className="mt-4" />
+        </div>
+        {item.stack.length > 0 && <p className="meta mt-4 hidden md:block">{item.stack.join(", ")}</p>}
       </div>
     </div>
   );

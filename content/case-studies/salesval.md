@@ -10,11 +10,19 @@ year: 2026
 status: Live on Vercel, Render and Supabase. WhatsApp runs in simulator mode pending Meta business verification.
 demo: https://leaddesk-pi.vercel.app/demo
 stack: [Next.js, TypeScript, Tailwind, Fastify, pg-boss, Supabase Postgres, pgvector, Claude Haiku via OpenRouter, Voyage embeddings, WhatsApp Cloud API, Google Calendar, Playwright, GitHub Actions]
-cover: /work/salesval/cover.png
+highlights: [Next.js, TypeScript, Fastify, Supabase Postgres, pgvector, Claude Haiku]
+system: Buyers and team > Buyer in WhatsApp or the demo chat | Agency team in the shared inbox
+system: Vercel > Next.js web app
+system: Render > Fastify API | pg-boss worker | AI agent with tools and a price check
+system: Supabase > Postgres with a workspace for each agency | pgvector search | Sign-in
+system: Outside services > Claude Haiku via OpenRouter | Voyage embeddings | Google Calendar
+cover: /work/salesval/card.png
 clip: /work/salesval/clip.mp4
 captions: /work/salesval/clip.vtt
 poster: /work/salesval/poster.png
 shots:
+  - file: card.png
+    show: A buyer asks for an apartment in the chat, and the assistant answers with a listing, its price and its details
   - file: cover.png
     show: The public demo chat, with a buyer question and a reply that quotes a sample listing
   - file: inbox.png
@@ -43,6 +51,20 @@ I designed the team's side as one shared inbox with a pipeline board, bookings, 
 
 **I test against the real model.** 76 test conversations cover search, Arabic, handoff, off-topic questions and attempts to trick the assistant. A full run costs about 2.6 US cents, so I can run it often.
 
+## Status
+
+### Live now
+
+- The demo chat in English and Arabic, on Vercel, Render and Supabase, with sample data. The first reply can take up to a minute while the server wakes up.
+- Team sign-in, inbox, pipeline and bookings
+- Listings and analytics
+
+### Not yet
+
+- WhatsApp delivery runs in simulator mode pending Meta business verification.
+- Built, and not shown in the public demo: calendar booking and listing photos. Lead sync is not yet validated on live Google Sheets and HubSpot accounts.
+- Roadmap, not built yet: Amharic, and error monitoring.
+
 ## Proof
 
 Unit tests measured on December 26, 2026, the rest on December 24, 2026.
@@ -55,11 +77,4 @@ Unit tests measured on December 26, 2026, the rest on December 24, 2026.
 | Browser tests on the production build | 25 passed |
 | AI test conversations | 73 of 76 passed (96.1%) |
 
-## Status
-
-- **Live:** the demo chat, team sign-in, inbox, pipeline, bookings, listings and analytics, on Vercel, Render and Supabase. The first reply can take up to a minute while the Render service wakes up.
-- **Runs in simulator mode pending Meta business verification:** WhatsApp delivery. All demo data is sample data.
-- **Pre-launch:** calendar booking. I tested it with a real Google Calendar in November; it is not connected in the public demo. Listing photos are built, and the sample listings have none.
-- **Not yet validated on live Google Sheets and HubSpot accounts:** lead sync.
-- **Known gaps in the test conversations:** the three that fail are one long rambling message, one name given on its own, and one mortgage question.
-- **Roadmap, not built yet:** Amharic, and error monitoring.
+The three conversations that fail are one long rambling message, one name given on its own, and one mortgage question. I also tested calendar booking with a real Google Calendar in November.

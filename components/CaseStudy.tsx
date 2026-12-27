@@ -10,12 +10,15 @@ import { Markdown } from "./Markdown";
 import { MetaRow } from "./MetaRow";
 import { PageBand } from "./PageBand";
 import { PageEnd } from "./PageEnd";
+import { StatusColumns } from "./StatusColumns";
+import { SystemDiagram } from "./SystemDiagram";
 
 /**
  * A case study from content/case-studies/, in the order set by section 10 of the design spec:
- * label line, title, summary, meta row, the video or the cover image, the written sections
- * (the flow line sits under "How it works", the screenshots under "Proof"), then the links to
- * the next case study and to Contact. A case study with no "Proof" shows its screenshots at the top.
+ * label line, title, summary, demo link, the video or the cover image, the meta row, the written sections
+ * (the flow line and the diagram sit under "How it works", the stack before "Status", the screenshots under
+ * "Proof", which is last), then the links to the next case study and to Contact.
+ * A case study with no "Proof" keeps the meta row at the top and shows its screenshots under it.
  */
 export function CaseStudy({
   study,
@@ -41,12 +44,24 @@ export function CaseStudy({
     ordered.splice(after === -1 ? Math.min(ordered.length, 2) : after + 1, 0, { heading: own.howItWorks, text: "" });
   }
   if (study.stack.length > 0 && !sections.some((s) => s.heading === own.stack)) {
-    ordered.push({ heading: own.stack, text: study.stack.join(", ") });
+    const status = ordered.findIndex((s) => /^status$/i.test(s.heading));
+    ordered.splice(status === -1 ? ordered.length : status, 0, { heading: own.stack, text: study.stack.join(", ") });
   }
 
   const hasProof = sections.some((s) => /^proof$/i.test(s.heading));
   const topImage = hasProof && !study.clip ? study.cover : null;
-  const stills = study.shots.filter((s) => s !== topImage);
+  // The cover is the picture of the cards. With a video or as the top image it is not shown a second time.
+  const stills = study.shots.filter((s) => s !== topImage && !(study.clip && s === study.cover));
+  const meta = (
+    <MetaRow
+      lang={textLang}
+      items={[
+        [ui.role, study.role],
+        [ui.year, study.period || study.year],
+        [ui.status, study.status],
+      ]}
+    />
+  );
 
   return (
     <article>
@@ -56,15 +71,7 @@ export function CaseStudy({
         <p lang={textLang} className="lead measure mt-4">
           {study.summary}
         </p>
-        <MetaRow
-          lang={textLang}
-          items={[
-            [ui.role, study.role],
-            [ui.year, study.period || study.year],
-            [ui.stack, study.stack.join(", ")],
-            [ui.status, study.status],
-          ]}
-        />
+        {!hasProof && meta}
         {study.demo !== null && (
           <p className="mt-8">
             {study.demo ? (
@@ -109,6 +116,7 @@ export function CaseStudy({
             />
           )
         )}
+        {hasProof && meta}
         {!hasProof && (
           <CaseShots shots={stills} format={study.format} label={ui.screenshots} priority={!study.clip} className="mt-12" />
         )}
@@ -118,7 +126,14 @@ export function CaseStudy({
         {ordered.map((s) => (
           <CaseSection key={s.heading} heading={s.heading}>
             {s.heading === own.howItWorks && <Flow steps={study.flow} label={own.howItWorks} large className="mt-6" />}
-            <Markdown className="mt-4">{s.text}</Markdown>
+            {s.heading === own.howItWorks && (
+              <SystemDiagram layers={study.system} label={own.systemDiagram} className="mt-8" />
+            )}
+            {/^status$/i.test(s.heading) ? (
+              <StatusColumns>{s.text}</StatusColumns>
+            ) : (
+              <Markdown className="mt-4">{s.text}</Markdown>
+            )}
             {/^proof$/i.test(s.heading) && (
               <CaseShots shots={stills} format={study.format} label={own.screenshots} className="mt-8" />
             )}

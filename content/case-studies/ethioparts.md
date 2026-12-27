@@ -10,6 +10,11 @@ year: 2026
 status: Pre-launch. Deployed with sample data on Vercel and Neon, demo on request.
 demo:
 stack: [Next.js, TypeScript, Tailwind, PostgreSQL, Drizzle, service worker, Vitest, Playwright, Vercel, Neon, GitHub Actions]
+highlights: [Next.js, TypeScript, PostgreSQL, Drizzle, service worker, Playwright]
+system: Shop > Staff at the counter | Owner on a phone
+system: On the device > Counter pages kept by the service worker | Offline sales waiting to be sent
+system: Vercel > Next.js app: checks the person, the role and the input
+system: Neon > PostgreSQL with each shop kept apart | Stock and money records that can only be added to
 cover: /work/ethioparts/cover.png
 clip:
 shots:
@@ -39,6 +44,20 @@ Each shop's data is kept apart from every other shop's.
 
 **The database keeps shops apart, not the pages.** Every request for a shop's data runs under a limited database user that can see one shop, so a forgotten filter in the code cannot leak another shop's data. Sign-in and the seller's own console run outside this user.
 
+## Status
+
+### Live now
+
+- The full app on Vercel and Neon, with sample data, shown on request
+- Counter sales, stock, garage credit and the owner's pages, in Amharic and English
+- Offline sales at the counter
+
+### Not yet
+
+- Pre-launch, before its first shop. Not yet validated on a physical Android phone, a label printer or a scanner.
+- Telegram alerts run in simulator mode pending a bot token. Staff record payments by transaction number and the owner checks them, with no connection to telebirr or a bank.
+- Roadmap: a full review of the Amharic text, and the remaining points of the engineering review, which are written down as known issues.
+
 ## Proof
 
 Measured on December 25, 2026 against the hosted copy. The unit tests were run again on December 26 on a local database, after one test was added.
@@ -51,11 +70,3 @@ Measured on December 25, 2026 against the hosted copy. The unit tests were run a
 | Sign-in page fetched from Addis Ababa | 1.3 s first request, then 0.4 to 0.5 s |
 
 Before hosting, 47 screens were checked in both languages, two sizes and two themes. An engineering review on December 22 listed 20 weak points, and 15 are fixed fully or in part.
-
-## Status
-
-- **Pre-launch:** the full app is deployed with sample data on Vercel and Neon, and I show the demo on request. No shop uses it yet.
-- **Runs in simulator mode pending a Telegram bot token:** Telegram alerts.
-- **Payments:** staff record the transaction number and the owner checks it. There is no connection to telebirr or a bank.
-- **Not yet validated on a physical Android phone, a label printer or a scanner.**
-- **Roadmap:** a full review of the Amharic text, and the remaining points of the engineering review, which are written down as known issues.

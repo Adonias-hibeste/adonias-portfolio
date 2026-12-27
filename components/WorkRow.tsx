@@ -39,14 +39,9 @@ export function WorkRow({ item, priority = false, lang = "en" }: { item: WorkIte
           </p>
         )}
         {item.stack.length > 0 && (
-          <>
-            <p className="label mt-6">{ui.builtWith}</p>
-            <ul className="mt-2 list-disc gap-x-8 pl-5 sm:columns-2">
-              {item.stack.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ul>
-          </>
+          <p className="meta mt-4">
+            {ui.builtWith}: {item.stack.join(", ")}
+          </p>
         )}
         {item.href && (
           <p className="mt-6">

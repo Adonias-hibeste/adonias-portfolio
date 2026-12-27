@@ -150,9 +150,13 @@ export type CaseStudy = {
   summary: string;
   role: string;
   stack: string[];
+  /** Up to six names from `stack`, for the cards and the list on /work. */
+  highlights: string[];
   status: string;
   /** Three to five steps showing how the system works. */
   flow: string[];
+  /** How the parts of the system fit together: one layer for each `system` line. */
+  system: Layer[];
   /** The address of the demo. Empty: "Demo on request" is shown. Null: the file has no `demo` line, and nothing is shown. */
   demo: string | null;
   /** The client's full name and place, for the assistant. */
@@ -177,15 +181,17 @@ export type CaseStudy = {
   body: string;
 };
 
+export type Layer = { name: string; parts: string[] };
 type Shot = { file: string; show: string };
-type FrontMatter = { data: Record<string, string>; shots: Shot[]; body: string };
+type FrontMatter = { data: Record<string, string>; shots: Shot[]; system: Layer[]; body: string };
 
-/** Front matter: "name: value" lines, and the `shots` list of files with what each one shows. */
+/** Front matter: "name: value" lines, the `shots` list of files with what each one shows, and the `system` lines ("layer > part | part"). */
 function parseFrontMatter(source: string): FrontMatter {
   const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/.exec(source);
-  if (!match) return { data: {}, shots: [], body: source };
+  if (!match) return { data: {}, shots: [], system: [], body: source };
   const data: Record<string, string> = {};
   const shots: Shot[] = [];
+  const system: Layer[] = [];
   const clean = (v: string) => v.trim().replace(/^(["'])(.*)\1$/, "$2");
   for (const line of match[1].split(/\r?\n/)) {
     const file = /^\s*-\s+file\s*:\s*(.*)$/.exec(line);
@@ -193,9 +199,12 @@ function parseFrontMatter(source: string): FrontMatter {
     const field = /^([A-Za-z][\w-]*)\s*:\s*(.*)$/.exec(line);
     if (file) shots.push({ file: clean(file[1]), show: "" });
     else if (show && shots.length > 0) shots[shots.length - 1].show = clean(show[1]);
-    else if (field) data[field[1]] = clean(field[2]);
+    else if (field?.[1] === "system") {
+      const [name, parts = ""] = field[2].split(" > ");
+      system.push({ name: name.trim(), parts: parts.split("|").map((p) => p.trim()).filter(Boolean) });
+    } else if (field) data[field[1]] = clean(field[2]);
   }
-  return { data, shots, body: source.slice(match[0].length).trim() };
+  return { data, shots, system, body: source.slice(match[0].length).trim() };
 }
 
 function parseList(value: string | undefined) {
@@ -207,15 +216,18 @@ function parseList(value: string | undefined) {
     .filter(Boolean);
 }
 
-/** Splits markdown at its "## " headings. `intro` is any text above the first heading. */
-export function splitSections(markdown: string): { intro: string; sections: { heading: string; text: string }[] } {
+/** Splits markdown at its "## " headings, or at the headings of another level. `intro` is any text above the first heading. */
+export function splitSections(
+  markdown: string,
+  level: "##" | "###" = "##",
+): { intro: string; sections: { heading: string; text: string }[] } {
   const sections: { heading: string; text: string }[] = [];
   const intro: string[] = [];
   let current: { heading: string; lines: string[] } | null = null;
   let inCode = false;
   for (const line of markdown.split(/\r?\n/)) {
     if (/^(```|~~~)/.test(line)) inCode = !inCode;
-    const m = !inCode ? /^##\s+(.+?)\s*#*$/.exec(line) : null;
+    const m = !inCode ? new RegExp(`^${level}\\s+(.+?)\\s*#*$`).exec(line) : null;
     if (m) {
       if (current) sections.push({ heading: current.heading, text: current.lines.join("\n").trim() });
       current = { heading: m[1].trim(), lines: [] };
@@ -281,8 +293,10 @@ export function getCaseStudies(lang: Lang = "en"): CaseStudy[] {
       summary: data.summary ?? "",
       role: data.role ?? "",
       stack: parseList(data.stack),
+      highlights: (data.highlights ? parseList(data.highlights) : parseList(data.stack)).slice(0, 6),
       status: data.status ?? "",
       flow: parseList(data.flow).slice(0, 5),
+      system: base.system,
       demo: data.demo === undefined ? null : /^https:\/\//.test(data.demo) ? data.demo : "",
       client: data.client ?? "",
       location: data.location ?? "",

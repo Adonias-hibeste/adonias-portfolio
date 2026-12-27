@@ -156,6 +156,7 @@ const studyChunks: Chunk[] = studies.flatMap((s) => {
     s.summary,
     s.status && `Status: ${s.status}${s.status.endsWith(".") ? "" : "."}`,
     s.flow.length > 0 && `How it works: ${s.flow.join(", then ")}.`,
+    s.system.length > 0 && `Parts of the system: ${s.system.map((l) => `${l.name}: ${l.parts.join(", ")}`).join("; ")}.`,
     s.stack.length > 0 && `Stack: ${s.stack.join(", ")}.`,
     s.demo !== null && (s.demo ? `Live demo: ${s.demo}` : "The demo is shown on request."),
   ]

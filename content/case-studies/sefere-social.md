@@ -11,6 +11,7 @@ status: Released on the iOS App Store
 client: Sefere (individual client)
 location: USA
 stack: [Flutter, Dart, Firebase, Provider, RxDart, Geolocator, Google ML Kit]
+highlights: [Flutter, Dart, Firebase, Provider, Geolocator, Google ML Kit]
 format: phone
 keywords: [sefere, social, habesha, ethiopian, community, app store, dating, events, face, verification, ml kit]
 cover: /work/sefere-social/swipe.png
