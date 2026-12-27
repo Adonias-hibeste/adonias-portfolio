@@ -1,23 +1,42 @@
 [
   {
-    "quote": "Working with Adonias was a game-changer for our mobile strategy. […] His deep knowledge of state management and performance profiling **turned a sluggish app into a blazing-fast experience**. […]",
+    "image": "/reviews/testimonial.webp",
+    "quote": "Working with Adonias was a game-changer for our mobile strategy. We needed a Senior Architect who could handle a complex Flutter migration without sacrificing performance, and he delivered beyond expectations. His deep knowledge of state management and performance profiling turned a sluggish app into a blazing-fast experience. He doesn’t just write code; he builds a technical foundation that is clean, scalable, and easy to maintain. If you have a high-stakes project, he is the person you want in charge.",
     "name": "Hawi K.",
-    "role": "Flutter migration",
+    "role": "",
     "source": "Upwork testimonial, verified",
     "date": "Apr 2026"
   },
   {
-    "quote": "Adonias is a fantastic mobile developer! Building a social media app has many moving parts, but he **handled everything, from user authentication to the activity feed**, with ease. He was great at explaining technical hurdles and always found a solution. A true professional who meets deadlines and exceeds expectations!",
+    "image": "/reviews/social-media-app.png",
+    "quote": "Adonias is a fantastic mobile developer! Building a social media app has many moving parts, but he handled everything, from user authentication to the activity feed, with ease. He was great at explaining technical hurdles and always found a solution. A true professional who meets deadlines and exceeds expectations!",
     "name": "Upwork client",
-    "role": "social media app",
+    "role": "Social Media App Developer Needed",
     "source": "Upwork, 5.0",
-    "date": "Feb 2026"
+    "date": "Jan 30, 2026 - Feb 6, 2026"
   },
   {
-    "quote": "Adonias helped me create an amazing app and website! He was so professional, and wants to make his clients happy! I was amazed with his level of **expertise, punctuality and attention to detail**. […]",
+    "image": "/reviews/dating-app.png",
+    "quote": "Adonias is an exceptional developer with a deep understanding of mobile architecture. He doesn't just write code; he builds scalable, high-quality solutions. His attention to detail and ability to navigate complex technical challenges made him an invaluable asset to our project. I highly recommend him for any high-level development needs.",
     "name": "Upwork client",
-    "role": "delivery app",
+    "role": "Dating App Development",
     "source": "Upwork, 5.0",
-    "date": "Dec 2025"
+    "date": "Mar 24, 2026 - Apr 9, 2026"
+  },
+  {
+    "image": "/reviews/delivery-app.png",
+    "quote": "Adonias helped me create an amazing app and website! He was so professional, and wants to make his clients happy! I was amazed with his level of expertise, punctuality and attention to detail. I highly recommend him if you want a quality work with an affordable price!",
+    "name": "Upwork client",
+    "role": "Delivery app",
+    "source": "Upwork, 5.0",
+    "date": "Dec 19, 2025 - Dec 26, 2025"
+  },
+  {
+    "image": "/reviews/mobile-app.png",
+    "quote": "Adonias communicated clearly and completed every task with professionalism. I appreciated his commitment to quality and would be glad to work with him again.",
+    "name": "Upwork client",
+    "role": "Senior Mobile App Developer",
+    "source": "Upwork, 5.0",
+    "date": "Nov 14, 2025 - Dec 5, 2025"
   }
 ]

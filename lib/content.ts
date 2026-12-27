@@ -73,9 +73,12 @@ export function getUpwork(): Upwork | null {
 
 /* ---------- content/reviews.json ---------- */
 
-export type Review = { quote: string; name: string; role: string; source: string; date: string };
+export type Review = { quote: string; name: string; role: string; source: string; date: string; image: Img | null };
 
-/** Reviews: content/reviews.json, a list of { "quote", "name", "role", "source", "date" }. */
+/**
+ * Reviews: content/reviews.json, a list of { "image", "quote", "name", "role", "source", "date" }.
+ * With an `image`, the page shows that screenshot, and the words are its alt text and what the assistant knows.
+ */
 export function getReviews(): Review[] {
   const raw = readJson("reviews.json");
   if (!Array.isArray(raw)) return [];
@@ -86,9 +89,12 @@ export function getReviews(): Review[] {
       role: text(r?.role),
       source: text(r?.source),
       date: text(r?.date),
+      image: toImage(
+        text(r?.image),
+        `${[text(r?.source), text(r?.role), text(r?.date)].filter(Boolean).join(", ")}. "${text(r?.quote)}" ${text(r?.name)}`,
+      ),
     }))
-    .filter((r) => r.quote && r.name && r.source && r.date)
-    .slice(0, 3);
+    .filter((r) => r.quote && r.name && r.source && r.date);
 }
 
 /* ---------- content/faq.md ---------- */

@@ -140,6 +140,7 @@ A wide screenshot has no frame. Phone screenshots stand three side by side in a 
 
 **Review.** The quote, then name, role, and the source with date (for example "Upwork, 5.0, Jul 2026").
 One phrase in each quote may be weight 500.
+A review with a screenshot is shown as that screenshot, whole and unchanged, with no caption and no link.
 
 ---
 
@@ -281,7 +282,7 @@ Image rules:
 | `public/work/<slug>/` | Screenshots and `clip.mp4` per project | Cards and case study pages |
 | `public/images/adonias.jpg` | His photo | Opening |
 | `content/upwork.json` | Badge, job success, jobs, hours, profile link | Proof |
-| `content/reviews.json` | Quote, name, role, source, date | Proof |
+| `content/reviews.json` | Screenshot, quote, name, role, source, date | Proof |
 | `content/faq.md` | Questions and answers | Questions clients ask |
 
 ---

@@ -126,7 +126,7 @@ A section is left out while its file is missing. Nothing shows a placeholder.
 | `content/profile.md` | Facts about Adonias | The assistant |
 | `public/work/<slug>/` | Screenshots, `clip.mp4`, `clip.vtt`, `poster.png` | Cards, All work, the case study page |
 | `content/upwork.json` | Badge, job success, jobs, hours, profile link | Proof, and the Upwork link in Contact |
-| `content/reviews.json` | Quote, name, role, source, date | Proof (the first three are shown) |
+| `content/reviews.json` | Screenshot, quote, name, role, source, date | Proof |
 | `content/faq.md` | Questions and answers | Questions clients ask (the first five are shown) |
 
 ### Case studies
@@ -218,9 +218,12 @@ Any fact left out is not shown. Use the real numbers from the profile.
 
 ```json
 [
-  { "quote": "The words of the review. One **phrase** may be marked.", "name": "Client name", "role": "Founder, Company", "source": "Upwork, 5.0", "date": "Jul 2026" }
+  { "image": "/reviews/social-media-app.png", "quote": "The words of the review.", "name": "Client name", "role": "Founder, Company", "source": "Upwork, 5.0", "date": "Jul 2026" }
 ]
 ```
+
+`image` is a screenshot in `public/reviews/`. It is shown whole and unchanged, and the words are its alt text and
+what the assistant knows. Without an `image` the review is a card with its words, and one `**phrase**` may be marked.
 
 ### Questions clients ask
 
