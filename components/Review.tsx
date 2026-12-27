@@ -10,7 +10,8 @@ export function Review({ review }: { review: ReviewData }) {
 
   return (
     <figure className="card h-full">
-      <blockquote>
+      {/* The words of the client, as written: English on the Amharic pages too. */}
+      <blockquote lang="en">
         <p>
           {match ? (
             <>
