@@ -91,7 +91,7 @@ The assistant window is dark in both themes. Its colours are under `.chat` in th
 | Address | What it is |
 |---|---|
 | `/` | Home: opening, facts band, Ask this site, Selected work, Client work, How I can help, Proof, Questions clients ask, About, Contact band with the form |
-| `/work` | All work: every project, newest first, as large screenshots with filter chips |
+| `/work` | All work: every project, newest first, as large screenshots. Filter chips are shown from nine projects up |
 | `/work/<slug>` | A case study |
 | `/am`, `/am/work`, `/am/work/<slug>` | The same pages in Amharic |
 
@@ -142,9 +142,9 @@ kind: Own product
 types: [AI agents]
 flow: [Message, Search listings, Check numbers, Reply or hand off]
 summary: One to three sentences.
-role: Solo build.
+role: Designed and built end to end.
 year: 2026
-status: Working first version.
+status: Live on Vercel.
 demo: https://example.com/demo
 stack: [Next.js, TypeScript]
 cover: /work/salesval/cover.png
@@ -216,7 +216,7 @@ Any fact left out is not shown. Use the real numbers from the profile.
 ### Questions clients ask
 
 ```md
-## How long does a first version take?
+## How long does a project take?
 
 The answer, in one or two short paragraphs.
 

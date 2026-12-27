@@ -144,14 +144,15 @@ One phrase in each quote may be weight 500.
 
 1. **Header.**
 2. **Opening.** Two columns from 900 px up.
-   - Left: headline, one lead paragraph with true numbers, then two buttons:
+   - Left: headline, one lead paragraph, then two buttons:
      "Tell me about your project" (primary, goes to Contact) and "See my work" (secondary).
    - Right: a real photo, 4:5, radius 8, filling the column height.
    - If the photo file is missing, the opening is one column. Never show a placeholder.
    - Draft text, owner must approve:
      - Headline: "I build AI agents and the apps around them."
-     - Lead: "Full-stack AI developer. Three products of my own built and tested,
-       and mobile apps built with four client teams."
+     - Lead: "Full-stack AI developer. I design, build and ship AI products end to end:
+       agents that answer customers, assistants that read documents, and the web and
+       mobile apps they run in."
 3. **Facts strip.** Availability: "Now". I build: "AI agents · Document assistants · Web and mobile apps".
    Location: "Addis Ababa · UTC+3 · Remote".
 4. **Ask this site.** The existing assistant, moved up as live proof of the chatbot service.
@@ -189,6 +190,7 @@ Flow lines for the product cards:
   real screenshot on the left (16:10), then label line, name, two or three sentences, stack, link.
 - Filter chips above the list: All, AI agents, Document assistants, SaaS, Mobile.
   The filter works without a page reload and is usable by keyboard.
+  The chips are hidden until there are at least nine projects. No totals and no numbering.
 - A project marked `confidential: true` shows a blurred image, the line "Confidential project",
   its type and year, and nothing else. No name, client or link.
 
@@ -247,7 +249,8 @@ Image rules:
 - Facts only. No invented numbers, clients, logos or reviews.
 - Every number on the site must come from a file in `content/`.
 - Own products are labelled "Own product" with an honest status.
-- Say plainly when something runs in a simulator.
+- Say plainly, in the Status section, when something runs in a simulator.
+- All wording follows the owner's voice guide. Where draft text in this file disagrees with it, the guide wins.
 - Show only the projects the owner lists in `content/`. Never add a project from elsewhere.
 - If a content file is missing, leave that section out. Never show a placeholder.
 - Proofread every page.
