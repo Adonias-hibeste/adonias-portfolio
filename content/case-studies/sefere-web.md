@@ -3,7 +3,7 @@ title: Sefere Web Portal
 slug: sefere-web
 kind: Sefere
 types: [Web app]
-summary: A multi-role web portal for the Sefere platform with dashboards for admins, organizers, professionals and advertisers, in English and Amharic.
+summary: Built one web portal for the Sefere platform, with dashboards for admins, organizers, professionals and advertisers, in English and Amharic.
 role: Full-Stack Developer
 year: 2025–26
 period: Dec 2025 – Mar 2026
@@ -27,12 +27,12 @@ shots:
 
 ## The problem
 
-Admins and organizers on the Sefere network needed a desktop command centre to manage verifications, events, analytics and ads.
+Admins and organizers on the Sefere network needed a desktop command center to manage verifications, events, analytics and ads.
 
 ## What I built
 
-- Multi-role Next.js portal: admin, organizer, professional and advertiser
-- Role-based sign-in with Firebase Auth
-- Firestore security rules and Cloud Functions
-- English and Amharic support
-- Deployed on Vercel
+- Built a multi-role Next.js portal: admin, organizer, professional and advertiser
+- Set up role-based sign-in with Firebase Auth
+- Wrote the Firestore security rules and Cloud Functions
+- Added English and Amharic support
+- Deployed it on Vercel

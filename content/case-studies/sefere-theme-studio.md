@@ -3,7 +3,7 @@ title: Sefere Theme Studio
 slug: sefere-theme-studio
 kind: Sefere
 types: [Web app]
-summary: A visual theme editor that previews colour, type, layout and motion changes live, and exports design tokens for the Sefere mobile and web apps.
+summary: Built a visual theme editor that previews color, type, layout and motion changes live, and exports design tokens that keep the Sefere mobile and web apps consistent.
 role: Frontend Developer
 year: 2025–26
 period: Dec 2025 – Mar 2026
@@ -14,7 +14,7 @@ keywords: [theme, studio, design, tokens, editor]
 cover: /work/sefere-theme-studio/colors.png
 shots:
   - file: colors.png
-    show: Sefere Theme Studio colour editor
+    show: Sefere Theme Studio color editor
   - file: typography.png
     show: Sefere Theme Studio typography editor
   - file: layout.png
@@ -31,6 +31,6 @@ Keeping design tokens consistent across the Sefere mobile and web apps was manua
 
 ## What I built
 
-- Live-preview editor for colours, typography, layout and motion
-- Theme presets
-- Export and import of design tokens
+- Built a live-preview editor for colors, typography, layout and motion
+- Added theme presets
+- Added export and import of design tokens

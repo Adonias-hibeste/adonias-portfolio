@@ -3,7 +3,7 @@ title: Hababond Social
 slug: hababond-social
 kind: Hababond Inc.
 types: [Mobile]
-summary: A social media and marketplace app with feeds, listings, real-time messaging and chat about items for sale.
+summary: Social feeds and a marketplace in one app, with real-time messaging tied to the items for sale. I developed features in the 9-module Flutter app behind it.
 role: Mobile App Developer, full-time
 year: 2026
 period: Jul – Nov 2026
@@ -32,7 +32,7 @@ Users wanted social feeds and a marketplace in one app, with messaging tied to t
 
 ## What I built
 
-- Worked on a 9-module, feature-first Flutter app
+- Developed features in a 9-module, feature-first Flutter app
 - Social feeds and user profiles
 - Marketplace listings and product pages
 - Real-time messaging and item chat

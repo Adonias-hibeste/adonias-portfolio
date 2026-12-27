@@ -3,7 +3,7 @@ title: Sefere Social
 slug: sefere-social
 kind: Sefere
 types: [Mobile]
-summary: A social networking app for the Ethiopian and Habesha community in the US. I took it from concept to release on the iOS App Store.
+summary: Took a social networking app for the Ethiopian and Habesha community in the US from concept to release on the iOS App Store. I built its chat, nearby discovery, community events and face verification in Flutter and Firebase.
 role: Flutter Developer, contract
 year: 2025–26
 period: Dec 2025 – Mar 2026
@@ -34,9 +34,9 @@ The Ethiopian and Habesha community in the US had no dedicated place to meet peo
 ## What I built
 
 - Built the app in Flutter, from concept to release on the iOS App Store (v1)
-- Real-time chat between members
-- Location-based discovery of people nearby
-- Community events and a services directory
-- In-app purchases
-- Face verification with Google ML Kit, so members know profiles are real
-- Firebase backend for auth, data and notifications
+- Built real-time chat between members
+- Built location-based discovery of people nearby
+- Built community events and a services directory
+- Added in-app purchases
+- Integrated face verification with Google ML Kit, so members know profiles are real
+- Built the Firebase backend for auth, data and notifications

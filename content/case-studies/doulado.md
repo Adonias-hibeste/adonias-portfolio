@@ -3,7 +3,7 @@ title: Doulado
 slug: doulado
 kind: Doulado
 types: [Mobile]
-summary: Moved a clinical practice management web platform to a cross-platform Flutter app, with modules for scheduling, clinical notes, invoicing, secure chat and telehealth video.
+summary: Moved a clinical practice management platform from the web to one cross-platform Flutter app with 11 feature modules, including scheduling, clinical notes, invoicing, secure chat and telehealth video.
 role: Flutter Developer, full-time
 year: 2026
 period: Mar – Jul 2026
@@ -31,8 +31,8 @@ Doulas and birth workers were managing clients, scheduling, invoicing, chat and 
 ## What I built
 
 - Moved the web platform to a cross-platform Flutter app
-- 11 feature modules in a feature-first structure
-- Scheduling, clinical notes with rich text, and invoicing
-- Secure real-time chat over Server-Sent Events
-- Telehealth video sessions
-- Worked across the Node.js, Express and PostgreSQL backend that powers the app
+- Structured the app as 11 feature modules in a feature-first layout
+- Built scheduling, clinical notes with rich text, and invoicing
+- Built secure real-time chat over Server-Sent Events
+- Built telehealth video sessions
+- Integrated the app with the Node.js, Express and PostgreSQL backend that powers it, and worked across that backend

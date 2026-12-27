@@ -1,10 +1,10 @@
 ## Who Adonias is {#overview}
 
-Adonias Hibeste is a Full-Stack AI Developer based in Addis Ababa, Ethiopia (UTC+3). He builds AI agents, RAG chatbots and AI-powered web and mobile apps. He has been freelancing since August 2025 and has shipped products for clients in the US, Canada and Romania, including a Flutter app released on the iOS App Store.
+Adonias Hibeste is a Full-Stack AI Developer based in Addis Ababa, Ethiopia (UTC+3). He designs, builds and ships AI agents, document assistants, RAG chatbots and the web and mobile apps they run in. He has shipped products for clients in the US, Canada and Romania, including a Flutter app released on the iOS App Store.
 
 ## What he has shipped {#shipped}
 
-Four client products since August 2025: Sefere Social (released on the iOS App Store), Doulado's move from a web platform to a Flutter app, the iOS and Android apps at Hababond in Toronto, and app templates and support for Dopebase. For Sefere he also built a multi-role web portal and a visual theme editor.
+For clients, he took Sefere Social from concept to release on the iOS App Store, moved Doulado's web platform to a Flutter app, developed features for the iOS and Android apps at Hababond in Toronto, and maintained the app templates at Dopebase. For Sefere he also built a multi-role web portal and a visual theme editor.
 
 ## AI work and skills {#ai}
 
@@ -16,7 +16,7 @@ AI: AI agents, tool calling, RAG, vector search (pgvector), LLM APIs (OpenAI, An
 
 ## Mobile development {#mobile}
 
-Mobile is his longest-running skill: Flutter, Dart and React Native, with Riverpod, BLoC and Provider for state management, and App Store Connect and Google Play Console for releases. He released Sefere Social on the iOS App Store and worked on iOS and Android apps at Doulado and Hababond.
+He builds mobile apps in Flutter, Dart and React Native, with Riverpod, BLoC and Provider for state management, and App Store Connect and Google Play Console for releases. He released Sefere Social on the iOS App Store, moved Doulado from the web to a cross-platform app, and developed iOS and Android features at Hababond.
 
 ## Web and full-stack work {#web}
 
@@ -24,11 +24,11 @@ On the web he built the Sefere Web Portal, a multi-role Next.js app with Firebas
 
 ## Firebase, real-time chat and video {#realtime}
 
-He built real-time chat on Firebase for Sefere Social, and worked on real-time chat and video calling at Hababond. At Doulado he built secure chat over Server-Sent Events and telehealth video sessions.
+He built real-time chat on Firebase for Sefere Social, and developed real-time chat and video calling at Hababond. At Doulado he built secure chat over Server-Sent Events and telehealth video sessions.
 
 ## Location and time zone {#location}
 
-He lives in Addis Ababa, Ethiopia (UTC+3), which overlaps a full working day with Europe. He has worked remotely full-time for teams in the US and Canada.
+He lives in Addis Ababa, Ethiopia (UTC+3), which overlaps a full working day with Europe. He has worked remotely with teams in the US, Canada and Romania.
 
 ## Availability {#availability}
 
@@ -48,7 +48,7 @@ Use the form in the Contact section of this site, or email adoniassahile12@gmail
 
 ## How he works {#process}
 
-He agrees the scope in writing before starting, shares working demos often, tests AI features against a set of real questions before launch, and hands over code in your repository with a README and notes.
+He agrees on the scope in writing before starting, shares working demos often, tests AI features against a set of real questions before launch, and hands over code in your repository with a README and notes.
 
 ## AI coding tools {#tools}
 
