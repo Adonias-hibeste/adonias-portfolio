@@ -80,6 +80,11 @@ function textStream(text: string, sources: Source[]) {
   });
 }
 
+/** The longest a visitor waits for the model. After that the best matching passage is shown. */
+const ANSWER_LIMIT_MS = 12000;
+/** With less time than this left, a second try is not worth starting. */
+const MIN_RETRY_MS = 3000;
+
 /** Removes hidden reasoning that some free models put in the answer text. */
 function cleanAnswer(text: string) {
   return text
@@ -159,8 +164,12 @@ async function llmAnswer(
     ...history,
     { role: "user", content: question },
   ];
-  // A free model sometimes returns nothing. One more try often reaches a model that answers.
-  const answer = (await complete(messages, 25000, modelName)) ?? (await complete(messages, 25000, modelName));
+  // A free model sometimes returns nothing. One more try often reaches a model that answers,
+  // as long as both tries together stay within the limit.
+  const deadline = Date.now() + ANSWER_LIMIT_MS;
+  let answer = await complete(messages, ANSWER_LIMIT_MS, modelName);
+  const left = deadline - Date.now();
+  if (!answer && left >= MIN_RETRY_MS) answer = await complete(messages, left, modelName);
   return answer && answer.length >= 12 ? answer : null;
 }
 
