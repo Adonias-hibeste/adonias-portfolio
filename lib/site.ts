@@ -2,7 +2,7 @@ export const site = {
   name: "Adonias Hibeste",
   role: "Full-Stack AI Developer",
   description:
-    "Full-Stack AI Developer. I design, build and ship AI agents, document assistants, and the web and mobile apps they run in, for clients in the US, Canada and Romania.",
+    "Full-Stack AI Developer. I design, build and ship AI agents, document assistants, and the web and mobile apps they run in. Shipped products for clients in the US, Canada and Romania.",
   city: "Addis Ababa",
   location: "Addis Ababa, Ethiopia",
   timezone: "UTC+3",
