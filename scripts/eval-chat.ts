@@ -39,14 +39,14 @@ const cases: Case[] = [
   { q: "What backend did Doulado use?", expect: "project-doulado" },
   // The products. "project-salesval" accepts any passage of the case study, "project-salesval-5" only its fifth section.
   { q: "What is SalesVal?", expect: "project-salesval" },
-  { q: "Tell me about Applyvue", expect: "project-applyvue" },
+  { q: "Tell me about ApplyVue", expect: "project-applyvue" },
   { q: "What is EthioParts?", expect: "project-ethioparts" },
   { q: "How was SalesVal tested?", expect: "project-salesval-4" },
   { q: "Is SalesVal live on WhatsApp?", expect: "project-salesval" },
   { q: "What is not finished in EthioParts?", expect: "project-ethioparts-5" },
-  { q: "Does Applyvue have users?", expect: "project-applyvue-5" },
+  { q: "Does ApplyVue have users?", expect: "project-applyvue-5" },
   { q: "Does EthioParts work offline?", expect: "project-ethioparts" },
-  { q: "What problem does Applyvue solve?", expect: "project-applyvue-1" },
+  { q: "What problem does ApplyVue solve?", expect: "project-applyvue-1" },
   { q: "What did he use to build SalesVal?", expect: "project-salesval" },
   // Out of scope: must NOT match anything strongly.
   { q: "What is his favourite football team?", expect: null },
