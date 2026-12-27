@@ -147,12 +147,15 @@ year: 2026
 status: Live on Vercel.
 demo: https://example.com/demo
 stack: [Next.js, TypeScript]
-cover: /work/salesval/cover.png
+highlights: [Next.js, TypeScript]
+system: Vercel > Next.js web app
+system: Supabase > Postgres | Sign-in
+cover: /work/salesval/card.png
 clip: /work/salesval/clip.mp4
 captions: /work/salesval/clip.vtt
 poster: /work/salesval/poster.png
 shots:
-  - file: cover.png
+  - file: card.png
     show: What the screenshot shows
 ---
 
@@ -162,9 +165,13 @@ shots:
 
 ## Decisions
 
-## Proof
-
 ## Status
+
+### Live now
+
+### Not yet
+
+## Proof
 ```
 
 - `kind` is `Own product`, or the name of the client.
@@ -174,7 +181,9 @@ shots:
 - `shots` lists the files in `public/work/<slug>/` with what each one shows, which is its alt text. A file that is missing or has no description is left out. `cover` must be one of them.
 - With a `clip`, the video is at the top. Without one, or when the file is missing, the cover image is. The video never plays by itself.
 - The screenshots stand under "Proof". A case study with no "Proof" shows them at the top.
-- The Stack section is added from `stack`.
+- The Stack section is added from `stack`, before "Status". `highlights` names up to six of them for the cards and `/work`. Without it, the first six are used.
+- Each `system` line is one row of the diagram under "How it works": the name of the layer, ` > `, then its parts with ` | ` between them.
+- Each `### ` heading in "Status" becomes a column.
 
 For client work there are four more lines: `period` (the months, shown in place of the year on the page),
 `client` and `location` (for the assistant), and `format: phone` when the screenshots are tall.

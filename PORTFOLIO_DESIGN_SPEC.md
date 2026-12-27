@@ -115,7 +115,7 @@ Rules:
 
 **Header.** Sticky, `--bg` background, 1 px `--line` bottom border. Name on the left as a text link.
 Right: Work, Services, About, Contact, then a small "Get in touch" button (ink background, light text).
-On mobile: name, the button, and a menu button that opens the links.
+On mobile: name, the button, and a menu button that opens the links, on one row from 320 px up.
 
 **Buttons.** Primary: `--accent` background, `--band-text` text. Secondary: `--card` background,
 1 px `--line` border, `--text` text. At most one primary button is visible on a screen.
@@ -128,8 +128,11 @@ Stacks to one column under 768 px.
 2. Project name.
 3. One result sentence with a real number.
 4. Flow line: three to five small bordered steps showing how the system works.
-5. Stack line in `--text-3`.
+5. Stack line in `--text-3`: up to six names. The full list is on the case study.
 6. The whole card links to the case study. Hover: border changes to `--text-3`.
+
+Phones show the card without the flow line and the stack line.
+A wide screenshot has no frame. Phone screenshots stand three side by side in a well of the band color.
 
 **Featured card.** The same parts in a two-column card: real screenshot on the left (16:10), text on the right.
 
@@ -164,7 +167,7 @@ One phrase in each quote may be weight 500.
    EthioParts as two project cards. Then a text link "All work".
 6. **Client work.** Three project cards for Sefere, Doulado and Hababond, using the existing site text.
 7. **How I can help.** Two columns: the heading on the left, the list on the right.
-   Each item is a name, one line, and "Shown in: <project>".
+   Each item is a name, one line that says what the client gets, and "Shown in: <project>".
    - AI chat agents (WhatsApp, Telegram, web)
    - Document assistants that answer from your own files
    - AI web apps and SaaS
@@ -187,7 +190,7 @@ Flow lines for the product cards:
 ## 9. All work page (`/work`)
 
 - Every project the owner lists in `content/`, newest first, in one repeated format:
-  real screenshot on the left (16:10), then label line, name, two or three sentences, stack, link.
+  real screenshot on the left (16:10), then label line, name, two or three sentences, the stack on one line, link.
 - Filter chips above the list: All, AI agents, Document assistants, SaaS, Mobile.
   The filter works without a page reload and is usable by keyboard.
   The chips are hidden until there are at least nine projects. No totals and no numbering.
@@ -198,16 +201,16 @@ Flow lines for the product cards:
 
 ## 10. Case study page
 
-Order: label line, title, one-line result, meta row (role, year, stack, status),
-then the main video or image, then these sections:
+Order: label line, title, one-line result, demo link, then the main video or image,
+then the meta row (role, year, status), then these sections:
 
 1. The problem
 2. What I built
-3. How it works (the flow line, larger)
+3. How it works (the flow line, larger, then a box diagram of the system: one row for each layer)
 4. Decisions (two or three: the choice, why, what it cost)
-5. Proof (test numbers, screenshots)
-6. Status (what is finished, what is simulated, what is not done)
-7. Stack
+5. Stack (the full list, here only)
+6. Status (two columns, "Live now" and "Not yet", up to three items each: what is finished, what is simulated, what is not done)
+7. Proof (test numbers, screenshots)
 8. Links to the next case study and to Contact
 
 Text stays in the 66ch column. Images and video may use the full 1120 px.
