@@ -122,6 +122,7 @@ export type SiteText = {
     status: string;
     screenshots: string;
     howItWorks: string;
+    systemDiagram: string;
     openDemo: string;
     demoOnRequest: string;
     demoVideo: string;
@@ -226,6 +227,7 @@ const en: SiteText = {
     status: "Status",
     screenshots: "Screenshots",
     howItWorks: "How it works",
+    systemDiagram: "The parts of the system, from top to bottom",
     openDemo: "Open the live demo",
     demoOnRequest: "Demo on request",
     demoVideo: "demo video",

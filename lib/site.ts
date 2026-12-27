@@ -79,23 +79,23 @@ export const services: readonly {
 }[] = [
   {
     name: "AI chat agents (WhatsApp, Telegram, web)",
-    line: "Agents that use LLM APIs and tool calling to carry out a task.",
+    line: "A chat agent that answers your customers day and night and hands hard cases to your team.",
     category: "ai-agents",
   },
   {
     name: "Document assistants that answer from your own files",
-    line: "Chatbots that answer only from your documents and show where each answer came from.",
+    line: "An assistant that answers questions from your own documents and shows where each answer came from.",
     category: "document-assistants",
     fallback: { label: "Ask this site", href: "/#ask" },
   },
   {
     name: "AI web apps and SaaS",
-    line: "Next.js apps with sign-in, user roles and a database behind them.",
+    line: "A web product your customers and your team can sign in to, where each person sees only what they should.",
     category: "saas",
   },
   {
     name: "Mobile apps (Flutter, React Native)",
-    line: "Apps for iOS and Android, through to App Store release.",
+    line: "One app for iPhone and Android, taken from your idea to release on the App Store.",
     category: "mobile",
     prefer: "sefere-social",
   },
@@ -160,7 +160,8 @@ export const experience = [
 
 export const education = [
   {
-    period: "Graduated Jun 2025",
+    /** Left out, as on the CV. */
+    period: "",
     role: "BSc, Electrical and Computer Engineering",
     company: "Arba Minch University",
     place: "Ethiopia",

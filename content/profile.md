@@ -40,7 +40,7 @@ Pricing depends on the scope of the project. Send a short description of what yo
 
 ## Education {#education}
 
-BSc in Electrical and Computer Engineering from Arba Minch University, Ethiopia, graduated June 2025.
+BSc in Electrical and Computer Engineering from Arba Minch University, Ethiopia.
 
 ## How to contact him {#contact}
 

@@ -42,23 +42,23 @@ export const am: SiteText = {
   services: [
     {
       name: "AI የውይይት ኤጀንቶች (WhatsApp፣ Telegram፣ ድር)",
-      line: "LLM APIዎችን እና tool calling በመጠቀም አንድን ሥራ የሚያከናውኑ ኤጀንቶች።",
+      line: "ለደንበኞችዎ ቀንም ሌሊትም መልስ የሚሰጥ፣ ከባድ ጉዳዮችን ደግሞ ለቡድንዎ የሚያስተላልፍ የውይይት ኤጀንት።",
       category: "ai-agents",
     },
     {
       name: "ከራስዎ ፋይሎች የሚመልሱ የሰነድ ረዳቶች",
-      line: "ከሰነዶችዎ ብቻ የሚመልሱ እና እያንዳንዱ መልስ ከየት እንደመጣ የሚያሳዩ ቻትቦቶች።",
+      line: "ከራስዎ ሰነዶች የሚመልስ እና እያንዳንዱ መልስ ከየት እንደመጣ የሚያሳይ ረዳት።",
       category: "document-assistants",
       fallback: { label: "ይህንን ድረ-ገጽ ይጠይቁ", href: "/#ask" },
     },
     {
       name: "AI የድር መተግበሪያዎች እና SaaS",
-      line: "መግቢያ፣ የተጠቃሚ ሚናዎች እና ዳታቤዝ ያላቸው የNext.js መተግበሪያዎች።",
+      line: "ደንበኞችዎ እና ቡድንዎ የሚገቡበት፣ እያንዳንዱ ሰው የሚመለከተውን ብቻ የሚያይበት የድር ምርት።",
       category: "saas",
     },
     {
       name: "የሞባይል መተግበሪያዎች (Flutter፣ React Native)",
-      line: "ለiOS እና ለAndroid የሚሆኑ መተግበሪያዎች፣ እስከ App Store ልቀት ድረስ።",
+      line: "ከሐሳብዎ ጀምሮ በApp Store ላይ እስኪለቀቅ ድረስ፣ ለiPhone እና ለAndroid የሚሆን አንድ መተግበሪያ።",
       category: "mobile",
       prefer: "sefere-social",
     },
@@ -117,7 +117,7 @@ export const am: SiteText = {
   ],
   education: [
     {
-      period: "ምረቃ፦ ጁን 2025",
+      period: "",
       role: "BSc፣ ኤሌክትሪካል እና ኮምፒውተር ምህንድስና",
       company: "አርባ ምንጭ ዩኒቨርሲቲ",
       place: "ኢትዮጵያ",
@@ -210,6 +210,7 @@ export const am: SiteText = {
     status: "ሁኔታ",
     screenshots: "ስክሪንሾቶች",
     howItWorks: "እንዴት እንደሚሠራ",
+    systemDiagram: "የሥርዓቱ ክፍሎች ከላይ ወደ ታች",
     openDemo: "ማሳያውን ይክፈቱ",
     demoOnRequest: "ማሳያውን ለማየት ይጠይቁ",
     demoVideo: "የማሳያ ቪዲዮ",

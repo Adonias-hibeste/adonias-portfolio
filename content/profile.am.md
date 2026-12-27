@@ -40,7 +40,7 @@ AI፦ AI ኤጀንቶች፣ tool calling፣ RAG፣ vector search (pgvector)፣ L
 
 ## Education {#education}
 
-ከአርባ ምንጭ ዩኒቨርሲቲ፣ ኢትዮጵያ፣ በኤሌክትሪካል እና ኮምፒውተር ምህንድስና BSc ዲግሪ አለው፤ የተመረቀው በጁን 2025 ነው።
+ከአርባ ምንጭ ዩኒቨርሲቲ፣ ኢትዮጵያ፣ በኤሌክትሪካል እና ኮምፒውተር ምህንድስና BSc ዲግሪ አለው።
 
 ## How to contact him {#contact}
 

@@ -23,7 +23,7 @@ export function About({ lang = "en" }: { lang?: Lang }) {
             key={`${e.company}-${e.period}`}
             className="grid gap-x-6 gap-y-1 md:grid-cols-[10rem_minmax(0,1fr)_13rem] md:items-baseline"
           >
-            <span className="meta">{e.period}</span>
+            {e.period ? <span className="meta">{e.period}</span> : <span aria-hidden="true" className="hidden md:block" />}
             <div className="grid gap-x-6 gap-y-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-baseline">
               <span className="card-title">{e.role}</span>
               <span className="secondary">{e.company}</span>
