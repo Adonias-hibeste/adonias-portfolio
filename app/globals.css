@@ -812,6 +812,17 @@
     background: var(--surface);
   }
 
+  /* A review from Upwork, in the background color of its picture. On phones every frame has the same shape. */
+  .review-shot {
+    background: #282828;
+  }
+  @media (width < 48rem) {
+    .review-shot {
+      aspect-ratio: 140 / 58;
+      object-fit: contain;
+    }
+  }
+
   /*
     The image well: screenshots on the brand colour.
     Phone screenshots stand three side by side and the well cuts them off at its lower edge.

@@ -218,12 +218,12 @@ Any fact left out is not shown. Use the real numbers from the profile.
 
 ```json
 [
-  { "image": "/reviews/social-media-app.png", "quote": "The words of the review.", "name": "Client name", "role": "Founder, Company", "source": "Upwork, 5.0", "date": "Jul 2026" }
+  { "image": "/reviews/social-media.png", "quote": "The words of the review.", "name": "Client name", "role": "Founder, Company", "source": "Upwork, 5.0", "date": "Jul 2026" }
 ]
 ```
 
-`image` is a screenshot in `public/reviews/`. It is shown whole and unchanged, and the words are its alt text and
-what the assistant knows. Without an `image` the review is a card with its words, and one `**phrase**` may be marked.
+`image` is a framed screenshot in `public/reviews/`, made from the originals in `assets/reviews/` by
+`node scripts/frame-reviews.mjs`. The words are its alt text and what the assistant knows. Without an `image` the review is a card with its words, and one `**phrase**` may be marked.
 
 ### Questions clients ask
 

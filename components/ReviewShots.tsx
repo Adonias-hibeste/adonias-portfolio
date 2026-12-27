@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { Img } from "@/lib/content";
 
 /**
- * Reviews as screenshots from Upwork, shown whole and unchanged: no crop, no caption, no link.
+ * Reviews from Upwork in matching frames, made from the screenshots by scripts/frame-reviews.mjs. No caption, no link.
  * Two in a row, and the first takes the whole row when their number is odd.
  * The words of each review are its alt text, in English as the client wrote them.
  */
@@ -22,7 +22,7 @@ export function ReviewShots({ shots }: { shots: Img[] }) {
                 ? "(min-width: 73rem) 1120px, 100vw"
                 : "(min-width: 73rem) 548px, (min-width: 48rem) 50vw, 100vw"
             }
-            className="shot h-auto w-full"
+            className="shot review-shot h-auto w-full"
           />
         </li>
       ))}
