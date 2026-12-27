@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 import { getText } from "@/lib/text";
 import { Section } from "./Section";
 
-/** About: three short paragraphs, then experience and education as plain rows, then the CV link. */
+/** About: three short paragraphs, then experience (with what was delivered) and education as plain rows, then the CV link. */
 export function About({ lang = "en" }: { lang?: Lang }) {
   const t = getText(lang);
   return (
@@ -27,6 +27,7 @@ export function About({ lang = "en" }: { lang?: Lang }) {
             <div className="grid gap-x-6 gap-y-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-baseline">
               <span className="card-title">{e.role}</span>
               <span className="secondary">{e.company}</span>
+              {e.delivered && <p className="secondary measure lg:col-span-2">{e.delivered}</p>}
             </div>
             <span className="meta">{e.place}</span>
           </li>

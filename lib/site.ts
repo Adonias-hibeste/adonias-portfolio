@@ -2,7 +2,7 @@ export const site = {
   name: "Adonias Hibeste",
   role: "Full-Stack AI Developer",
   description:
-    "Full-Stack AI Developer building AI agents, RAG chatbots and AI-powered web and mobile apps. Shipped products for clients in the US, Canada and Romania.",
+    "Full-Stack AI Developer. I design, build and ship AI agents, document assistants, and the web and mobile apps they run in, for clients in the US, Canada and Romania.",
   city: "Addis Ababa",
   location: "Addis Ababa, Ethiopia",
   timezone: "UTC+3",
@@ -31,10 +31,10 @@ export const nav = [
   { href: "#contact", label: "Contact" },
 ] as const;
 
-/** The opening. Draft text from the design spec; the owner must approve it. */
+/** The opening, in the owner's words. */
 export const opening = {
   headline: "I build AI agents and the apps around them.",
-  lead: "Full-stack AI developer. Three products of my own built and tested, and mobile apps built with four client teams.",
+  lead: "Full-stack AI developer. I design, build and ship AI products end to end: agents that answer customers, assistants that read documents, and the web and mobile apps they run in.",
   primary: { label: "Tell me about your project", href: "#contact" },
   secondary: { label: "See my work", href: "/#work" },
 } as const;
@@ -117,35 +117,44 @@ export const assistant = {
 
 /** About: three short paragraphs, condensed from the text already on the site. The owner must approve them. */
 export const about = [
-  "I'm a full-stack AI developer in Addis Ababa. I build AI agents, document assistants, and the web and mobile apps around them.",
-  "I've freelanced since August 2025, with client teams in the US, Canada and Romania. Mobile is my longest-running skill, and I took a Flutter app from concept to release on the iOS App Store.",
-  "I work remotely from UTC+3, which overlaps a full working day with Europe. I build with AI coding tools such as Claude Code and Cursor, and I review, test and take responsibility for all the code I ship.",
+  "I'm a full-stack AI developer in Addis Ababa. I design, build and ship AI agents, document assistants, and the web and mobile apps they run in.",
+  "For clients in the US, Canada and Romania, I took Sefere's social app from concept to release on the iOS App Store, moved Doulado's clinical platform from the web to a cross-platform Flutter app, developed chat, video calling and face verification for Hababond, and maintained Dopebase's commercial app templates.",
+  "I agree on the scope in writing before I start, and I test AI features against a set of real questions before launch. I build with AI coding tools such as Claude Code and Cursor, and I review, test and take responsibility for all the code I ship. I work remotely from UTC+3, which overlaps a full working day with Europe.",
 ] as const;
 
+/** `delivered` is one sentence on what he delivered there, from the case studies and content/profile.md. */
 export const experience = [
   {
     period: "Jul – Nov 2026",
     role: "Mobile App Developer, full-time",
     company: "Hababond Inc.",
     place: "Remote · Toronto, Canada",
+    delivered:
+      "Developed chat, video calling, map-based discovery and in-app purchases for the iOS and Android apps, integrated face verification to reduce fake profiles, and improved stability and performance.",
   },
   {
     period: "Mar – Jul 2026",
     role: "Flutter Developer, full-time",
     company: "Doulado",
     place: "Remote · Wyoming, USA",
+    delivered:
+      "Moved the clinical practice platform from the web to a cross-platform Flutter app with 11 feature modules, and integrated it with the Node.js, Express and PostgreSQL backend.",
   },
   {
     period: "Dec 2025 – Mar 2026",
     role: "Flutter Developer, contract",
     company: "Sefere",
     place: "Remote · USA",
+    delivered:
+      "Took the social app from concept to release on the iOS App Store, and built its web portal and visual theme editor.",
   },
   {
     period: "Aug – Dec 2025",
     role: "Mobile App Developer & Support, contract",
     company: "Dopebase",
     place: "Remote · Romania",
+    delivered:
+      "Maintained and updated commercial app templates in Flutter and React Native, replaced deprecated code, and answered developers' technical questions.",
   },
 ] as const;
 

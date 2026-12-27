@@ -1,10 +1,10 @@
 ## Who Adonias is {#overview}
 
-Adonias Hibeste በአዲስ አበባ፣ ኢትዮጵያ (UTC+3) የሚኖር ፉል-ስታክ AI ዴቨሎፐር ነው። AI ኤጀንቶችን፣ RAG ቻትቦቶችን እና በAI የሚሠሩ የድር እና የሞባይል መተግበሪያዎችን ይገነባል። ከኦገስት 2025 ጀምሮ በፍሪላንስ እየሠራ ሲሆን በአሜሪካ፣ በካናዳ እና በሮማኒያ ላሉ ደንበኞች ምርቶችን አቅርቧል፤ ከእነዚህም አንዱ በiOS App Store ላይ የተለቀቀ የFlutter መተግበሪያ ነው።
+Adonias Hibeste በአዲስ አበባ፣ ኢትዮጵያ (UTC+3) የሚኖር ፉል-ስታክ AI ዴቨሎፐር ነው። AI ኤጀንቶችን፣ የሰነድ ረዳቶችን፣ RAG ቻትቦቶችን እና የሚሠሩባቸውን የድር እና የሞባይል መተግበሪያዎች ይነድፋል፣ ይገነባል፣ ለአገልግሎት ያበቃል። በአሜሪካ፣ በካናዳ እና በሮማኒያ ላሉ ደንበኞች ምርቶችን አቅርቧል፤ ከእነዚህም አንዱ በiOS App Store ላይ የተለቀቀ የFlutter መተግበሪያ ነው።
 
 ## What he has shipped {#shipped}
 
-ከኦገስት 2025 ጀምሮ አራት የደንበኛ ምርቶችን ሠርቷል፦ Sefere Social (በiOS App Store ላይ ተለቋል)፣ የDouladoን የድር መድረክ ወደ Flutter መተግበሪያ ማዛወር፣ በቶሮንቶ የሚገኘው የHababond የiOS እና የAndroid መተግበሪያዎች፣ እንዲሁም ለDopebase የመተግበሪያ ቴምፕሌቶች እና ድጋፍ። ለSefere በተጨማሪ ባለ ብዙ ሚና የድር ፖርታል እና የገጽታ ማረሚያ ገንብቷል።
+ለደንበኞች Sefere Socialን ከሐሳብ ጀምሮ በiOS App Store ላይ እስኪለቀቅ ድረስ አድርሷል፤ የDouladoን የድር መድረክ ወደ Flutter መተግበሪያ አዛውሯል፤ በቶሮንቶ በሚገኘው የHababond የiOS እና የAndroid መተግበሪያዎች ላይ ሠርቷል፤ የDopebaseን የመተግበሪያ ቴምፕሌቶችም ጠብቋል። ለSefere በተጨማሪ ባለ ብዙ ሚና የድር ፖርታል እና የገጽታ ማረሚያ ገንብቷል።
 
 ## AI work and skills {#ai}
 
@@ -16,7 +16,7 @@ AI፦ AI ኤጀንቶች፣ tool calling፣ RAG፣ vector search (pgvector)፣ L
 
 ## Mobile development {#mobile}
 
-ሞባይል ረጅሙን ጊዜ የሠራበት ክህሎቱ ነው፦ Flutter፣ Dart እና React Native፤ ለstate management Riverpod፣ BLoC እና Provider፤ ለልቀት ደግሞ App Store Connect እና Google Play Console ይጠቀማል። Sefere Socialን በiOS App Store ላይ ለቋል፤ በDoulado እና በHababond የiOS እና የAndroid መተግበሪያዎች ላይም ሠርቷል።
+የሞባይል መተግበሪያዎችን በFlutter፣ በDart እና በReact Native ይገነባል፤ ለstate management Riverpod፣ BLoC እና Provider፣ ለልቀት ደግሞ App Store Connect እና Google Play Console ይጠቀማል። Sefere Socialን በiOS App Store ላይ ለቋል፤ በDoulado እና በHababond የiOS እና የAndroid መተግበሪያዎች ላይም ሠርቷል።
 
 ## Web and full-stack work {#web}
 
@@ -28,7 +28,7 @@ AI፦ AI ኤጀንቶች፣ tool calling፣ RAG፣ vector search (pgvector)፣ L
 
 ## Location and time zone {#location}
 
-የሚኖረው በአዲስ አበባ፣ ኢትዮጵያ (UTC+3) ነው፤ ይህም ከአውሮፓ ጋር ሙሉ የሥራ ቀን ይገጣጠማል። በአሜሪካ እና በካናዳ ላሉ ቡድኖች በርቀት ሙሉ ጊዜ ሠርቷል።
+የሚኖረው በአዲስ አበባ፣ ኢትዮጵያ (UTC+3) ነው፤ ይህም ከአውሮፓ ጋር ሙሉ የሥራ ቀን ይገጣጠማል። በአሜሪካ፣ በካናዳ እና በሮማኒያ ካሉ ቡድኖች ጋር በርቀት ሠርቷል።
 
 ## Availability {#availability}
 

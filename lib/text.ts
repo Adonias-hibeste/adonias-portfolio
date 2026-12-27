@@ -3,7 +3,7 @@ import { about, assistant, contact, education, experience, facts, nav, opening, 
 import { am } from "./text.am";
 
 type Link = { label: string; href: string };
-type Job = { period: string; role: string; company: string; place: string };
+type Job = { period: string; role: string; company: string; place: string; delivered?: string };
 
 /** The words of the chat window. */
 export type ChatText = {
@@ -108,7 +108,6 @@ export type SiteText = {
     bookCall: string;
     filterProjects: string;
     all: string;
-    showing: string;
     builtWith: string;
     caseStudy: string;
     caseStudyTitle: string;
@@ -182,7 +181,7 @@ const en: SiteText = {
     failed: "The message could not be sent.",
     alsoWrite: "You can also write to",
     opened: "Your email app should now be open with the message ready to send. If nothing opened, write to",
-    subject: "Project enquiry from {name}",
+    subject: "Project inquiry from {name}",
     website: "Website",
   },
   ui: {
@@ -213,7 +212,6 @@ const en: SiteText = {
     bookCall: "Book a call",
     filterProjects: "Filter projects",
     all: "All",
-    showing: "Showing {n} of {m} projects",
     builtWith: "Built with",
     caseStudy: "{title} case study",
     caseStudyTitle: "{title} — case study",

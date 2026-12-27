@@ -57,15 +57,21 @@ export function homeMetadata(lang: Lang): Metadata {
   return { alternates: alternates(lang, "/") };
 }
 
+/** The filter chips on /work are hidden while the site has fewer projects than this. */
+const MIN_PROJECTS_FOR_FILTERS = 9;
+
 /** All work: every project, newest first, in one repeated format, with filter chips above the list. */
 export function AllWorkPage({ lang }: { lang: Lang }) {
   const { ui } = getText(lang);
   const work = getWork(lang);
   // A filter with no project behind it is left out.
-  const filters = [
-    { key: "all", label: ui.all },
-    ...getCategories(lang).filter((c) => work.some((w) => w.categories.includes(c.key))),
-  ];
+  const filters =
+    work.length < MIN_PROJECTS_FOR_FILTERS
+      ? []
+      : [
+          { key: "all", label: ui.all },
+          ...getCategories(lang).filter((c) => work.some((w) => w.categories.includes(c.key))),
+        ];
 
   return (
     <>
@@ -73,7 +79,7 @@ export function AllWorkPage({ lang }: { lang: Lang }) {
       <main id="main">
         <WorkFilter
           title={ui.allWork}
-          labels={{ filter: ui.filterProjects, showing: ui.showing }}
+          filterLabel={ui.filterProjects}
           filters={filters}
           items={work.map((item, i) => ({
             key: item.slug,
