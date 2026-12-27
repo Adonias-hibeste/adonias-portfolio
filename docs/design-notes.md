@@ -138,7 +138,7 @@ light and dark mode:
   Headings are a little smaller and lines looser, because Ethiopic letters are taller.
 - The free model wrote broken Amharic and sometimes nothing. So Amharic questions are matched with a word list
   and answered with passages written by hand. `LLM_MODEL_AM` turns on a model for them.
-- SalesVal, Applyvue and EthioParts are written in English only, so their text is in English on the Amharic pages and marked as English for screen readers.
+- SalesVal, ApplyVue and EthioParts are written in English only, so their text is in English on the Amharic pages and marked as English for screen readers.
 
 ### The chat window
 - Title bar with the assistant's name, what it answers from, and a "Live" chip.
@@ -156,7 +156,7 @@ light and dark mode:
 - Sending is described in the README. Without a mail key the button opens the visitor's email app instead.
 
 ### The projects arrive (27 December 2026)
-- The owner supplied SalesVal, Applyvue and EthioParts. Their files are used exactly as supplied.
+- The owner supplied SalesVal, ApplyVue and EthioParts. Their files are used exactly as supplied.
 - The client projects moved from code to the same format in `content/case-studies/`. Every sentence was compared with the old text by script: no difference.
 - The assistant reads only `content/`. The facts from the CV moved to `content/profile.md` word for word.
 - The files have a `summary` and no separate result sentence, so the summary is on the card and at the top of the page.
