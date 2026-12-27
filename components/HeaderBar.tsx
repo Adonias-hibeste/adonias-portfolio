@@ -33,8 +33,8 @@ export function HeaderBar({ name, home, nav, labels }: Props) {
 
   return (
     <header className="site-header">
-      <div className="page flex flex-wrap items-center gap-x-3 gap-y-2 py-3 md:gap-x-4 lg:gap-x-6">
-        <Link href={home} className="card-title mr-auto py-1">
+      <div className="page flex flex-wrap items-center gap-x-2 gap-y-2 py-3 sm:gap-x-3 md:gap-x-4 lg:gap-x-6">
+        <Link href={home} className="card-title site-name mr-auto py-1">
           {name}
         </Link>
         <nav

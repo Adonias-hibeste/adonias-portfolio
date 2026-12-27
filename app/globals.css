@@ -318,6 +318,21 @@
     border-bottom: var(--divider);
   }
 
+  /* Narrow phones: the name, the button and Menu stay on one row. */
+  @media (width < 24.5rem) {
+    .site-header .button-small {
+      padding-inline: var(--space-8);
+    }
+    .site-name {
+      font-size: var(--size-body);
+    }
+  }
+  @media (width < 21.5rem) {
+    .site-name {
+      font-size: var(--size-meta);
+    }
+  }
+
   /* ---------- buttons (section 7) ---------- */
   .button {
     display: inline-flex;
@@ -486,6 +501,44 @@
     font-size: var(--size-body);
     line-height: 1.6;
     color: var(--text);
+  }
+
+  /* The diagram of a product: one bordered row for each layer, with an arrow down to the next. */
+  .system {
+    max-width: 48rem;
+  }
+  .system > li {
+    padding: var(--space-16);
+    border: var(--divider);
+    border-radius: var(--radius);
+    background: var(--card);
+  }
+  .system > li + li {
+    position: relative;
+    margin-top: var(--space-32);
+  }
+  .system > li + li::before {
+    content: "↓";
+    content: "↓" / "";
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    line-height: var(--space-32);
+    color: var(--text-3);
+  }
+  .system ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    margin-top: var(--space-8);
+  }
+  .system ul > li {
+    flex: 1 1 12rem;
+    padding: var(--space-8) var(--space-12);
+    border: var(--divider);
+    border-radius: var(--radius-chip);
+    background: var(--surface);
+    line-height: 1.4;
   }
 
   /* ---------- the colour band ---------- */
@@ -762,7 +815,7 @@
   /*
     The image well: screenshots on the brand colour.
     Phone screenshots stand three side by side and the well cuts them off at its lower edge.
-    One wide screenshot sits whole inside the well.
+    A wide screenshot has no well.
   */
   .well {
     display: grid;
@@ -778,11 +831,6 @@
   .well > img {
     width: 100%;
     height: auto;
-  }
-  .well-wide {
-    grid-template-columns: minmax(0, 1fr);
-    aspect-ratio: auto;
-    padding: var(--space-16);
   }
   /* The large well in the list on /work, 4:3, with the screenshots in the middle. */
   .well-large {
