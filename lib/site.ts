@@ -2,7 +2,7 @@ export const site = {
   name: "Adonias Hibeste",
   role: "Full-Stack AI Developer",
   description:
-    "Full-Stack AI Developer. I design, build and ship AI agents, document assistants, and the web and mobile apps they run in. Shipped products for clients in the US, Canada and Romania.",
+    "Full-Stack AI Developer. I design, build and ship AI agents, document assistants, and the web and mobile apps they run in. Shipped products with teams in the US, Canada and Romania.",
   city: "Addis Ababa",
   location: "Addis Ababa, Ethiopia",
   timezone: "UTC+3",
@@ -118,7 +118,7 @@ export const assistant = {
 /** About: three short paragraphs, condensed from the text already on the site. The owner must approve them. */
 export const about = [
   "I'm a full-stack AI developer in Addis Ababa. I design, build and ship AI agents, document assistants, and the web and mobile apps they run in.",
-  "For clients in the US, Canada and Romania, I took Sefere's social app from concept to release on the iOS App Store, moved Doulado's clinical platform from the web to a cross-platform Flutter app, developed chat, video calling and face verification for Hababond, and maintained Dopebase's commercial app templates.",
+  "With teams in the US, Canada and Romania, I took Sefere's social app from concept to release on the iOS App Store, moved Doulado's clinical platform from the web to a cross-platform Flutter app, developed chat, video calling and face verification for Hababond, and maintained Dopebase's commercial app templates.",
   "I agree on the scope in writing before I start, and I test AI features against a set of real questions before launch. I build with AI coding tools such as Claude Code and Cursor, and I review, test and take responsibility for all the code I ship. I work remotely from UTC+3, which overlaps a full working day with Europe.",
 ] as const;
 
