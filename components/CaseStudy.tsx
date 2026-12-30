@@ -15,7 +15,7 @@ import { SystemDiagram } from "./SystemDiagram";
 /**
  * A case study from content/case-studies/, in the order set by section 10 of the design spec:
  * label line, title, summary, demo link, the video or the cover image, the meta row, the written sections
- * (the flow line and the diagram sit under "How it works", the stack before "What's next", the screenshots under
+ * (the flow line and the diagram sit under "How it works", the stack before "Proof", the screenshots under
  * "Proof", which is last), then the links to the next case study and to Contact.
  * A case study with no "Proof" keeps the meta row at the top and shows its screenshots under it.
  */
@@ -43,8 +43,8 @@ export function CaseStudy({
     ordered.splice(after === -1 ? Math.min(ordered.length, 2) : after + 1, 0, { heading: own.howItWorks, text: "" });
   }
   if (study.stack.length > 0 && !sections.some((s) => s.heading === own.stack)) {
-    const next = ordered.findIndex((s) => /^what.s next$/i.test(s.heading));
-    ordered.splice(next === -1 ? ordered.length : next, 0, { heading: own.stack, text: study.stack.join(", ") });
+    const proof = ordered.findIndex((s) => /^proof$/i.test(s.heading));
+    ordered.splice(proof === -1 ? ordered.length : proof, 0, { heading: own.stack, text: study.stack.join(", ") });
   }
 
   const hasProof = sections.some((s) => /^proof$/i.test(s.heading));

@@ -12,7 +12,7 @@ flow: [Buyer message, Search listings, Check every number, Reply or book a viewi
 stack_top: [Next.js, TypeScript, Supabase Postgres, Claude Haiku, WhatsApp Cloud API, Playwright]
 stack: [Next.js, React, TypeScript, Tailwind, TanStack Query, Fastify, pg-boss, Supabase Postgres, pgvector, Supabase Auth, Claude Haiku via OpenRouter, Voyage embeddings, WhatsApp Cloud API, Google Calendar API, Vitest, Playwright, GitHub Actions, Vercel, Render, Remotion, Kokoro TTS]
 system:
-  - Buyers and team > Buyer in the WhatsApp chat | Agency team in the shared inbox
+  - Buyers and team > Buyer in the chat | Agency team in the shared inbox
   - Vercel > Next.js web app
   - Render > Fastify API | pg-boss worker | AI agent with tools and a number check
   - Supabase > Postgres with a workspace for each agency | pgvector search | Sign-in
@@ -78,12 +78,6 @@ I designed the team's side as one shared inbox with a pipeline board, bookings, 
 **Written rules decide the clear cases for a person, not the model.** Requests for a person, negotiation and complaints are caught by rules in all three languages. The trade-off: each new language needs its own rules and its own test chats.
 
 **The reply language follows the buyer's script.** Ethiopic script gets Amharic, Arabic script gets Arabic, everything else gets English. One shared language list types every fixed message, so a missing translation fails the build.
-
-## What's next
-
-- WhatsApp delivery, once Meta verifies the business account. A test number is connected, and the chats shown here run in the product's own chat window.
-- The live chat on the public site, back on when its server on Render is running again
-- A review of the Amharic replies by a native speaker, live tests of the lead sync to Google Sheets and HubSpot, and error monitoring
 
 ## Proof
 

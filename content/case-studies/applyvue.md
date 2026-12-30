@@ -17,7 +17,7 @@ system:
   - Supabase > Postgres, which calls the app when a job is waiting | Sign-in | Private file storage
   - Outside services > Claude through Anthropic's API
 cv_bullets:
-  - Turns a job post into a proposal, using only confirmed facts and three checks on every draft (tested on made-up posts).
+  - Turns a job post into a proposal, using only confirmed facts and three checks on every draft.
   - Calculates every price in code, never in the AI model, and blocks sharing a proposal with inconsistent totals.
   - Lets clients review and sign on one page, then freezes the signed version in the database.
 proof:
@@ -73,7 +73,7 @@ Writing a specific proposal for every job is slow. General chat assistants are f
 
 ## What I built
 
-I built one path from the job post to the signature. Paste a job post, a link or screenshots, and ApplyVue reads it into fields and scores it against your profile. It then writes a cover letter, a short message or a full proposal, using only facts you have confirmed. You pick one of 24 designs and send the client one link. The client reviews, ticks add-ons, comments and signs with a code sent to their email, without an account. I store the signed version with a fingerprint, and the database refuses any change to it afterwards.
+I built one path from the job post to the signature. Paste a job post, a link or screenshots, and ApplyVue reads it into fields and scores it against your profile. It then writes a cover letter, a short message or a full proposal, using only facts you have confirmed. You pick one of 24 designs and send the client one link. The client reviews, ticks add-ons, comments and signs with a one-time code, without an account. I store the signed version with a fingerprint, and the database refuses any change to it afterwards.
 
 I left sending on other platforms to the user: ApplyVue never sends anything there for you. The web app and the Telegram bot run on Vercel, by invitation, with Google and two-step sign-in.
 
@@ -86,12 +86,6 @@ The AI features run on Claude, through Anthropic's API. Anthropic receives only 
 **Code does the arithmetic, never the model.** The model proposes phases and hours. Code works out every amount in whole cents, and a checker compares totals and dates across the whole deal. A proposal with an error cannot be shared as a client link.
 
 **Background work starts only when there is work.** I moved the Telegram bot and the background jobs from an always-on server to Vercel. The database calls the app when a job is waiting and checks for missed work every five minutes. The trade-off is a five-minute limit on each run, so a draft that is cut off is marked failed and runs again only when the user asks.
-
-## What's next
-
-- Email delivery, which carries the signing codes, and payments. The billing code has passed its automated tests.
-- A check of reading, drafting and signed PDFs on the live site after the move to Vercel. All three passed in local tests.
-- The first paying customer, then lead finding, invoices and payment processing
 
 ## Proof
 

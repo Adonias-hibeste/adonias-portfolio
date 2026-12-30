@@ -142,7 +142,6 @@ const profileChunks: Chunk[] = getProfile().filter((p) => p.id !== REVIEWS).map(
 
 /** Words visitors use for a section, besides the words of its heading. */
 const SECTION_WORDS: Record<string, string[]> = {
-  "What's next": ["finished", "unfinished", "missing", "live", "users", "customers", "limits", "ready", "status", "roadmap", "launch"],
   Proof: ["tested", "tests", "results", "numbers"],
 };
 

@@ -17,7 +17,7 @@ system:
   - "Vercel > Next.js app: checks the person, the role and the input"
   - Neon > PostgreSQL with each shop kept apart | Stock and money records that can only be added to
 cv_bullets:
-  - Keeps a shop's counter selling without internet and saves each offline sale exactly once (tested in Chrome).
+  - Keeps a shop's counter selling without internet and saves each offline sale exactly once.
   - Updates stock, money and garage credit together in one database transaction, with records that can only be added to.
   - Shows the owner each person's sales, low stock and cash differences, in Amharic and English.
 proof:
@@ -70,12 +70,6 @@ Each shop's data is kept apart from every other shop's.
 **Stock and money are records that can only be added to.** The database refuses to change an old row, so a correction is a new row that everyone can see. A sale updates stock, money and credit together or not at all.
 
 **The database keeps shops apart, not the pages.** Every request for a shop's data runs under a limited database user that can see one shop, so a forgotten filter in the code cannot leak another shop's data. Sign-in and the seller's own console run outside this user.
-
-## What's next
-
-- The first shop, with tests on a physical Android phone, a label printer, a scanner and printed labels
-- Telegram alerts, once the bot is connected
-- A review of the Amharic text
 
 ## Proof
 

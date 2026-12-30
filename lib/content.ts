@@ -282,7 +282,7 @@ const workFile = (slug: string, file: string) =>
 
 /**
  * The body as the site shows it. The design spec ends with "Proof", so it moves to the end
- * when another section, such as "What's next", stands after it. The `proof` rows become its table when the section has no table of its own.
+ * when another section stands after it. The `proof` rows become its table when the section has no table of its own.
  */
 function siteBody(body: string, proof: ProofRow[]) {
   const { intro, sections } = splitSections(body);

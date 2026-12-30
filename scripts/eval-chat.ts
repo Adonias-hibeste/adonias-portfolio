@@ -43,14 +43,14 @@ const cases: Case[] = [
   { q: "Where has he worked before?", expect: "experience" },
   { q: "Has he done face verification?", expect: ["project-sefere-social", "project-hababond"] },
   { q: "What backend did Doulado use?", expect: "project-doulado" },
-  // The products. "project-salesval" accepts any passage of the case study, "project-salesval-5" only its fifth section.
+  // The products. "project-salesval" accepts any passage of the case study, "project-salesval-5" only its fourth section.
   { q: "What is SalesVal?", expect: "project-salesval" },
   { q: "Tell me about ApplyVue", expect: "project-applyvue" },
   { q: "What is EthioParts?", expect: "project-ethioparts" },
-  { q: "How was SalesVal tested?", expect: "project-salesval-5" },
+  { q: "How was SalesVal tested?", expect: "project-salesval-4" },
   { q: "Is SalesVal live on WhatsApp?", expect: "project-salesval" },
-  { q: "What is not finished in EthioParts?", expect: "project-ethioparts-4" },
-  { q: "Does ApplyVue have users?", expect: "project-applyvue-4" },
+  { q: "How was EthioParts tested?", expect: "project-ethioparts-4" },
+  { q: "Does ApplyVue have users?", expect: "project-applyvue" },
   { q: "Does EthioParts work offline?", expect: "project-ethioparts" },
   { q: "What problem does ApplyVue solve?", expect: "project-applyvue-1" },
   { q: "What did he use to build SalesVal?", expect: "project-salesval" },

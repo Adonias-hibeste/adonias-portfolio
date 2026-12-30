@@ -211,9 +211,8 @@ then the meta row (role, year), then these sections:
 3. How it works (the flow line, larger, then a box diagram of the system: one row for each layer)
 4. Decisions (two or three: the choice, why, what it cost)
 5. Stack (the full list, here only)
-6. What's next (up to three items, in plain words: what is still to be connected, tested or built)
-7. Proof (test numbers, screenshots)
-8. Links to the next case study and to Contact
+6. Proof (test numbers, screenshots)
+7. Links to the next case study and to Contact
 
 Text stays in the 66ch column. Images and video may use the full 1120 px.
 
@@ -255,7 +254,7 @@ Image rules:
 - Facts only. No invented numbers, clients, logos or reviews.
 - Every number on the site must come from a file in `content/`.
 - Own products are labelled "Own product".
-- No status labels, such as "pre-launch" or "simulator mode". "What's next" says plainly what is still to come, and no other text claims it is done.
+- No status labels and no list of what is left to do. No text claims that something unfinished is done or in use.
 - All wording follows the owner's voice guide. Where draft text in this file disagrees with it, the guide wins.
 - Show only the projects the owner lists in `content/`. Never add a project from elsewhere.
 - If a content file is missing, leave that section out. Never show a placeholder.
