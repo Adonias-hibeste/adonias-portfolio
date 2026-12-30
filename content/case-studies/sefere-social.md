@@ -1,7 +1,7 @@
 ---
 title: Sefere Social
 slug: sefere-social
-kind: Sefere
+kind: Client work
 types: [Mobile]
 summary: Took a social networking app for the Ethiopian and Habesha community in the US from concept to release on the iOS App Store. I built its chat, nearby discovery, community events and face verification in Flutter and Firebase.
 role: Flutter Developer, contract
@@ -11,7 +11,7 @@ status: Released on the iOS App Store
 client: Sefere (individual client)
 location: USA
 stack: [Flutter, Dart, Firebase, Provider, RxDart, Geolocator, Google ML Kit]
-highlights: [Flutter, Dart, Firebase, Provider, Geolocator, Google ML Kit]
+stack_top: [Flutter, Dart, Firebase, Provider, Geolocator, Google ML Kit]
 format: phone
 keywords: [sefere, social, habesha, ethiopian, community, app store, dating, events, face, verification, ml kit]
 cover: /work/sefere-social/swipe.png

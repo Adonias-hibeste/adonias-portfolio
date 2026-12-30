@@ -116,7 +116,7 @@ export function projectParams() {
 export function projectMetadata(lang: Lang, slug: string): Metadata {
   const item = projectPages(lang).find((w) => w.slug === slug);
   if (!item) return {};
-  const description = item.summary || undefined;
+  const description = item.description || undefined;
   const image = item.images[0]?.src;
   return {
     title: fill(getText(lang).ui.caseStudyTitle, { title: item.title }),

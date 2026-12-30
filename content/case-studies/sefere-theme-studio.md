@@ -1,7 +1,7 @@
 ---
 title: Sefere Theme Studio
 slug: sefere-theme-studio
-kind: Sefere
+kind: Client work
 types: [Web app]
 summary: Built a visual theme editor that previews color, type, layout and motion changes live, and exports design tokens that keep the Sefere mobile and web apps consistent.
 role: Frontend Developer

@@ -1,7 +1,7 @@
 ---
 title: Hababond
 slug: hababond
-kind: Hababond Inc.
+kind: Employment
 types: [Mobile]
 summary: Real-time chat, video calling and face verification for the iOS and Android apps of a social and dating platform on Firebase. I developed these features, and improved the apps' stability and performance.
 role: Mobile App Developer, full-time

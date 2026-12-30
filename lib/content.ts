@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { parse } from "yaml";
 import type { Lang } from "./i18n";
 import { imageSize, publicFileExists, type Size } from "./image-size";
 import { site } from "./site";
@@ -142,9 +143,10 @@ export const categoryOf = (type: string): Category | null => typeCategories[type
 export type CaseStudy = {
   slug: string;
   title: string;
-  /** True when `kind` is "Own product". Otherwise `kind` is the client. */
-  own: boolean;
+  /** "Own product", "Client work" or "Employment". */
   kind: string;
+  /** True when `kind` is "Own product". */
+  own: boolean;
   /** What the project is, such as "AI agents" or "Web app". */
   types: string[];
   /** The filters on /work that show this project. */
@@ -152,20 +154,29 @@ export type CaseStudy = {
   year: string;
   /** For client work: the months of the work. */
   period: string;
+  /** At most 160 characters, for the page description in search results and link previews, and for the CV. */
+  one_line: string;
   /** One to three sentences, for the cards, the list on /work and the top of the page. */
   summary: string;
   role: string;
   stack: string[];
   /** Up to six names from `stack`, for the cards and the list on /work. */
-  highlights: string[];
+  stack_top: string[];
+  /** Live, Pre-launch, Simulator mode or In development. */
+  status_word: string;
+  /** One sentence. It always starts with `status_word` when the file has one. */
   status: string;
   /** Three to five steps showing how the system works. */
   flow: string[];
   /** How the parts of the system fit together: one layer for each `system` line. */
   system: Layer[];
-  /** The address of the demo. Empty: "Demo on request" is shown. Null: the file has no `demo` line, and nothing is shown. */
-  demo: string | null;
-  /** The client's full name and place, for the assistant. */
+  /** Pages that open without signing in, such as the demo. An own product without one shows "Demo on request". */
+  links: StudyLink[];
+  /** Test results and other measured numbers. They become a table under "Proof" when the text there has none. */
+  proof: ProofRow[];
+  /** The three lines for the CV. The site does not show them. */
+  cv_bullets: string[];
+  /** The client's or employer's full name and place. The name is in the label line, both are for the assistant. */
   client: string;
   location: string;
   /** Extra search words for the assistant. */
@@ -177,49 +188,59 @@ export type CaseStudy = {
   cover: Img | null;
   /** Shown only when the video file and its poster exist. */
   clip: { src: string; poster: string; captions: string | null } | null;
+  /** The square cut of the video, for posts elsewhere. The design spec has no place for it on the site. */
+  clip_square: string | null;
   /** Every screenshot listed under `shots`, in order. One without its file or its description is left out. */
   shots: Img[];
   /** A confidential project shows a blurred image, its type and year, and nothing else. */
   confidential: boolean;
   /** The language the text is written in. */
   lang: Lang;
-  /** The markdown under the front matter. */
+  /** The markdown under the front matter, with "Proof" after "Status". */
   body: string;
+  /** The record of the hand-off from the project's session. Never shown, and never given to the assistant. */
+  handoff: { spec: string; exported_at: string; commit: string; changes: string[]; questions: string[] };
 };
 
 export type Layer = { name: string; parts: string[] };
-type Shot = { file: string; show: string };
-type FrontMatter = { data: Record<string, string>; shots: Shot[]; system: Layer[]; body: string };
+export type StudyLink = { label: string; url: string };
+export type ProofRow = { label: string; value: string; date: string };
+type FrontMatter = { data: Record<string, unknown>; body: string };
 
-/** Front matter: "name: value" lines, the `shots` list of files with what each one shows, and the `system` lines ("layer > part | part"). */
-function parseFrontMatter(source: string): FrontMatter {
+const KINDS = ["Own product", "Client work", "Employment"];
+const STATUS_WORDS = ["Live", "Pre-launch", "Simulator mode", "In development"];
+
+/** Front matter is YAML. Every value stays text, so a year, a date or a commit is never changed into a number. */
+function parseFrontMatter(source: string, file: string): FrontMatter {
   const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/.exec(source);
-  if (!match) return { data: {}, shots: [], system: [], body: source };
-  const data: Record<string, string> = {};
-  const shots: Shot[] = [];
-  const system: Layer[] = [];
-  const clean = (v: string) => v.trim().replace(/^(["'])(.*)\1$/, "$2");
-  for (const line of match[1].split(/\r?\n/)) {
-    const file = /^\s*-\s+file\s*:\s*(.*)$/.exec(line);
-    const show = /^\s+show\s*:\s*(.*)$/.exec(line);
-    const field = /^([A-Za-z][\w-]*)\s*:\s*(.*)$/.exec(line);
-    if (file) shots.push({ file: clean(file[1]), show: "" });
-    else if (show && shots.length > 0) shots[shots.length - 1].show = clean(show[1]);
-    else if (field?.[1] === "system") {
-      const [name, parts = ""] = field[2].split(" > ");
-      system.push({ name: name.trim(), parts: parts.split("|").map((p) => p.trim()).filter(Boolean) });
-    } else if (field) data[field[1]] = clean(field[2]);
+  if (!match) return { data: {}, body: source };
+  try {
+    const data: unknown = parse(match[1], { schema: "failsafe" });
+    return {
+      data: data && typeof data === "object" ? (data as Record<string, unknown>) : {},
+      body: source.slice(match[0].length).trim(),
+    };
+  } catch (e) {
+    throw new Error(`${file}: the front matter cannot be read. ${(e as Error).message}`);
   }
-  return { data, shots, system, body: source.slice(match[0].length).trim() };
 }
 
-function parseList(value: string | undefined) {
-  if (!value) return [];
-  return value
-    .replace(/^\[|\]$/g, "")
-    .split(",")
-    .map((s) => s.trim().replace(/^(["'])(.*)\1$/, "$2"))
-    .filter(Boolean);
+/** A list of texts. One text on its own counts as a list of one. */
+const texts = (v: unknown) => (Array.isArray(v) ? v : [v]).map(text).filter(Boolean);
+
+/** A list of entries, each with the named parts as text. */
+function entries<K extends string>(v: unknown, ...keys: K[]): Record<K, string>[] {
+  return (Array.isArray(v) ? v : []).map(
+    (item) => Object.fromEntries(keys.map((k) => [k, text(item?.[k])])) as Record<K, string>,
+  );
+}
+
+/** One of the allowed words, or an error that stops the build, so a wrong word never reaches the site. */
+function oneOf(value: string, allowed: string[], name: string, file: string) {
+  if (!value) return "";
+  const found = allowed.find((a) => a.toLowerCase() === value.toLowerCase());
+  if (!found) throw new Error(`${file}: ${name} is "${value}". It must be one of: ${allowed.join(", ")}.`);
+  return found;
 }
 
 /** Splits markdown at its "## " headings, or at the headings of another level. `intro` is any text above the first heading. */
@@ -253,7 +274,35 @@ function toImage(src: string, alt: string): Img | null {
   return size ? { src, alt, ...size } : null;
 }
 
-const existing = (src: string | undefined) => (src && publicFileExists(src) ? src : null);
+const existing = (src: string) => (src && publicFileExists(src) ? src : null);
+
+/** The address of a project's file. The front matter may give its name only, such as "clip.mp4". */
+const workFile = (slug: string, file: string) =>
+  !file || file.startsWith("/") ? file : `/work/${slug}/${file.replace(/^\.\//, "")}`;
+
+/**
+ * The body as the site shows it. A hand-off ends with "Proof, Status" and the design spec with "Status, Proof",
+ * so "Proof" moves to the end. The `proof` rows become its table when the section has no table of its own.
+ */
+function siteBody(body: string, proof: ProofRow[]) {
+  const { intro, sections } = splitSections(body);
+  const at = (name: string) => sections.findIndex((s) => s.heading.toLowerCase() === name);
+  const inOrder = at("proof") === -1 || at("proof") > at("status");
+  const hasTable = /^\s*\|/m.test(sections[at("proof")]?.text ?? "");
+  if (inOrder && (proof.length === 0 || hasTable)) return body;
+
+  const section = at("proof") === -1 ? { heading: "Proof", text: "" } : sections.splice(at("proof"), 1)[0];
+  if (proof.length > 0 && !hasTable) {
+    const row = (cells: string[]) => `| ${cells.map((c) => c.replace(/\|/g, "/")).join(" | ")} |`;
+    const table = [
+      row(["Check", "Result", "Measured"]),
+      "|---|---|---|",
+      ...proof.map((p) => row([p.label, p.value, p.date])),
+    ].join("\n");
+    section.text = [table, section.text].filter(Boolean).join("\n\n");
+  }
+  return [intro, ...[...sections, section].map((s) => `## ${s.heading}\n\n${s.text}`)].filter(Boolean).join("\n\n");
+}
 
 /**
  * Every project on the site: content/case-studies/*.md, by file name. The format is described in the README.
@@ -271,50 +320,83 @@ export function getCaseStudies(lang: Lang = "en"): CaseStudy[] {
 
   return files.map((file): CaseStudy => {
     const slug = file.replace(/\.md$/, "");
-    const base = parseFrontMatter(fs.readFileSync(path.join(dir, file), "utf8"));
+    const base = parseFrontMatter(fs.readFileSync(path.join(dir, file), "utf8"), file);
     const translation = lang === "en" ? null : readText(path.join("case-studies", lang, file));
-    const local = translation === null ? null : parseFrontMatter(translation);
+    const local = translation === null ? null : parseFrontMatter(translation, `${lang}/${file}`);
     const data = { ...base.data, ...local?.data };
 
-    const alts = new Map([...base.shots, ...(local?.shots ?? [])].map((s) => [s.file, s.show]));
-    const shots = base.shots
-      .map((s) => toImage(`/work/${slug}/${s.file}`, alts.get(s.file) ?? ""))
+    const spec = text(base.data.spec);
+    if (spec && spec !== "1") throw new Error(`${file}: the site reads version 1 of the hand-off, and this is ${spec}.`);
+
+    const baseShots = entries(base.data.shots, "file", "show");
+    const alts = new Map([...baseShots, ...entries(local?.data.shots, "file", "show")].map((s) => [s.file, s.show]));
+    const shots = baseShots
+      .map((s) => toImage(workFile(slug, s.file), alts.get(s.file) ?? ""))
       .filter((s): s is Img => s !== null);
 
-    const clipSrc = existing(data.clip);
-    const cover = shots.find((s) => s.src === data.cover) ?? null;
-    const poster = existing(data.poster) ?? cover?.src;
+    const clipSrc = existing(workFile(slug, text(data.clip)));
+    const cover = shots.find((s) => s.src === workFile(slug, text(data.cover))) ?? null;
+    const poster = existing(workFile(slug, text(data.poster))) ?? cover?.src;
+
+    const links = entries(data.links, "label", "url");
+    const badLink = links.find((l) => !l.label || !/^https:\/\//.test(l.url));
+    if (badLink) throw new Error(`${file}: the link "${badLink.label || badLink.url}" needs a label and an https address.`);
+
+    const proof = entries(base.data.proof, "label", "value", "date").filter((p) => p.label && p.value);
+    const kind = oneOf(text(base.data.kind), KINDS, "kind", file);
+    // A translated sentence is not given the English word.
+    const status_word = oneOf(text(base.data.status_word), STATUS_WORDS, "status_word", file);
+    const sentence = text(data.status);
+    const status =
+      !status_word || local?.data.status || sentence.toLowerCase().startsWith(status_word.toLowerCase())
+        ? sentence
+        : [`${status_word}.`, sentence].filter(Boolean).join(" ");
 
     return {
       slug,
-      title: data.title || slug,
-      own: base.data.kind?.toLowerCase() === "own product",
-      kind: data.kind ?? "",
-      types: parseList(data.types),
-      categories: parseList(base.data.types)
+      title: text(data.title) || slug,
+      kind,
+      own: kind === "Own product",
+      types: texts(data.types),
+      categories: texts(base.data.types)
         .map(categoryOf)
         .filter((c): c is Category => c !== null),
-      year: data.year ?? "",
-      period: data.period ?? "",
-      summary: data.summary ?? "",
-      role: data.role ?? "",
-      stack: parseList(data.stack),
-      highlights: (data.highlights ? parseList(data.highlights) : parseList(data.stack)).slice(0, 6),
-      status: data.status ?? "",
-      flow: parseList(data.flow).slice(0, 5),
-      system: base.system,
-      demo: data.demo === undefined ? null : /^https:\/\//.test(data.demo) ? data.demo : "",
-      client: data.client ?? "",
-      location: data.location ?? "",
-      keywords: parseList(data.keywords),
-      assistant: data.assistant ?? "",
-      format: data.format === "phone" ? "phone" : "desktop",
+      year: text(data.year),
+      period: text(data.period),
+      one_line: text(data.one_line),
+      summary: text(data.summary),
+      role: text(data.role),
+      stack: texts(data.stack),
+      stack_top: texts(data.stack_top || data.stack).slice(0, 6),
+      status_word,
+      status,
+      flow: texts(data.flow).slice(0, 5),
+      system: texts(base.data.system).map((line) => {
+        const [name, parts = ""] = line.split(" > ");
+        return { name: name.trim(), parts: parts.split("|").map((p) => p.trim()).filter(Boolean) };
+      }),
+      links,
+      proof,
+      cv_bullets: texts(data.cv_bullets),
+      client: text(data.client),
+      location: text(data.location),
+      keywords: texts(data.keywords),
+      assistant: text(data.assistant),
+      format: text(data.format) === "phone" ? "phone" : "desktop",
       cover,
-      clip: clipSrc && poster ? { src: clipSrc, poster, captions: existing(data.captions) } : null,
+      clip: clipSrc && poster ? { src: clipSrc, poster, captions: existing(workFile(slug, text(data.captions))) } : null,
+      clip_square: existing(workFile(slug, text(data.clip_square))),
       shots,
-      confidential: data.confidential === "true",
+      confidential: text(data.confidential) === "true",
       lang: local ? lang : "en",
-      body: local?.body || base.body,
+      body: local?.body || siteBody(base.body, proof),
+      handoff: {
+        spec,
+        exported_at: text(base.data.exported_at),
+        commit: text(base.data.commit),
+        changes: texts(base.data.changes),
+        questions: texts(base.data.questions),
+      },
     };
   });
 }

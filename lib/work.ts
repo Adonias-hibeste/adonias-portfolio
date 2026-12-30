@@ -15,6 +15,8 @@ export type WorkItem = {
   owner: string;
   year: string;
   categories: Category[];
+  /** The page description: `one_line`, or the summary when there is none. */
+  description: string;
   summary: string;
   flow: string[];
   /** Up to six technologies. The full list is on the case study. */
@@ -61,7 +63,8 @@ export function studyLabel(study: CaseStudy, lang: Lang) {
   const { ui } = getText(lang);
   return {
     type: study.types.map((t) => (categoryOf(t) ? ui.categories[categoryOf(t)!] : t)).join(", "),
-    owner: study.own ? ui.ownProduct : study.kind,
+    // "Sefere (individual client)" is "Sefere" here.
+    owner: study.own ? ui.ownProduct : study.client.replace(/\s*\(.*\)$/, "") || study.kind,
     year: study.year,
   };
 }
@@ -73,9 +76,10 @@ function toItem(s: CaseStudy, lang: Lang): WorkItem {
     kind: s.own ? "product" : "client",
     ...studyLabel(s, lang),
     categories: s.categories,
+    description: s.one_line || s.summary,
     summary: s.summary,
     flow: s.flow,
-    stack: s.highlights,
+    stack: s.stack_top,
     format: s.format,
     images: s.format === "phone" ? s.shots.slice(0, 3) : s.cover ? [s.cover] : [],
     confidential: s.confidential,

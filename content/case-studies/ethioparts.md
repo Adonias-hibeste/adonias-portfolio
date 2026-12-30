@@ -8,13 +8,14 @@ summary: Keeps an auto spare-parts shop selling when the internet stops, and sav
 role: Designed and built end to end.
 year: 2026
 status: Pre-launch. Deployed with sample data on Vercel and Neon, demo on request.
-demo:
+links: []
 stack: [Next.js, TypeScript, Tailwind, PostgreSQL, Drizzle, service worker, Vitest, Playwright, Vercel, Neon, GitHub Actions]
-highlights: [Next.js, TypeScript, PostgreSQL, Drizzle, service worker, Playwright]
-system: Shop > Staff at the counter | Owner on a phone
-system: On the device > Counter pages kept by the service worker | Offline sales waiting to be sent
-system: Vercel > Next.js app: checks the person, the role and the input
-system: Neon > PostgreSQL with each shop kept apart | Stock and money records that can only be added to
+stack_top: [Next.js, TypeScript, PostgreSQL, Drizzle, service worker, Playwright]
+system:
+  - Shop > Staff at the counter | Owner on a phone
+  - On the device > Counter pages kept by the service worker | Offline sales waiting to be sent
+  - "Vercel > Next.js app: checks the person, the role and the input"
+  - Neon > PostgreSQL with each shop kept apart | Stock and money records that can only be added to
 cover: /work/ethioparts/cover.png
 clip:
 shots:

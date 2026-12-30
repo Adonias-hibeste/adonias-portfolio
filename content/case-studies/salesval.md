@@ -8,14 +8,17 @@ summary: Answers property buyers in seconds, in English or Arabic, then qualifie
 role: Designed and built end to end.
 year: 2026
 status: Live on Vercel, Render and Supabase. WhatsApp runs in simulator mode pending Meta business verification.
-demo: https://leaddesk-pi.vercel.app/demo
+links:
+  - label: Live demo
+    url: https://leaddesk-pi.vercel.app/demo
 stack: [Next.js, TypeScript, Tailwind, Fastify, pg-boss, Supabase Postgres, pgvector, Claude Haiku via OpenRouter, Voyage embeddings, WhatsApp Cloud API, Google Calendar, Playwright, GitHub Actions]
-highlights: [Next.js, TypeScript, Fastify, Supabase Postgres, pgvector, Claude Haiku]
-system: Buyers and team > Buyer in WhatsApp or the demo chat | Agency team in the shared inbox
-system: Vercel > Next.js web app
-system: Render > Fastify API | pg-boss worker | AI agent with tools and a price check
-system: Supabase > Postgres with a workspace for each agency | pgvector search | Sign-in
-system: Outside services > Claude Haiku via OpenRouter | Voyage embeddings | Google Calendar
+stack_top: [Next.js, TypeScript, Fastify, Supabase Postgres, pgvector, Claude Haiku]
+system:
+  - Buyers and team > Buyer in WhatsApp or the demo chat | Agency team in the shared inbox
+  - Vercel > Next.js web app
+  - Render > Fastify API | pg-boss worker | AI agent with tools and a price check
+  - Supabase > Postgres with a workspace for each agency | pgvector search | Sign-in
+  - Outside services > Claude Haiku via OpenRouter | Voyage embeddings | Google Calendar
 cover: /work/salesval/card.png
 clip: /work/salesval/clip.mp4
 captions: /work/salesval/clip.vtt

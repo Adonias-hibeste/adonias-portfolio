@@ -1,7 +1,7 @@
 ---
 title: Doulado
 slug: doulado
-kind: Doulado
+kind: Employment
 types: [Mobile]
 summary: Moved a clinical practice management platform from the web to one cross-platform Flutter app with 11 feature modules, including scheduling, clinical notes, invoicing, secure chat and telehealth video.
 role: Flutter Developer, full-time
@@ -10,7 +10,7 @@ period: Mar – Jul 2026
 client: Doulado
 location: Wyoming, USA
 stack: [Flutter, Dart, Riverpod, Dio, Freezed, SSE, Flutter Quill, Node.js, Express, PostgreSQL]
-highlights: [Flutter, Dart, Riverpod, Node.js, Express, PostgreSQL]
+stack_top: [Flutter, Dart, Riverpod, Node.js, Express, PostgreSQL]
 format: phone
 keywords: [doulado, doula, doulas, clinical, health, healthcare, telehealth, medical, migration, web to mobile, backend, node, express, postgresql]
 cover: /work/doulado/doulado_dashboard.jpg

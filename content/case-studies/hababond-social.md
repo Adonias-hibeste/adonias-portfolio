@@ -1,7 +1,7 @@
 ---
 title: Hababond Social
 slug: hababond-social
-kind: Hababond Inc.
+kind: Employment
 types: [Mobile]
 summary: Social feeds and a marketplace in one app, with real-time messaging tied to the items for sale. I developed features in the 9-module Flutter app behind it.
 role: Mobile App Developer, full-time

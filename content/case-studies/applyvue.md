@@ -8,14 +8,17 @@ summary: Takes a freelancer from a job post to a signed proposal, writing only w
 role: Designed and built end to end.
 year: 2026
 status: Live on Vercel, Render and Supabase. Email delivery and payments are pre-launch.
-demo: https://applyvue.vercel.app/demo
+links:
+  - label: Live demo
+    url: https://applyvue.vercel.app/demo
 stack: [Next.js, TypeScript, Tailwind, Tiptap, Supabase Postgres, pg-boss, grammY, OpenRouter, Zod, Playwright, pgTAP, k6, GitHub Actions]
-highlights: [Next.js, TypeScript, Supabase Postgres, OpenRouter, grammY, Playwright]
-system: Freelancer and client > Freelancer in the browser | Freelancer in Telegram | Client on a shared link
-system: Apps > Next.js web app on Vercel | grammY bot on Render
-system: Supabase > Postgres | Sign-in | Private file storage
-system: Background work on Render > pg-boss worker: reads posts, drafts, checks, makes PDFs
-system: Outside services > Models via OpenRouter
+stack_top: [Next.js, TypeScript, Supabase Postgres, OpenRouter, grammY, Playwright]
+system:
+  - Freelancer and client > Freelancer in the browser | Freelancer in Telegram | Client on a shared link
+  - Apps > Next.js web app on Vercel | grammY bot on Render
+  - Supabase > Postgres | Sign-in | Private file storage
+  - "Background work on Render > pg-boss worker: reads posts, drafts, checks, makes PDFs"
+  - Outside services > Models via OpenRouter
 cover: /work/applyvue/card.png
 clip: /work/applyvue/clip.mp4
 captions: /work/applyvue/clip.vtt

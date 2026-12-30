@@ -1,7 +1,7 @@
 ---
 title: Sefere Web Portal
 slug: sefere-web
-kind: Sefere
+kind: Client work
 types: [Web app]
 summary: Built one web portal for the Sefere platform, with dashboards for admins, organizers, professionals and advertisers, in English and Amharic.
 role: Full-Stack Developer
