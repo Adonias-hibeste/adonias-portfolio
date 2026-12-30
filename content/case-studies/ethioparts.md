@@ -1,30 +1,56 @@
 ---
+spec: 1
 title: EthioParts
 slug: ethioparts
 kind: Own product
 types: [SaaS]
-flow: [Sale at counter, Saved on device, Sent once, Stock and money updated]
-summary: Keeps an auto spare-parts shop selling when the internet stops, and saves every offline sale exactly once. Stock, counter sales, garage credit and owner control for shops in Addis Ababa, in Amharic and English, with 115 unit tests and 62 browser tests passed.
-role: Designed and built end to end.
 year: 2026
-status: Pre-launch. Deployed with sample data on Vercel and Neon, demo on request.
-links: []
-stack: [Next.js, TypeScript, Tailwind, PostgreSQL, Drizzle, service worker, Vitest, Playwright, Vercel, Neon, GitHub Actions]
-stack_top: [Next.js, TypeScript, PostgreSQL, Drizzle, service worker, Playwright]
+role: Designed, built, tested and deployed end to end.
+one_line: "Shop system for auto spare-parts shops: stock, counter sales and garage credit, in Amharic and English. It keeps selling when the internet stops."
+summary: Keeps an auto spare-parts shop selling when the internet stops, and saves every offline sale exactly once. Stock, counter sales, garage credit and the day's cash in one place for shops in Addis Ababa, in Amharic and English, with 123 unit tests and 66 browser tests passed.
+status_word: Pre-launch
+status: Pre-launch. A working version with sample data, shown as a film. Telegram alerts run in simulator mode pending a bot token.
+flow: [Find the part, Sell at the counter, Save on the device if offline, Send it once, Update stock and money]
+stack_top: [Next.js, TypeScript, PostgreSQL, Drizzle, Tailwind CSS, Playwright]
+stack: [Next.js, React, TypeScript, Tailwind CSS, PostgreSQL, Drizzle, Service worker, Vitest, Playwright, GitHub Actions, Vercel, Neon]
 system:
   - Shop > Staff at the counter | Owner on a phone
   - On the device > Counter pages kept by the service worker | Offline sales waiting to be sent
   - "Vercel > Next.js app: checks the person, the role and the input"
   - Neon > PostgreSQL with each shop kept apart | Stock and money records that can only be added to
-cover: /work/ethioparts/cover.png
-clip:
+cv_bullets:
+  - Keeps a shop's counter selling without internet and saves each offline sale exactly once (tested in Chrome, not yet on a physical phone).
+  - Updates stock, money and garage credit together in one database transaction, with records that can only be added to (sample data).
+  - Shows the owner each person's sales, low stock and cash differences, in Amharic and English (pre-launch).
+proof:
+  - label: Unit tests
+    value: 123 of 123 passed
+    date: December 30, 2026
+  - label: Browser tests, online and offline
+    value: 66 of 66 passed
+    date: December 30, 2026
+  - label: Tests that the closed demo copy lets no visitor in
+    value: 9 of 9 passed
+    date: December 30, 2026
+  - label: Screen texts, each in English and Amharic
+    value: 1,244
+    date: December 30, 2026
+cover: card.png
+clip: clip.mp4
+clip_square: clip-square.mp4
+captions: clip.vtt
+poster: poster.png
 shots:
+  - file: card.png
+    show: A search for a spark plug at the counter, with the shelf, the stock and the price of each match, on sample data
   - file: cover.png
-    show: The owner's first page in English, with the day's sales and what needs attention
+    show: The owner's card "Who sold", with each person's sales of the day, on sample data
   - file: counter-am.png
-    show: A counter sale in Amharic
-  - file: count.png
-    show: Today's parts to count
+    show: The counter in Amharic, after one tap on the language switch, on sample data
+  - file: offline-saved.png
+    show: A sale made with no internet, saved on the device, on sample data
+links: []
+exported_at: 2026-12-30
 ---
 
 ## The problem
@@ -33,41 +59,41 @@ A spare-parts shop sells many different parts, gives credit to garages, and sets
 
 ## What I built
 
-I built one system for the counter computer and for phones, in Amharic first, with English. Staff sell, take payments and count stock. Garages buy on credit with a limit. The owner sees the day's sales, real monthly earnings, debts to suppliers, and where stock or cash went missing.
+I built one system for the counter computer and for phones, in Amharic and English. Staff find a part, sell it, take the payment and count stock. Garages buy on credit with a limit. The owner sees the day's sales, who sold what, what is running low, what is owed to suppliers, and where stock or cash went missing.
 
 Each shop's data is kept apart from every other shop's.
 
 ## Decisions
 
-**A sale made offline is saved exactly once.** I kept the counter pages working without internet and gave each sale its own id on the device, so sending it twice still saves it once. The trade-off: an offline sale can pass a garage's credit limit. The owner gets an alert, because the goods have already left the shop.
+**A sale made offline is saved exactly once.** I kept the counter working without internet and gave each sale its own id on the device, so sending it twice still saves it once. The trade-off: an offline sale can pass a garage's credit limit. The owner gets an alert in the app, because the goods have already left the shop.
 
-**Stock and money are records that can only be added to.** Amounts are whole santim. The database refuses to change an old row, so a correction is a new row that everyone can see. A sale updates stock, money and credit together or not at all.
+**Stock and money are records that can only be added to.** The database refuses to change an old row, so a correction is a new row that everyone can see. A sale updates stock, money and credit together or not at all.
 
 **The database keeps shops apart, not the pages.** Every request for a shop's data runs under a limited database user that can see one shop, so a forgotten filter in the code cannot leak another shop's data. Sign-in and the seller's own console run outside this user.
 
 ## Status
 
-### Live now
+### Works today
 
-- The full app on Vercel and Neon, with sample data, shown on request
-- Counter sales, stock, garage credit and the owner's pages, in Amharic and English
-- Offline sales at the counter
+- The shop system with sample data: stock, counter sales, garage credit and the owner's pages, in Amharic and English
+- Counter sales with no internet, tested in Chrome
+- The film on this page shows it running. The hosted copy is closed, with no public demo and no sample logins.
 
 ### Not yet
 
-- Pre-launch, before its first shop. Not yet validated on a physical Android phone, a label printer or a scanner.
-- Telegram alerts run in simulator mode pending a bot token. Staff record payments by transaction number and the owner checks them, with no connection to telebirr or a bank.
-- Roadmap: a full review of the Amharic text, and the remaining points of the engineering review, which are written down as known issues.
+- Pre-launch, before its first shop. Not yet validated on a physical Android phone, a label printer or a scanner, and the label reader is not yet validated on printed labels.
+- Telegram alerts run in simulator mode pending a bot token, and no real message has been sent. There is no connection to telebirr or a bank: staff write down the transaction number and the owner checks it.
+- Roadmap: a review of the Amharic text.
 
 ## Proof
 
-Measured on December 25, 2026 against the hosted copy. The unit tests were run again on December 26 on a local database, after one test was added.
+Measured on December 30, 2026, on my own computer, with sample data.
 
 | Check | Result |
 |---|---|
-| Unit tests, hosted database | 114 of 114 passed |
-| Unit tests, December 26, local database | 115 of 115 passed |
-| Browser tests | 62 of 62 passed |
-| Sign-in page fetched from Addis Ababa | 1.3 s first request, then 0.4 to 0.5 s |
+| Unit tests | 123 of 123 passed |
+| Browser tests, online and offline | 66 of 66 passed |
+| Tests that the closed demo copy lets no visitor in | 9 of 9 passed |
+| Screen texts, each in English and Amharic | 1,244 |
 
-Before hosting, 47 screens were checked in both languages, two sizes and two themes. An engineering review on December 22 listed 20 weak points, and 15 are fixed fully or in part.
+The product scenes in the film are recordings of the real product with sample data. The opening scenes are drawn and marked "Illustration".
