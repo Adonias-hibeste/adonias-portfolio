@@ -196,7 +196,7 @@ export type CaseStudy = {
   confidential: boolean;
   /** The language the text is written in. */
   lang: Lang;
-  /** The markdown under the front matter, with "Proof" after "Status". */
+  /** The markdown under the front matter, with "Proof" last. */
   body: string;
   /** The record of the hand-off from the project's session. Never shown, and never given to the assistant. */
   handoff: { spec: string; exported_at: string; commit: string; changes: string[]; questions: string[] };
@@ -281,13 +281,13 @@ const workFile = (slug: string, file: string) =>
   !file || file.startsWith("/") ? file : `/work/${slug}/${file.replace(/^\.\//, "")}`;
 
 /**
- * The body as the site shows it. A hand-off ends with "Proof, Status" and the design spec with "Status, Proof",
- * so "Proof" moves to the end. The `proof` rows become its table when the section has no table of its own.
+ * The body as the site shows it. The design spec ends with "Proof", so it moves to the end
+ * when another section, such as "What's next", stands after it. The `proof` rows become its table when the section has no table of its own.
  */
 function siteBody(body: string, proof: ProofRow[]) {
   const { intro, sections } = splitSections(body);
   const at = (name: string) => sections.findIndex((s) => s.heading.toLowerCase() === name);
-  const inOrder = at("proof") === -1 || at("proof") > at("status");
+  const inOrder = at("proof") === -1 || at("proof") === sections.length - 1;
   const hasTable = /^\s*\|/m.test(sections[at("proof")]?.text ?? "");
   if (inOrder && (proof.length === 0 || hasTable)) return body;
 

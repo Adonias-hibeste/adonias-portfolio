@@ -148,8 +148,6 @@ one_line: At most 160 characters.
 summary: One to three sentences.
 role: Designed and built end to end.
 year: 2026
-status_word: Live
-status: Live on Vercel.
 links:
   - label: Live demo
     url: https://example.com/demo
@@ -177,18 +175,15 @@ shots:
 
 ## Decisions
 
-## Status
-
-### Live now
-
-### Not yet
+## What's next
 
 ## Proof
 ```
 
 - `kind` is `Own product`, `Client work` or `Employment`. The label line shows "Own product" or the `client`.
 - `one_line` is the page description in search results and link previews. Without it, the summary is used.
-- `status_word` is `Live`, `Pre-launch`, `Simulator mode` or `In development`. It is put before `status` when the sentence does not start with it.
+- `status_word` and `status` are left out for own products: the site shows no status labels. The code still reads them, and shows `status` in the row under the title.
+- "What's next" lists in plain words what is still to be connected, tested or built.
 - `types` is one or more of `AI agents`, `Document assistants`, `SaaS` and `Mobile`. These are the filters on `/work`. Any other type is shown in the label line and under "All" only. A filter with no project is not shown.
 - `flow` is three to five steps. It is shown on the card, and larger under "How it works", which is added after "What I built".
 - Each of the `links` is a button. The label `Live demo` shows "Open the live demo". An own product with no links shows "Demo on request" with a link to Contact.
@@ -196,10 +191,9 @@ shots:
 - `shots` lists the files in `public/work/<slug>/` with what each one shows, which is its alt text. A file that is missing or has no description is left out. `cover` must be one of them.
 - With a `clip`, the video is at the top. Without one, or when the file is missing, the cover image is. The video never plays by itself.
 - Files are in `public/work/<slug>/`, so the name is enough. An address that starts with `/` works too.
-- "Proof" is shown last, also when the file has it before "Status". The screenshots stand under it. A case study with no "Proof" shows them at the top.
-- The Stack section is added from `stack`, before "Status". `stack_top` names up to six of them for the cards and `/work`. Without it, the first six are used.
+- "Proof" is shown last, also when the file has another section after it. The screenshots stand under it. A case study with no "Proof" shows them at the top.
+- The Stack section is added from `stack`, before "What's next". `stack_top` names up to six of them for the cards and `/work`. Without it, the first six are used.
 - Each `system` line is one row of the diagram under "How it works": the name of the layer, ` > `, then its parts with ` | ` between them.
-- Each `### ` heading in "Status" becomes a column.
 - `clip_square`, `cv_bullets`, `spec`, `exported_at`, `commit`, `changes` and `questions` are read and never shown. This repository is public, so keep `commit`, `changes` and `questions` out of the file.
 - A `kind`, `status_word` or link that is not allowed stops the build with a message that names the file.
 

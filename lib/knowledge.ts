@@ -114,7 +114,7 @@ export const ownProducts: CaseStudy[] = studies
   .filter((s) => s.own)
   .sort((a, b) => homeProductSlugs.indexOf(a.slug) - homeProductSlugs.indexOf(b.slug));
 
-const list = (items: CaseStudy[]) => items.map((s) => `${s.title}: ${s.summary} Status: ${s.status}`).join(" ");
+const list = (items: CaseStudy[]) => items.map((s) => [`${s.title}: ${s.summary}`, s.status && `Status: ${s.status}`].filter(Boolean).join(" ")).join(" ");
 
 /** The general passages name his own products too, so that "What has he built?" covers them. */
 const additions: Record<string, string> = {
@@ -142,7 +142,7 @@ const profileChunks: Chunk[] = getProfile().filter((p) => p.id !== REVIEWS).map(
 
 /** Words visitors use for a section, besides the words of its heading. */
 const SECTION_WORDS: Record<string, string[]> = {
-  Status: ["finished", "unfinished", "missing", "live", "users", "customers", "limits", "ready", "validated", "roadmap", "pre-launch"],
+  "What's next": ["finished", "unfinished", "missing", "live", "users", "customers", "limits", "ready", "status", "roadmap", "launch"],
   Proof: ["tested", "tests", "results", "numbers"],
 };
 

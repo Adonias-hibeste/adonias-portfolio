@@ -8,8 +8,6 @@ year: 2026
 role: Designed, built, tested and deployed end to end.
 one_line: "Shop system for auto spare-parts shops: stock, counter sales and garage credit, in Amharic and English. It keeps selling when the internet stops."
 summary: Keeps an auto spare-parts shop selling when the internet stops, and saves every offline sale exactly once. Stock, counter sales, garage credit and the day's cash in one place for shops in Addis Ababa, in Amharic and English, with 123 unit tests and 66 browser tests passed.
-status_word: Pre-launch
-status: Pre-launch. A working version with sample data, shown as a film. Telegram alerts run in simulator mode pending a bot token.
 flow: [Find the part, Sell at the counter, Save on the device if offline, Send it once, Update stock and money]
 stack_top: [Next.js, TypeScript, PostgreSQL, Drizzle, Tailwind CSS, Playwright]
 stack: [Next.js, React, TypeScript, Tailwind CSS, PostgreSQL, Drizzle, Service worker, Vitest, Playwright, GitHub Actions, Vercel, Neon]
@@ -19,9 +17,9 @@ system:
   - "Vercel > Next.js app: checks the person, the role and the input"
   - Neon > PostgreSQL with each shop kept apart | Stock and money records that can only be added to
 cv_bullets:
-  - Keeps a shop's counter selling without internet and saves each offline sale exactly once (tested in Chrome, not yet on a physical phone).
-  - Updates stock, money and garage credit together in one database transaction, with records that can only be added to (sample data).
-  - Shows the owner each person's sales, low stock and cash differences, in Amharic and English (pre-launch).
+  - Keeps a shop's counter selling without internet and saves each offline sale exactly once (tested in Chrome).
+  - Updates stock, money and garage credit together in one database transaction, with records that can only be added to.
+  - Shows the owner each person's sales, low stock and cash differences, in Amharic and English.
 proof:
   - label: Unit tests
     value: 123 of 123 passed
@@ -61,7 +59,7 @@ A spare-parts shop sells many different parts, gives credit to garages, and sets
 
 ## What I built
 
-I built one system for the counter computer and for phones, in Amharic and English. Staff find a part, sell it, take the payment and count stock. Garages buy on credit with a limit. The owner sees the day's sales, who sold what, what is running low, what is owed to suppliers, and where stock or cash went missing.
+I built one system for the counter computer and for phones, in Amharic and English. Staff find a part, sell it, take the payment and count stock. Staff write down the transaction number of a telebirr or bank payment, and the owner checks it. Garages buy on credit with a limit. The owner sees the day's sales, who sold what, what is running low, what is owed to suppliers, and where stock or cash went missing.
 
 Each shop's data is kept apart from every other shop's.
 
@@ -73,23 +71,15 @@ Each shop's data is kept apart from every other shop's.
 
 **The database keeps shops apart, not the pages.** Every request for a shop's data runs under a limited database user that can see one shop, so a forgotten filter in the code cannot leak another shop's data. Sign-in and the seller's own console run outside this user.
 
-## Status
+## What's next
 
-### Works today
-
-- The shop system with sample data: stock, counter sales, garage credit and the owner's pages, in Amharic and English
-- Counter sales with no internet, tested in Chrome
-- The film on this page shows it running. The hosted copy is closed, with no public demo and no sample logins.
-
-### Not yet
-
-- Pre-launch, before its first shop. Not yet validated on a physical Android phone, a label printer or a scanner, and the label reader is not yet validated on printed labels.
-- Telegram alerts run in simulator mode pending a bot token, and no real message has been sent. There is no connection to telebirr or a bank: staff write down the transaction number and the owner checks it.
-- Roadmap: a review of the Amharic text.
+- The first shop, with tests on a physical Android phone, a label printer, a scanner and printed labels
+- Telegram alerts, once the bot is connected
+- A review of the Amharic text
 
 ## Proof
 
-Measured on December 30, 2026, on my own computer, with sample data.
+Measured on December 30, 2026, on my own computer, with sample data. Offline sales were tested in Chrome.
 
 | Check | Result |
 |---|---|

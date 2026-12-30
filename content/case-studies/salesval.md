@@ -8,8 +8,6 @@ year: 2026
 role: Designed, built, tested and deployed end to end.
 one_line: AI sales assistant built for WhatsApp. Answers property buyers in English, Arabic and Amharic, qualifies them, books viewings and briefs the team.
 summary: Answers property buyers in seconds from an agency's own listings, in English, Arabic or Amharic, then qualifies them, books viewings and hands the chat to the team with a short briefing. An AI sales assistant built for WhatsApp, with 83 of 83 test conversations passed.
-status_word: Simulator mode
-status: Simulator mode pending Meta business verification. The web app on Vercel is live and shows the product film.
 flow: [Buyer message, Search listings, Check every number, Reply or book a viewing, Hand off to the team]
 stack_top: [Next.js, TypeScript, Supabase Postgres, Claude Haiku, WhatsApp Cloud API, Playwright]
 stack: [Next.js, React, TypeScript, Tailwind, TanStack Query, Fastify, pg-boss, Supabase Postgres, pgvector, Supabase Auth, Claude Haiku via OpenRouter, Voyage embeddings, WhatsApp Cloud API, Google Calendar API, Vitest, Playwright, GitHub Actions, Vercel, Render, Remotion, Kokoro TTS]
@@ -20,7 +18,7 @@ system:
   - Supabase > Postgres with a workspace for each agency | pgvector search | Sign-in
   - Outside services > Claude Haiku via OpenRouter | Voyage embeddings | Google Calendar
 cv_bullets:
-  - Answers property buyers in English, Arabic and Amharic from an agency's own listings, with photos and prices (WhatsApp in simulator mode).
+  - Answers property buyers in English, Arabic and Amharic from an agency's own listings, with photos and prices.
   - Checks every number in a reply against what its tools returned, and hands unclear chats to the team with a briefing.
   - Gives the team a shared inbox, pipeline, bookings and analytics, guarded by 343 automated tests and 83 of 83 AI test chats.
 proof:
@@ -71,7 +69,7 @@ A property buyer who messages an agency at night usually waits until morning for
 
 I built an assistant that answers buyers in seconds, in English, Arabic or Amharic. It searches the agency's own listings, sends photos and prices, asks about budget, area, timing and financing, and books a viewing in the agent's calendar. When a buyer asks for a person, negotiates, complains or asks something it must not guess, such as mortgage approval, legal or visa questions, it stops and hands the chat to the team with a short briefing.
 
-I designed the team's side as one shared inbox with a pipeline board, bookings, listings and analytics. Each agency has its own workspace, kept apart in the database by row-level security.
+I designed the team's side as one shared inbox with a pipeline board, bookings, listings and analytics. Each agency has its own workspace, kept apart in the database by row-level security. The web app runs on Vercel, and I give private walkthroughs by email.
 
 ## Decisions
 
@@ -81,18 +79,11 @@ I designed the team's side as one shared inbox with a pipeline board, bookings, 
 
 **The reply language follows the buyer's script.** Ethiopic script gets Amharic, Arabic script gets Arabic, everything else gets English. One shared language list types every fixed message, so a missing translation fails the build.
 
-## Status
+## What's next
 
-### Live now
-
-- The web app on Vercel. Its public page plays a 70-second film of the real product, and I give private walkthroughs by email. Sign-up is closed.
-- Google Calendar booking, tested end to end on November 27, 2026. Sample workspaces book into a built-in calendar.
-
-### Not yet
-
-- WhatsApp runs in simulator mode pending Meta business verification. A test number is connected and Meta accepts the sends, but nothing is delivered while the business account is restricted. Incoming webhooks are not yet validated live.
-- The API and AI worker on Render have been suspended since December 27, 2026 (bandwidth limit), so the public site has no live chat.
-- Not yet validated: the Amharic replies and sample answers by a native speaker, and lead sync on live Google Sheets and HubSpot accounts. Roadmap: error monitoring.
+- WhatsApp delivery, once Meta verifies the business account. A test number is connected, and the chats shown here run in the product's own chat window.
+- The live chat on the public site, back on when its server on Render is running again
+- A review of the Amharic replies by a native speaker, live tests of the lead sync to Google Sheets and HubSpot, and error monitoring
 
 ## Proof
 
@@ -108,6 +99,8 @@ Measured on December 30, 2026, on the local stack with sample data.
 | Of these: Amharic | 7 of 7 |
 | Of these: Arabic | 8 of 8 |
 | Of these: questions it must not guess | 8 of 8 |
+
+I tested Google Calendar booking end to end on November 27, 2026.
 
 The scripted chats guard every change to the assistant. They cover search, qualification, Arabic, Amharic, handoff, questions it must not guess and attempts to trick it. A full run costs about 3 US cents, so I can run it often.
 
