@@ -49,7 +49,9 @@ shots:
     show: The counter in Amharic, after one tap on the language switch, on sample data
   - file: offline-saved.png
     show: A sale made with no internet, saved on the device, on sample data
-links: []
+links:
+  - label: Product page
+    url: https://ethioparts.vercel.app/welcome
 exported_at: 2026-12-30
 ---
 
