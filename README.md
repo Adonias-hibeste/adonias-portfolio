@@ -134,6 +134,9 @@ A section is left out while its file is missing. Nothing shows a placeholder.
 Every project on the site is one markdown file, the owner's products and client work alike. The file name is
 the address: `content/case-studies/salesval.md` becomes `/work/salesval`.
 
+The names are those of the hand-off in `knowledge/PORTFOLIO_HANDOFF.md`, version 1, one folder above this one.
+That is how a project's own session sends its facts here. The front matter is YAML.
+
 ```md
 ---
 title: SalesVal
@@ -141,19 +144,28 @@ slug: salesval
 kind: Own product
 types: [AI agents]
 flow: [Message, Search listings, Check numbers, Reply or hand off]
+one_line: At most 160 characters.
 summary: One to three sentences.
 role: Designed and built end to end.
 year: 2026
+status_word: Live
 status: Live on Vercel.
-demo: https://example.com/demo
+links:
+  - label: Live demo
+    url: https://example.com/demo
 stack: [Next.js, TypeScript]
-highlights: [Next.js, TypeScript]
-system: Vercel > Next.js web app
-system: Supabase > Postgres | Sign-in
-cover: /work/salesval/card.png
-clip: /work/salesval/clip.mp4
-captions: /work/salesval/clip.vtt
-poster: /work/salesval/poster.png
+stack_top: [Next.js, TypeScript]
+system:
+  - Vercel > Next.js web app
+  - Supabase > Postgres | Sign-in
+proof:
+  - label: Unit tests
+    value: The result
+    date: December 26, 2026
+cover: card.png
+clip: clip.mp4
+captions: clip.vtt
+poster: poster.png
 shots:
   - file: card.png
     show: What the screenshot shows
@@ -174,19 +186,25 @@ shots:
 ## Proof
 ```
 
-- `kind` is `Own product`, or the name of the client.
+- `kind` is `Own product`, `Client work` or `Employment`. The label line shows "Own product" or the `client`.
+- `one_line` is the page description in search results and link previews. Without it, the summary is used.
+- `status_word` is `Live`, `Pre-launch`, `Simulator mode` or `In development`. It is put before `status` when the sentence does not start with it.
 - `types` is one or more of `AI agents`, `Document assistants`, `SaaS` and `Mobile`. These are the filters on `/work`. Any other type is shown in the label line and under "All" only. A filter with no project is not shown.
 - `flow` is three to five steps. It is shown on the card, and larger under "How it works", which is added after "What I built".
-- `demo` with an address shows "Open the live demo". `demo:` left empty shows "Demo on request" with a link to Contact. No `demo` line shows nothing.
+- Each of the `links` is a button. The label `Live demo` shows "Open the live demo". An own product with no links shows "Demo on request" with a link to Contact.
+- `proof` becomes a table under "Proof" when that section has no table of its own.
 - `shots` lists the files in `public/work/<slug>/` with what each one shows, which is its alt text. A file that is missing or has no description is left out. `cover` must be one of them.
 - With a `clip`, the video is at the top. Without one, or when the file is missing, the cover image is. The video never plays by itself.
-- The screenshots stand under "Proof". A case study with no "Proof" shows them at the top.
-- The Stack section is added from `stack`, before "Status". `highlights` names up to six of them for the cards and `/work`. Without it, the first six are used.
+- Files are in `public/work/<slug>/`, so the name is enough. An address that starts with `/` works too.
+- "Proof" is shown last, also when the file has it before "Status". The screenshots stand under it. A case study with no "Proof" shows them at the top.
+- The Stack section is added from `stack`, before "Status". `stack_top` names up to six of them for the cards and `/work`. Without it, the first six are used.
 - Each `system` line is one row of the diagram under "How it works": the name of the layer, ` > `, then its parts with ` | ` between them.
 - Each `### ` heading in "Status" becomes a column.
+- `clip_square`, `cv_bullets`, `spec`, `exported_at`, `commit`, `changes` and `questions` are read and never shown. This repository is public, so keep `commit`, `changes` and `questions` out of the file.
+- A `kind`, `status_word` or link that is not allowed stops the build with a message that names the file.
 
-For client work there are four more lines: `period` (the months, shown in place of the year on the page),
-`client` and `location` (for the assistant), and `format: phone` when the screenshots are tall.
+For client work and employment there are four more lines: `period` (the months, shown in place of the year on the page),
+`client` and `location` (the client's name is in the label line, and both are for the assistant), and `format: phone` when the screenshots are tall.
 `keywords` adds search words for the assistant.
 
 The list on `/work` is newest first, by the end of `period`. A project with only a `year` counts as still going on.
