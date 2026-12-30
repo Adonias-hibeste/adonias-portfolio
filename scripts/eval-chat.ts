@@ -54,6 +54,9 @@ const cases: Case[] = [
   { q: "Does EthioParts work offline?", expect: "project-ethioparts" },
   { q: "What problem does ApplyVue solve?", expect: "project-applyvue-1" },
   { q: "What did he use to build SalesVal?", expect: "project-salesval" },
+  { q: "Does SalesVal answer in Amharic?", expect: "project-salesval" },
+  { q: "Which AI model does ApplyVue run on?", expect: "project-applyvue" },
+  { q: "Can I try the ApplyVue demo?", expect: "project-applyvue" },
   // Out of scope: must NOT match anything strongly.
   { q: "What is his favourite football team?", expect: null },
   { q: "Can you write me a poem about cats?", expect: null },
