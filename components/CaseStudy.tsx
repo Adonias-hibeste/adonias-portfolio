@@ -50,6 +50,7 @@ export function CaseStudy({
 
   const hasProof = sections.some((s) => /^proof$/i.test(s.heading));
   const topImage = hasProof && !study.clip ? study.cover : null;
+  // Text above the first heading, such as the date of the numbers in the film, stands under the video.
   // The cover is the picture of the cards. With a video or as the top image it is not shown a second time.
   const stills = study.shots.filter((s) => s !== topImage && !(study.clip && s === study.cover));
   const meta = (
@@ -75,7 +76,13 @@ export function CaseStudy({
         {(study.links.length > 0 || study.own) && (
           <p className="mt-8 flex flex-wrap gap-4">
             {study.links.map((link) => (
-              <a key={link.url} href={link.url} rel="noopener noreferrer" className="button button-secondary">
+              <a
+                key={link.url}
+                href={link.url}
+                rel="noopener noreferrer"
+                lang={/^live demo$/i.test(link.label) ? undefined : textLang}
+                className="button button-secondary"
+              >
                 {/^live demo$/i.test(link.label) ? ui.openDemo : link.label}
               </a>
             ))}

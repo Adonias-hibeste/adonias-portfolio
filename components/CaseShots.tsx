@@ -4,6 +4,7 @@ import type { Img } from "@/lib/content";
 /**
  * The screenshots of a case study. Phone screenshots stand side by side.
  * Wide ones stand two in a row, and the first takes the whole row when their number is odd.
+ * They are cropped to 16:10, and one that is wider than that is shown whole.
  */
 export function CaseShots({
   shots,
@@ -42,6 +43,7 @@ export function CaseShots({
                   : "(min-width: 73rem) 548px, (min-width: 48rem) 50vw, 100vw"
             }
             priority={priority && i === 0}
+            style={!phone && s.width / s.height > 1.6 ? { aspectRatio: `${s.width} / ${s.height}` } : undefined}
             className={phone ? "shot h-auto w-full" : "shot aspect-[16/10] h-auto w-full object-cover object-top"}
           />
         </li>

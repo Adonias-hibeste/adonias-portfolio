@@ -235,6 +235,7 @@ Video rules:
 
 Image rules:
 - Screenshots come from the real running demos with sample data, at 2x, cropped 16:10.
+  A wider frame from a product film is shown whole on the case study.
 - No device mock-ups, stock images or generated art.
 - Every image has a 1 px `--line` border, set width and height, lazy loading
   (`priority` on the first), and specific alt text.
